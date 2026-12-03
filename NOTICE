@@ -4,7 +4,8 @@ Copyright (c) 2026 Lue Fang
 This repository contains files from other works.
 
 1. Elodin (https://github.com/elodin-sys/elodin), Apache License 2.0, upstream commit
-   e4351a1 (version 0.21.1). The licence text is third_party/ELODIN_LICENSE.
+   e4351a1, 11 commits after the v0.21.1 tag; nothing under examples/apollo-lander/
+   differs between the two. The licence text is third_party/ELODIN_LICENSE.
 
    Copied unchanged from examples/apollo-lander/:
      apollo/sim.py

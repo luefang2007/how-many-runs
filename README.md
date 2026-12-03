@@ -16,10 +16,12 @@ which asks the same question of robot-policy evaluations. It contains:
   (`campaigns/`, `results/`);
 - `analysis/compute.py`, which recomputes every number in this file from those records.
 
-Built on Elodin 0.21.1 (commit `e4351a1`). The example's plant, flight software and
-soft-landing criterion are used unchanged. Below, a descent *lands* when it meets that
-criterion: it touches down at no more than 3 m/s vertically and 1 m/s horizontally,
-within about 20° of upright, with propellant left.
+Built on Elodin 0.21.1: the released command-line tool and Python package, and the
+example's files from commit `e4351a1`, 11 commits after the `v0.21.1` tag (nothing under
+`examples/apollo-lander/` differs between the two). The example's plant, flight
+software and soft-landing criterion are used unchanged. Below, a descent *lands* when
+it meets that criterion: it touches down at no more than 3 m/s vertically and 1 m/s
+horizontally, within about 20° of upright, with propellant left.
 
 ![How many runs certify a landing rate?](figures/certificate_en.jpg)
 
@@ -154,8 +156,8 @@ descent fails at 0.037 and below and lands at 0.038 and above; no level has a mi
 outcome. Nothing breaks at the edge. The touchdown speed falls smoothly, about 0.1 m/s
 for every 0.001 of gain (median 1.05 m/s at 0.037, 0.94 at 0.038), and at one gain the
 20 descents differ by only about 0.1 m/s, so they cross the fixed 1.0 m/s limit almost
-together. The median crosses it at a gain of 0.0374. The default, 0.040, is 6.4% above
-that. The edge belongs to the whole loop, not to the gain alone: with guidance
+together. The median crosses it at a gain of 0.0374, 6.4% below the default of 0.040.
+The edge belongs to the whole loop, not to the gain alone: with guidance
 exchanged at the 24 Hz the example's documentation describes, 8 of the 20 descents
 land at 0.037, and the median crosses the limit at 0.0371 (`cliff_24hz`, section 5).
 
@@ -654,8 +656,8 @@ Found along the way, in case they are useful. None has been filed anywhere.
 4. **The spec's attitude-gain range straddles an edge.** `attitude_gain` is sampled on
    [0.03, 0.06]. With the other gains at their defaults and guidance at the shipped
    rate, every descent of the sweep fails under 0.0374. The stock success rate is close
-   to the share of that range above the edge (three quarters), and the default sits
-   6.4% above it.
+   to the share of that range above the edge (three quarters), and the edge is 6.4%
+   below the default.
 5. **`calibrate.py` narrows the spec around the best-fit run.** That moves design
    choices and dispersions together. Section 2 is the case for separating them.
 6. **Throttle chatter.** The nominal run throttles down at 65 s for 4 s and at 76 s
