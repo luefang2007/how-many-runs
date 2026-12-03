@@ -337,7 +337,7 @@ anytime-valid test certifies 95% after 88 runs, 99% after 449, 99.73% after 1,67
 
 ### Determinism, checked
 
-`replay` is one 48-run plan executed five times.
+`replay` is one 48-run plan executed four times.
 
 | execution | runs that differ from the first | exchanges timed out | scored pass by the runner | valid |
 | --- | ---: | ---: | ---: | ---: |

@@ -509,8 +509,10 @@ DEMOS.certificate = {
     };
   },
 
-  // a dot under every landing; over it, one outline per run: a ring, a navy dot if it failed, a wide circle if it was flown twice
-  expect: (D, N) => ({ dot: N.pass, "ring+fail+twice": N.runs, "hero.key": N.rungs.length + 1, post: N.rungs.length + 1, twice: N.reflown.length }),
+  // a dot for every landing; a navy dot for a failure, a hollow ring for a run that cannot be accounted for,
+  // a wide circle round a run flown twice
+  expect: (D, N) => ({ dot: N.pass, "ring+fail+twice": N.reflown.length + [...D.state].filter((s, i) => s !== "p" && !N.reflown.includes(i + 1)).length,
+    "hero.key": N.rungs.length + 1, post: N.rungs.length + 1, twice: N.reflown.length }),
 
   figure(D, N, t) {
     const n = N.runs, lo = N.lo, K = N.shade.length;
@@ -567,7 +569,7 @@ DEMOS.certificate = {
       if (st === "p") mid += M.dot(x, Y(s), r0, AREA[3]);
       if (N.reflown.includes(i + 1)) front += `<circle data-k="twice" cx="${f2(x)}" cy="${f2(Y(s ?? Infinity))}" r="5" fill="none" stroke="${NAVY}" stroke-width="1"/>`;
       else if (st === "f") front += M.dot(x, Y(s ?? Infinity), r0 + .6, NAVY, { k: "fail" });
-      else front += M.ring(x, Y(s ?? Infinity), r0 + .6);
+      else if (st === "u") front += M.ring(x, Y(s ?? Infinity), r0 + .6);
     }
 
     // 4 the fastest touchdown so far; a post from it up to the limit at the run that first certifies each rung and
