@@ -1,0 +1,96 @@
+{
+ "campaign": "altimeter_damped",
+ "claim": "No quantitative prediction: no descent of this design (default gains, attitude gain 0.050) has been traced. Expectation only: it tolerates a larger error than the default design before failing, and it still fails somewhere, because every traced gain set exceeds the limit at some time in its last 10 to 20 seconds.",
+ "expectation": {
+  "passes_at_m": [
+   0.5,
+   1.0
+  ],
+  "fails_somewhere_between_m": [
+   2.0,
+   4.0
+  ]
+ },
+ "nearest_traced_gain_set": {
+  "from": "results/gainbox_traced",
+  "gains": {
+   "attitude_gain": 0.050166345218112446,
+   "horizontal_gain": 0.07894611850008257,
+   "track_gain": 0.05516584975941058,
+   "vertical_gain": 0.46210356435168176
+  },
+  "note": "its other three gains differ from the defaults, so this is a guide, not a forecast",
+  "speed_where_the_descent_was_this_far_above_contact": [
+   {
+    "height_above_contact_m": 0.5,
+    "flights": 10,
+    "over_the_limit": 0,
+    "horizontal_speed_mps": {
+     "min": 0.21768811611675415,
+     "median": 0.3289531884779796,
+     "max": 0.36483974720501655
+    }
+   },
+   {
+    "height_above_contact_m": 1.0,
+    "flights": 10,
+    "over_the_limit": 0,
+    "horizontal_speed_mps": {
+     "min": 0.42458286707882187,
+     "median": 0.5358135677145455,
+     "max": 0.5674728549466924
+    }
+   },
+   {
+    "height_above_contact_m": 2.0,
+    "flights": 10,
+    "over_the_limit": 0,
+    "horizontal_speed_mps": {
+     "min": 0.81899792767458,
+     "median": 0.9085493886407866,
+     "max": 0.9286316425453883
+    }
+   },
+   {
+    "height_above_contact_m": 3.0,
+    "flights": 10,
+    "over_the_limit": 10,
+    "horizontal_speed_mps": {
+     "min": 1.0980177922764929,
+     "median": 1.1287392264037166,
+     "max": 1.1477865195305672
+    }
+   },
+   {
+    "height_above_contact_m": 4.0,
+    "flights": 10,
+    "over_the_limit": 10,
+    "horizontal_speed_mps": {
+     "min": 1.1050973727771862,
+     "median": 1.1277952935978817,
+     "max": 1.1567667652727718
+    }
+   },
+   {
+    "height_above_contact_m": 6.0,
+    "flights": 10,
+    "over_the_limit": 0,
+    "horizontal_speed_mps": {
+     "min": 0.4347724001174235,
+     "median": 0.47819362364872875,
+     "max": 0.60274257830438
+    }
+   },
+   {
+    "height_above_contact_m": 8.0,
+    "flights": 10,
+    "over_the_limit": 0,
+    "horizontal_speed_mps": {
+     "min": 0.49721373584905953,
+     "median": 0.6678614920079435,
+     "max": 0.7179571529509642
+    }
+   }
+  ]
+ }
+}

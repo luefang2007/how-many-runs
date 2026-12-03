@@ -1,0 +1,12 @@
+# A release gate for a campaign whose size is fixed in advance: the command passes
+# when "P(soft landing) >= 99%" is certified at 95% confidence by the whole plan, read
+# once. 299 clean runs are the smallest plan that can do it.
+
+[claim]
+statement = "P(soft landing) >= 99% over the dispersion population in campaigns/population.toml"
+confidence = 0.95
+ladder = [0.95, 0.99]
+gate = 0.99
+unit = "run"
+method = "fixed"
+batch = 1

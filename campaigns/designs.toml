@@ -1,0 +1,38 @@
+# Flight-software designs under test: the guidance and autopilot gains.
+#
+# Upstream's spec samples these four as if they were uncertain. They are not: a
+# flight flies one set of gains, chosen by the team. A landing rate is a statement
+# about one design, so each campaign here fixes one.
+
+[stock]
+# The example's declared defaults (apollo/sim.py PARAMS).
+track_gain = 0.04
+horizontal_gain = 0.05
+vertical_gain = 0.45
+attitude_gain = 0.040
+
+[calibrated]
+# The gains of the stock campaign's best-fit run (run_0000018, lowest altitude RMSE
+# against the Apollo 11 record), which upstream's report tells the user to narrow the
+# spec around. A change a team could plausibly propose.
+track_gain = 0.0330005673533845
+horizontal_gain = 0.0960728949353264
+vertical_gain = 0.5749323664504613
+attitude_gain = 0.0425587907085712
+
+[detuned]
+# The defaults with the attitude gain lowered by ten percent, 0.040 to 0.036.
+track_gain = 0.04
+horizontal_gain = 0.05
+vertical_gain = 0.45
+attitude_gain = 0.036
+
+[damped]
+# The defaults with the attitude gain raised by a quarter, 0.040 to 0.050.
+# The name was given before the altimeter campaigns ran and says more than they found:
+# the higher gain moves touchdown onto a reversal of the last swing; it does not take
+# the swing away (README, section 5). It is kept because the records carry it.
+track_gain = 0.04
+horizontal_gain = 0.05
+vertical_gain = 0.45
+attitude_gain = 0.050

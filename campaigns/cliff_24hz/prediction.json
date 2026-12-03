@@ -1,0 +1,96 @@
+{
+ "campaign": "cliff_24hz",
+ "claim": "The edge of the attitude-gain sweep is where a smooth speed curve crosses the limit, so it moves with anything that moves the curve. At the documented guidance rate every touchdown is slower, and the edge should move down.",
+ "from": {
+  "sweep": "results/cliff",
+  "rate_change": "results/replay_24hz minus results/replay_w12_a"
+ },
+ "change_in_touchdown_speed_at_default_gains_mps": {
+  "median": -0.04220247466236937,
+  "min": -0.05870554192697952,
+  "max": -0.023232665474811953
+ },
+ "weakest_point": "The change was measured at attitude gain 0.040 only; it need not be the same at 0.037.",
+ "levels": [
+  {
+   "attitude_gain": 0.036,
+   "flights": 20,
+   "passes_at_8hz": 0,
+   "predicted_passes": 0,
+   "predicted_passes_range": [
+    0,
+    0
+   ],
+   "horizontal_speed_at_8hz_mps": {
+    "min": 1.1328934970782114,
+    "median": 1.1667416898386764,
+    "max": 1.222955135735252
+   },
+   "predicted_horizontal_speed_mps": {
+    "min": 1.0906910224158421,
+    "median": 1.124539215176307,
+    "max": 1.1807526610728827
+   }
+  },
+  {
+   "attitude_gain": 0.037,
+   "flights": 20,
+   "passes_at_8hz": 0,
+   "predicted_passes": 9,
+   "predicted_passes_range": [
+    4,
+    11
+   ],
+   "horizontal_speed_at_8hz_mps": {
+    "min": 1.0011339058769466,
+    "median": 1.049436932148926,
+    "max": 1.1028486516289038
+   },
+   "predicted_horizontal_speed_mps": {
+    "min": 0.9589314312145772,
+    "median": 1.0072344574865566,
+    "max": 1.0606461769665345
+   }
+  },
+  {
+   "attitude_gain": 0.038,
+   "flights": 20,
+   "passes_at_8hz": 20,
+   "predicted_passes": 20,
+   "predicted_passes_range": [
+    20,
+    20
+   ],
+   "horizontal_speed_at_8hz_mps": {
+    "min": 0.8773205103643326,
+    "median": 0.9390731193871422,
+    "max": 0.9931219525296602
+   },
+   "predicted_horizontal_speed_mps": {
+    "min": 0.8351180357019632,
+    "median": 0.8968706447247727,
+    "max": 0.9509194778672908
+   }
+  },
+  {
+   "attitude_gain": 0.039,
+   "flights": 20,
+   "passes_at_8hz": 20,
+   "predicted_passes": 20,
+   "predicted_passes_range": [
+    20,
+    20
+   ],
+   "horizontal_speed_at_8hz_mps": {
+    "min": 0.7820862308321327,
+    "median": 0.8348832917439531,
+    "max": 0.886303499882144
+   },
+   "predicted_horizontal_speed_mps": {
+    "min": 0.7398837561697633,
+    "median": 0.7926808170815838,
+    "max": 0.8441010252197746
+   }
+  }
+ ]
+}

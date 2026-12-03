@@ -1,0 +1,26 @@
+# As campaigns/campaign.toml, with the telemetry rate raised to the simulation rate so
+# that post_step runs on every tick and the guidance gate passes at the documented 24 Hz.
+timeout = "300s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[env]
+APOLLO_TELEMETRY_HZ = "120"
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

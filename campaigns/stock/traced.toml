@@ -1,0 +1,30 @@
+# As campaigns/campaign.toml, with every run's trajectory traced at 4 rows per second,
+# for looking at the last minute of each descent of the `stock` plan:
+#
+#   scripts/run_campaign.sh stock stock_traced 12 campaigns/stock/traced.toml
+#   python scripts/thin_trace.py tail out/stock_traced results/stock_traced/traces.csv.gz --from 370
+timeout = "180s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[env]
+APOLLO_TRACE_CSV = "out/stock_traced/trace_{run_id}.csv"
+APOLLO_TRACE_EVERY = "10"
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

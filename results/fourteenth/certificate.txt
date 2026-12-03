@@ -1,0 +1,21 @@
+Monte Carlo certificate
+=======================
+claim        P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml and an altimeter error drawn from a normal distribution (mean 0, standard deviation 0.5 m)
+confidence   95%
+unit         run, drawn independently
+
+record       600 planned runs: 535 pass, 65 fail, 0 unaccounted
+             plan    sha256 67e36bb859e80aac
+             results sha256 0c9634dba3439da5
+
+pass rate    observed 89.167%
+             at least 86.851% at 95% confidence (exact, one look at the planned size)
+             at least 84.948% at 95% confidence (valid at every look)
+
+claim     one look       failures  clean units   every look     decided 
+          at this size   allowed   still needed  in plan order  after   
+80%       certified      103       -             certified      171     
+90%       inconclusive   47        192           inconclusive   600     
+95%       refuted        20        -             refuted        42      
+99%       refuted        1         -             refuted        7       
+"clean units still needed" holds only if every further unit passes.

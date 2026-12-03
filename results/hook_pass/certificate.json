@@ -1,0 +1,141 @@
+{
+  "schema": "mccert.certificate/1",
+  "generated_by": "mccert 0.1.0",
+  "claim": {
+    "statement": "P(soft landing) >= 99% over the dispersion population in campaigns/population.toml",
+    "confidence": 0.95,
+    "independent_unit": "run",
+    "method": "fixed",
+    "look_every": 1
+  },
+  "design_held_fixed": {
+    "attitude_gain": 0.04,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+  },
+  "population_drawn": {
+    "dry_mass_kg": {
+      "min_drawn": 6750.135408949256,
+      "max_drawn": 6949.235438081715,
+      "distinct": 299
+    },
+    "gravity_scale": {
+      "min_drawn": 0.9980000009901046,
+      "max_drawn": 1.0019902973073007,
+      "distinct": 299
+    },
+    "init_altitude_m": {
+      "min_drawn": 11650.033737061767,
+      "max_drawn": 11949.328461324041,
+      "distinct": 299
+    },
+    "init_crossrange_speed_mps": {
+      "min_drawn": -2.9982521927644603,
+      "max_drawn": 2.973251142752048,
+      "distinct": 299
+    },
+    "init_downrange_offset_m": {
+      "min_drawn": -1484.4453863268782,
+      "max_drawn": 1495.9463121488648,
+      "distinct": 299
+    },
+    "init_downrange_speed_mps": {
+      "min_drawn": 784.0560100048817,
+      "max_drawn": 813.9966639423583,
+      "distinct": 299
+    },
+    "init_pitch_deg": {
+      "min_drawn": -79.98982967744556,
+      "max_drawn": -70.17186201506645,
+      "distinct": 299
+    },
+    "init_vertical_speed_mps": {
+      "min_drawn": -31.92764319450529,
+      "max_drawn": -18.088963190588665,
+      "distinct": 299
+    },
+    "isp_s": {
+      "min_drawn": 308.0339666819891,
+      "max_drawn": 313.9654617881001,
+      "distinct": 299
+    },
+    "propellant_kg": {
+      "min_drawn": 3801.003702926075,
+      "max_drawn": 4199.410816552167,
+      "distinct": 299
+    },
+    "rcs_propellant_kg": {
+      "min_drawn": 180.69221327154563,
+      "max_drawn": 319.3004943201767,
+      "distinct": 299
+    },
+    "throttle_response_hz": {
+      "min_drawn": 2.039929235116663,
+      "max_drawn": 4.994973311895471,
+      "distinct": 299
+    },
+    "thrust_scale": {
+      "min_drawn": 0.9800102728478916,
+      "max_drawn": 1.0196219112084948,
+      "distinct": 299
+    }
+  },
+  "record": {
+    "plan_sha256": "534f8bc7fbab269edb20d47da5fcbe9167e996f649a493ca10bb05818e294342",
+    "results_sha256": "14ea22303a293fb225bb77c54545d56c6abd41f3502c7da4703ad0ef1bd5e391",
+    "plan_rows": 299,
+    "runs_in_record": 299,
+    "pass": 299,
+    "fail": 0,
+    "unaccounted": 0,
+    "unaccounted_reasons": {},
+    "result_rows_not_in_plan": 0,
+    "problems": []
+  },
+  "units": {
+    "count": 299,
+    "pass": 299,
+    "fail_or_unaccounted": 0
+  },
+  "fixed_size_reading": {
+    "condition": "the plan fixed the size before the first run, and this is the only look",
+    "observed_rate": 1.0,
+    "lower_bound": 0.9900308532071007,
+    "upper_bound": 1.0
+  },
+  "anytime_valid_reading": {
+    "condition": "valid at every look, in plan order, however long the campaign runs",
+    "observed_rate": 1.0,
+    "lower_bound": 0.9850348703997955,
+    "upper_bound": 1.0
+  },
+  "ladder": [
+    {
+      "claim": 0.95,
+      "smallest_clean_campaign": 59,
+      "sequential_verdict": "certified",
+      "sequential_units_at_decision": 88,
+      "fixed_size_verdict": "certified",
+      "failures_allowed_at_this_size": 8,
+      "clean_units_still_needed": null
+    },
+    {
+      "claim": 0.99,
+      "smallest_clean_campaign": 299,
+      "sequential_verdict": "inconclusive",
+      "sequential_units_at_decision": 299,
+      "fixed_size_verdict": "certified",
+      "failures_allowed_at_this_size": 0,
+      "clean_units_still_needed": null
+    }
+  ],
+  "margins": [],
+  "gate": {
+    "claim": 0.99,
+    "method": "fixed",
+    "verdict": "certified",
+    "units_at_decision": 299,
+    "exit_code": 0
+  }
+}

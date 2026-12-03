@@ -1,0 +1,27 @@
+# One run at the nominal point (every parameter at the value the example declares
+# as its default), with the trajectory traced for the comparison with Apollo 11.
+timeout = "180s"
+retries = 0
+continue_on_error = true
+workers = 1
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[env]
+APOLLO_TRACE_CSV = "out/nominal/trace_{run_id}.csv"
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

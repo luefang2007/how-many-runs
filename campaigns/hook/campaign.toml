@@ -1,0 +1,28 @@
+# As campaigns/campaign.toml, with the certificate written and the gate enforced by a
+# post_campaign hook: `elodin monte-carlo run` itself fails unless the claim named by
+# MCCERT_CLAIM is certified.
+#
+#   MCCERT_CLAIM=campaigns/hook/claim.toml elodin monte-carlo run apollo/main.py \
+#     --campaign campaigns/hook/campaign.toml --plan campaigns/ab_stock/plan.csv --out out/hook_pass
+timeout = "180s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"
+post_campaign = "hooks/certify.py"

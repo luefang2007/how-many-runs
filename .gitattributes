@@ -1,0 +1,4 @@
+# No end-of-line conversion on any platform: the plans and records are checked by
+# their sha256 (scripts/make_plans.py --check, the certificates), so a checkout must
+# give back the bytes that were committed.
+* -text

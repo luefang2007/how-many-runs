@@ -1,0 +1,37 @@
+how-many-runs
+Copyright (c) 2026 Lue Fang
+
+This repository contains files from other works.
+
+1. Elodin (https://github.com/elodin-sys/elodin), Apache License 2.0, upstream commit
+   e4351a1 (version 0.21.1). The licence text is third_party/ELODIN_LICENSE.
+
+   Copied unchanged from examples/apollo-lander/:
+     apollo/sim.py
+     apollo/reference.py
+     apollo/schematic.py
+     apollo/rcs_geometry.py
+     apollo/controller/            (the flight software, Rust)
+     apollo/data/                  (the Apollo 11 descent record used by the example)
+     apollo/hooks/mc_metrics.py
+     apollo/upstream_main.py       (examples/apollo-lander/main.py, kept for comparison)
+     campaigns/stock/spec.toml     (examples/apollo-lander/spec.toml)
+
+   Modified:
+     apollo/main.py                examples/apollo-lander/main.py with extra result
+                                   fields, an optional trajectory trace, an optional
+                                   telemetry-rate setting and an optional altimeter
+                                   error (a plan column; absent in every campaign but
+                                   the two that test it). The header of the file lists
+                                   the changes. The plant, the flight software and the
+                                   soft-landing criterion are not changed.
+     campaigns/*.toml, campaigns/*/campaign.toml, campaigns/*/traced.toml
+                                   adapted from examples/apollo-lander/campaign.toml
+                                   (paths, timeout, hooks, trace settings).
+
+2. roboeval, the replication code of
+   Lue Fang (2026), "What can a handful of initial conditions certify? Estimands,
+   few-cluster limits and valid schedules for robot policy evaluation", working paper,
+   https://doi.org/10.5281/zenodo.23632672. MIT licence.
+   Four files are copied byte for byte into third_party/roboeval/;
+   third_party/roboeval/PROVENANCE.md lists them with their hashes.

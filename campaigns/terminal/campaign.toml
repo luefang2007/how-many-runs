@@ -1,0 +1,32 @@
+# As campaigns/campaign.toml, with every run's trajectory traced at 8 rows per second,
+# for looking at the last minute of the descent across a set of dispersed flights.
+# Run with the `replay` plan (48 flights at the default gains):
+#
+#   scripts/run_campaign.sh replay terminal 12 campaigns/terminal/campaign.toml
+#   python scripts/thin_trace.py tail out/terminal results/terminal/traces.csv --from 380
+#   python scripts/thin_trace.py tail out/terminal results/terminal/descent_1hz.csv --from 0 --every 8
+timeout = "180s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[env]
+APOLLO_TRACE_CSV = "out/terminal/trace_{run_id}.csv"
+APOLLO_TRACE_EVERY = "5"
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

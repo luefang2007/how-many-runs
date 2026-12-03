@@ -1,0 +1,21 @@
+Monte Carlo certificate
+=======================
+claim        P(soft landing) >= 99% over the dispersion population in campaigns/population.toml
+confidence   95%
+unit         run, drawn independently
+
+record       299 planned runs: 299 pass, 0 fail, 0 unaccounted
+             plan    sha256 534f8bc7fbab269e
+             results sha256 14ea22303a293fb2
+
+pass rate    observed 100.000%
+             at least 99.003% at 95% confidence (exact, one look at the planned size)
+             at least 98.503% at 95% confidence (valid at every look)
+
+claim     one look       failures  clean units   every look     decided 
+          at this size   allowed   still needed  in plan order  after   
+95%       certified      8         -             certified      88      
+99%       certified      0         -             inconclusive   299     
+"clean units still needed" holds only if every further unit passes.
+
+GATE         P(pass) >= 99% at 95% confidence, fixed method: CERTIFIED

@@ -1,0 +1,23 @@
+# Shared campaign settings. The plan, the output directory and the worker count are
+# given on the command line; see scripts/run_campaign.sh.
+timeout = "180s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2240
+
+[resources.ports]
+state = 9013
+command = 9012
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

@@ -1,0 +1,39 @@
+# The claim the 3,400-run campaign is read against.
+#
+# The confidence, the ladder, the unit and the two readings were declared in
+# scripts/make_plans.py, next to the plan's seed, before the campaign started. This
+# file restates them in the form the certificate reads. It was written while the
+# campaign was running and before any of its results had been looked at; the four
+# margins below were added at that point.
+
+[claim]
+statement = "P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml"
+confidence = 0.95
+# 95% and 99%; 99.73% is three sigma, the level at which Apollo's descent planning
+# judged a plan sound ("99.7 percent", Bennett, NASA TN D-6846); 99.865% is the
+# one-sided reading of three sigma, which is this project's addition.
+ladder = [0.95, 0.99, 0.9973, 0.99865]
+unit = "run"        # every row of the plan is one independent draw
+method = "fixed"    # primary reading: one look, at all 3,400 rows
+batch = 1           # secondary reading: the anytime-valid test, replayed run by run
+
+# The pass criterion's four limits (apollo/sim.py), read as tolerance bounds.
+[[margin]]
+metric = "horizontal_speed_mps"
+limit = 1.0
+side = "upper"
+
+[[margin]]
+metric = "touchdown_speed_mps"
+limit = 3.0
+side = "upper"
+
+[[margin]]
+metric = "upright_dot"
+limit = 0.94
+side = "lower"
+
+[[margin]]
+metric = "fuel_remaining_kg"
+limit = 0.0
+side = "lower"

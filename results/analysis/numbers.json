@@ -1,0 +1,5664 @@
+{
+ "planning": {
+  "sizes": [
+   {
+    "claim": 0.9,
+    "clean_runs_at_90": 22,
+    "clean_runs_at_95": 29,
+    "clean_runs_at_99": 44,
+    "runs_allowing_1": 46,
+    "runs_allowing_2": 61,
+    "runs_allowing_3": 76,
+    "clean_runs_looking_every_run": 43
+   },
+   {
+    "claim": 0.95,
+    "clean_runs_at_90": 45,
+    "clean_runs_at_95": 59,
+    "clean_runs_at_99": 90,
+    "runs_allowing_1": 93,
+    "runs_allowing_2": 124,
+    "runs_allowing_3": 153,
+    "clean_runs_looking_every_run": 88
+   },
+   {
+    "claim": 0.99,
+    "clean_runs_at_90": 230,
+    "clean_runs_at_95": 299,
+    "clean_runs_at_99": 459,
+    "runs_allowing_1": 473,
+    "runs_allowing_2": 628,
+    "runs_allowing_3": 773,
+    "clean_runs_looking_every_run": 449
+   },
+   {
+    "claim": 0.9973,
+    "clean_runs_at_90": 852,
+    "clean_runs_at_95": 1109,
+    "clean_runs_at_99": 1704,
+    "runs_allowing_1": 1756,
+    "runs_allowing_2": 2330,
+    "runs_allowing_3": 2870,
+    "clean_runs_looking_every_run": 1670
+   },
+   {
+    "claim": 0.99865,
+    "clean_runs_at_90": 1705,
+    "clean_runs_at_95": 2218,
+    "clean_runs_at_99": 3409,
+    "runs_allowing_1": 3513,
+    "runs_allowing_2": 4662,
+    "runs_allowing_3": 5742,
+    "clean_runs_looking_every_run": 3342
+   },
+   {
+    "claim": 0.999,
+    "clean_runs_at_90": 2302,
+    "clean_runs_at_95": 2995,
+    "clean_runs_at_99": 4603,
+    "runs_allowing_1": 4742,
+    "runs_allowing_2": 6294,
+    "runs_allowing_3": 7752,
+    "clean_runs_looking_every_run": 4512
+   }
+  ],
+  "power": [
+   {
+    "claim": 0.95,
+    "true_rate": 0.97,
+    "clean_campaign_runs": 59,
+    "clean_campaign_passes_with_probability": 0.1657800712,
+    "runs_for_90_percent": 832,
+    "failures_allowed": 31
+   },
+   {
+    "claim": 0.95,
+    "true_rate": 0.99,
+    "clean_campaign_runs": 59,
+    "clean_campaign_passes_with_probability": 0.5526834772,
+    "runs_for_90_percent": 153,
+    "failures_allowed": 3
+   },
+   {
+    "claim": 0.95,
+    "true_rate": 0.999,
+    "clean_campaign_runs": 59,
+    "clean_campaign_passes_with_probability": 0.9426789412,
+    "runs_for_90_percent": 59,
+    "failures_allowed": 0
+   },
+   {
+    "claim": 0.99,
+    "true_rate": 0.995,
+    "clean_campaign_runs": 299,
+    "clean_campaign_passes_with_probability": 0.2234092461,
+    "runs_for_90_percent": 2546,
+    "failures_allowed": 17
+   },
+   {
+    "claim": 0.99,
+    "true_rate": 0.999,
+    "clean_campaign_runs": 299,
+    "clean_campaign_passes_with_probability": 0.7414484806,
+    "runs_for_90_percent": 473,
+    "failures_allowed": 1
+   },
+   {
+    "claim": 0.99,
+    "true_rate": 0.9999,
+    "clean_campaign_runs": 299,
+    "clean_campaign_passes_with_probability": 0.9705411319,
+    "runs_for_90_percent": 299,
+    "failures_allowed": 0
+   },
+   {
+    "claim": 0.99865,
+    "true_rate": 0.999,
+    "clean_campaign_runs": 2218,
+    "clean_campaign_passes_with_probability": 0.1087058422,
+    "runs_for_90_percent": 82644,
+    "failures_allowed": 94
+   },
+   {
+    "claim": 0.99865,
+    "true_rate": 0.9995,
+    "clean_campaign_runs": 2218,
+    "clean_campaign_passes_with_probability": 0.3297972054,
+    "runs_for_90_percent": 10690,
+    "failures_allowed": 8
+   },
+   {
+    "claim": 0.99865,
+    "true_rate": 0.9999,
+    "clean_campaign_runs": 2218,
+    "clean_campaign_passes_with_probability": 0.801066679,
+    "runs_for_90_percent": 3513,
+    "failures_allowed": 1
+   }
+  ],
+  "peeking": [
+   {
+    "claim": 0.95,
+    "stop_looking_after_runs": 59,
+    "false_certification_rate": 0.04849452525,
+    "betting_test_rate": 0.0
+   },
+   {
+    "claim": 0.95,
+    "stop_looking_after_runs": 118,
+    "false_certification_rate": 0.07482106024,
+    "betting_test_rate": 0.0109566368
+   },
+   {
+    "claim": 0.95,
+    "stop_looking_after_runs": 295,
+    "false_certification_rate": 0.148086791,
+    "betting_test_rate": 0.0237527256
+   },
+   {
+    "claim": 0.95,
+    "stop_looking_after_runs": 590,
+    "false_certification_rate": 0.1953205179,
+    "betting_test_rate": 0.03028078384
+   },
+   {
+    "claim": 0.95,
+    "stop_looking_after_runs": 1180,
+    "false_certification_rate": 0.2413857536,
+    "betting_test_rate": 0.03527199863
+   },
+   {
+    "claim": 0.99,
+    "stop_looking_after_runs": 299,
+    "false_certification_rate": 0.04953625664,
+    "betting_test_rate": 0.0
+   },
+   {
+    "claim": 0.99,
+    "stop_looking_after_runs": 598,
+    "false_certification_rate": 0.07556678829,
+    "betting_test_rate": 0.01096989257
+   },
+   {
+    "claim": 0.99,
+    "stop_looking_after_runs": 1495,
+    "false_certification_rate": 0.1493246635,
+    "betting_test_rate": 0.02375040086
+   },
+   {
+    "claim": 0.99,
+    "stop_looking_after_runs": 2990,
+    "false_certification_rate": 0.1967366185,
+    "betting_test_rate": 0.03037462046
+   },
+   {
+    "claim": 0.99,
+    "stop_looking_after_runs": 5980,
+    "false_certification_rate": 0.242926799,
+    "betting_test_rate": 0.03542241554
+   }
+  ],
+  "gate_operating": [
+   {
+    "true_rate": 0.95,
+    "p_certified": 9.455156819e-11,
+    "p_refuted": 0.9999994365,
+    "p_undecided": 5.633679617e-07,
+    "expected_runs": 179.7031281
+   },
+   {
+    "true_rate": 0.98,
+    "p_certified": 0.0001221384715,
+    "p_refuted": 0.3090620724,
+    "p_undecided": 0.6908157891,
+    "expected_runs": 1046.687488
+   },
+   {
+    "true_rate": 0.99,
+    "p_certified": 0.0197142113,
+    "p_refuted": 0.001404414054,
+    "p_undecided": 0.9788813747,
+    "expected_runs": 1187.261302
+   },
+   {
+    "true_rate": 0.995,
+    "p_certified": 0.2883078018,
+    "p_refuted": 3.322455875e-05,
+    "p_undecided": 0.7116589736,
+    "expected_runs": 1061.145669
+   },
+   {
+    "true_rate": 0.999,
+    "p_certified": 0.9811838988,
+    "p_refuted": 3.152596727e-08,
+    "p_undecided": 0.01881606966,
+    "expected_runs": 577.237574
+   },
+   {
+    "true_rate": 0.9999,
+    "p_certified": 0.9999961226,
+    "p_refuted": 2.779957519e-12,
+    "p_undecided": 3.877397376e-06,
+    "expected_runs": 460.9980128
+   },
+   {
+    "true_rate": 1.0,
+    "p_certified": 1.0,
+    "p_refuted": 0.0,
+    "p_undecided": 0.0,
+    "expected_runs": 450.0
+   }
+  ],
+  "frontier": [
+   {
+    "clusters": 10,
+    "icc_bound": 0.01,
+    "certifies_with_1_run_each": 0.7411344491,
+    "certifies_with_10_runs_each": 0.9690156205,
+    "certifies_with_100_runs_each": 0.9950336607,
+    "ceiling_any_number_of_runs": 0.9965193289
+   },
+   {
+    "clusters": 10,
+    "icc_bound": 0.1,
+    "certifies_with_1_run_each": 0.7411344491,
+    "certifies_with_10_runs_each": 0.9530564139,
+    "certifies_with_100_runs_each": 0.9662504887,
+    "ceiling_any_number_of_runs": 0.9662505265
+   },
+   {
+    "clusters": 10,
+    "icc_bound": 0.5,
+    "certifies_with_1_run_each": 0.7411344491,
+    "certifies_with_10_runs_each": 0.8512902855,
+    "certifies_with_100_runs_each": 0.8513236292,
+    "ceiling_any_number_of_runs": 0.8513236292
+   },
+   {
+    "clusters": 10,
+    "icc_bound": 1.0,
+    "certifies_with_1_run_each": 0.7411344491,
+    "certifies_with_10_runs_each": 0.7411344491,
+    "certifies_with_100_runs_each": 0.7411344491,
+    "ceiling_any_number_of_runs": 0.7411344491
+   },
+   {
+    "clusters": 30,
+    "icc_bound": 0.01,
+    "certifies_with_1_run_each": 0.9049661471,
+    "certifies_with_10_runs_each": 0.9895958574,
+    "certifies_with_100_runs_each": 0.9984002054,
+    "ceiling_any_number_of_runs": 0.9989509645
+   },
+   {
+    "clusters": 30,
+    "icc_bound": 0.1,
+    "certifies_with_1_run_each": 0.9049661471,
+    "certifies_with_10_runs_each": 0.984572398,
+    "certifies_with_100_runs_each": 0.9896076555,
+    "ceiling_any_number_of_runs": 0.9896077617
+   },
+   {
+    "clusters": 30,
+    "icc_bound": 0.5,
+    "certifies_with_1_run_each": 0.9049661471,
+    "certifies_with_10_runs_each": 0.9500819067,
+    "certifies_with_100_runs_each": 0.9501125765,
+    "ceiling_any_number_of_runs": 0.9501125765
+   },
+   {
+    "clusters": 30,
+    "icc_bound": 1.0,
+    "certifies_with_1_run_each": 0.9049661471,
+    "certifies_with_10_runs_each": 0.9049661471,
+    "certifies_with_100_runs_each": 0.9049661471,
+    "ceiling_any_number_of_runs": 0.9049661471
+   },
+   {
+    "clusters": 59,
+    "icc_bound": 0.01,
+    "certifies_with_1_run_each": 0.9504923901,
+    "certifies_with_10_runs_each": 0.9946999954,
+    "certifies_with_100_runs_each": 0.9991928328,
+    "ceiling_any_number_of_runs": 0.9994794084
+   },
+   {
+    "clusters": 59,
+    "icc_bound": 0.1,
+    "certifies_with_1_run_each": 0.9504923901,
+    "certifies_with_10_runs_each": 0.9921800231,
+    "certifies_with_100_runs_each": 0.9948182758,
+    "ceiling_any_number_of_runs": 0.9948183615
+   },
+   {
+    "clusters": 59,
+    "icc_bound": 0.5,
+    "certifies_with_1_run_each": 0.9504923901,
+    "certifies_with_10_runs_each": 0.9745982257,
+    "certifies_with_100_runs_each": 0.9746178913,
+    "ceiling_any_number_of_runs": 0.9746178913
+   },
+   {
+    "clusters": 59,
+    "icc_bound": 1.0,
+    "certifies_with_1_run_each": 0.9504923901,
+    "certifies_with_10_runs_each": 0.9504923901,
+    "certifies_with_100_runs_each": 0.9504923901,
+    "ceiling_any_number_of_runs": 0.9504923901
+   },
+   {
+    "clusters": 299,
+    "icc_bound": 0.01,
+    "certifies_with_1_run_each": 0.9900308532,
+    "certifies_with_10_runs_each": 0.998952565,
+    "certifies_with_100_runs_each": 0.999841721,
+    "ceiling_any_number_of_runs": 0.9998993148
+   },
+   {
+    "clusters": 299,
+    "icc_bound": 0.1,
+    "certifies_with_1_run_each": 0.9900308532,
+    "certifies_with_10_runs_each": 0.9984607894,
+    "certifies_with_100_runs_each": 0.9989940354,
+    "ceiling_any_number_of_runs": 0.9989940598
+   },
+   {
+    "clusters": 299,
+    "icc_bound": 0.5,
+    "certifies_with_1_run_each": 0.9900308532,
+    "certifies_with_10_runs_each": 0.9949857762,
+    "certifies_with_100_runs_each": 0.9949904562,
+    "ceiling_any_number_of_runs": 0.9949904562
+   },
+   {
+    "clusters": 299,
+    "icc_bound": 1.0,
+    "certifies_with_1_run_each": 0.9900308532,
+    "certifies_with_10_runs_each": 0.9900308532,
+    "certifies_with_100_runs_each": 0.9900308532,
+    "ceiling_any_number_of_runs": 0.9900308532
+   }
+  ],
+  "clusters_needed": [
+   {
+    "claim": 0.95,
+    "icc_bound": 0.01,
+    "clusters": 2
+   },
+   {
+    "claim": 0.95,
+    "icc_bound": 0.1,
+    "clusters": 8
+   },
+   {
+    "claim": 0.95,
+    "icc_bound": 0.5,
+    "clusters": 30
+   },
+   {
+    "claim": 0.95,
+    "icc_bound": 1.0,
+    "clusters": 59
+   },
+   {
+    "claim": 0.99,
+    "icc_bound": 0.01,
+    "clusters": 5
+   },
+   {
+    "claim": 0.99,
+    "icc_bound": 0.1,
+    "clusters": 32
+   },
+   {
+    "claim": 0.99,
+    "icc_bound": 0.5,
+    "clusters": 150
+   },
+   {
+    "claim": 0.99,
+    "icc_bound": 1.0,
+    "clusters": 299
+   },
+   {
+    "claim": 0.9973,
+    "icc_bound": 0.01,
+    "clusters": 13
+   },
+   {
+    "claim": 0.9973,
+    "icc_bound": 0.1,
+    "clusters": 113
+   },
+   {
+    "claim": 0.9973,
+    "icc_bound": 0.5,
+    "clusters": 555
+   },
+   {
+    "claim": 0.9973,
+    "icc_bound": 1.0,
+    "clusters": 1109
+   }
+  ],
+  "hypercube_example": {
+   "runs": 5,
+   "true_pass_rate": 0.52,
+   "clean_probability_latin_hypercube": 0.1,
+   "clean_probability_independent": 0.0380204032,
+   "claim_a_clean_record_would_certify": 0.5492802717,
+   "ceiling_ratio_59_runs_at_95": 1.137490953,
+   "ceiling_ratio_299_runs_at_99": 1.033552666
+  },
+  "suite_of_30_ceiling": 0.9049661471,
+  "suite_of_300_ceiling": 0.9900639181
+ },
+ "stock": {
+  "runs": 30,
+  "pass": 23,
+  "fail": 7,
+  "interval_if_runs_were_independent": [
+   0.577163477,
+   0.900662135
+  ],
+  "upstream_report_prints": {
+   "runs completed": "23/30",
+   "soft landings": "23/23",
+   "success rate": "100.000%"
+  },
+  "same_verdicts_from_unmodified_upstream": true,
+  "one_run_per_attitude_gain_stratum": true,
+  "failing_strata": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "highest_failing_attitude_gain": 0.03695816657,
+  "lowest_passing_attitude_gain": 0.03749720189,
+  "failures_with_horizontal_speed_over_limit": 7,
+  "failing_horizontal_speed": {
+   "min": 1.179861668,
+   "median": 1.657848668,
+   "max": 1.755350963,
+   "mean": 1.550633335,
+   "sd": 0.2059350485
+  },
+  "failing_vertical_speed": {
+   "min": 0.3761718513,
+   "median": 0.4134404094,
+   "max": 0.4406783615,
+   "mean": 0.4097505647,
+   "sd": 0.0229040523
+  },
+  "share_of_gain_range_below_0.0375": 0.25
+ },
+ "gainbox": {
+  "gain_sets": 30,
+  "flights_each": 10,
+  "runs": 300,
+  "pass": 232,
+  "fail": 68,
+  "unaccounted": 0,
+  "gain_sets_all_pass": 23,
+  "gain_sets_all_fail": 6,
+  "gain_sets_mixed": 1,
+  "by_attitude_gain": [
+   {
+    "attitude_gain": 0.03052235439,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03191281079,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03248487272,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03345094205,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03471517717,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.0359880151,
+    "pass": 2,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03695816657,
+    "pass": 0,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03749720189,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03847644668,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.03987450642,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.040930372,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04117880886,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04255879071,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04379633273,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04499427162,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04551536153,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04675130882,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04729481465,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04886521283,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.04937820974,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05016634522,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05164767944,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05278813042,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05373568687,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05432415007,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05586295307,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05643920378,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.0576256162,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05873713003,
+    "pass": 10,
+    "of": 10
+   },
+   {
+    "attitude_gain": 0.05951422998,
+    "pass": 10,
+    "of": 10
+   }
+  ],
+  "icc": 0.967287084,
+  "design_effect": 9.705583756,
+  "effective_runs": 30.91004184,
+  "pooled_interval": [
+   0.7217091549,
+   0.8194691834
+  ],
+  "pooled_width": 0.09776002848,
+  "valid_interval_one_flight_per_gain_set": [
+   0.577163477,
+   0.900662135
+  ],
+  "valid_width": 0.323498658,
+  "width_ratio": 3.309109695,
+  "cluster_mean_lower_bound_anytime": 0.5455254191,
+  "failures_with_horizontal_speed_over_limit": 68
+ },
+ "hypercubes": {
+  "hypercubes": 8,
+  "runs_each": 30,
+  "unaccounted": 0,
+  "failures_per_hypercube": [
+   6,
+   5,
+   9,
+   7,
+   8,
+   7,
+   7,
+   9
+  ],
+  "runs_below_gain_0.037_per_hypercube": [
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7
+  ],
+  "pass_rate_overall": 0.7583333333,
+  "sd_of_failure_count_observed": 1.38873015,
+  "sd_of_failure_count_if_independent": 2.34476367,
+  "highest_failing_attitude_gain": 0.03831023877,
+  "lowest_passing_attitude_gain": 0.03161533928
+ },
+ "cliff": {
+  "levels": [
+   {
+    "attitude_gain": 0.03,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.838928156,
+     "median": 1.867876628,
+     "max": 1.896801865,
+     "mean": 1.866181088,
+     "sd": 0.01367469126
+    },
+    "touchdown_time": {
+     "min": 469.6416667,
+     "median": 470.0166667,
+     "max": 470.2166667,
+     "mean": 470.0154167,
+     "sd": 0.1550625935
+    }
+   },
+   {
+    "attitude_gain": 0.031,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.773848779,
+     "median": 1.811293009,
+     "max": 1.827143272,
+     "mean": 1.808593491,
+     "sd": 0.01277066615
+    },
+    "touchdown_time": {
+     "min": 469.2416667,
+     "median": 469.4666667,
+     "max": 469.6416667,
+     "mean": 469.4604167,
+     "sd": 0.124835418
+    }
+   },
+   {
+    "attitude_gain": 0.032,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.666949925,
+     "median": 1.704487618,
+     "max": 1.72624907,
+     "mean": 1.70329405,
+     "sd": 0.01327642643
+    },
+    "touchdown_time": {
+     "min": 468.7166667,
+     "median": 468.9291667,
+     "max": 469.1416667,
+     "mean": 468.9191667,
+     "sd": 0.1366661318
+    }
+   },
+   {
+    "attitude_gain": 0.033,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.536052913,
+     "median": 1.573862654,
+     "max": 1.596711332,
+     "mean": 1.573810035,
+     "sd": 0.01520764453
+    },
+    "touchdown_time": {
+     "min": 468.1666667,
+     "median": 468.4041667,
+     "max": 468.6666667,
+     "mean": 468.4041667,
+     "sd": 0.1348732348
+    }
+   },
+   {
+    "attitude_gain": 0.034,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.390714229,
+     "median": 1.43541181,
+     "max": 1.455845916,
+     "mean": 1.432019128,
+     "sd": 0.01936824366
+    },
+    "touchdown_time": {
+     "min": 467.6666667,
+     "median": 467.9166667,
+     "max": 468.1666667,
+     "mean": 467.9116667,
+     "sd": 0.1344090379
+    }
+   },
+   {
+    "attitude_gain": 0.035,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.260319981,
+     "median": 1.297617598,
+     "max": 1.332166845,
+     "mean": 1.296527309,
+     "sd": 0.02208958919
+    },
+    "touchdown_time": {
+     "min": 467.1666667,
+     "median": 467.3916667,
+     "max": 467.6916667,
+     "mean": 467.4054167,
+     "sd": 0.1319078127
+    }
+   },
+   {
+    "attitude_gain": 0.036,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.132893497,
+     "median": 1.16674169,
+     "max": 1.222955136,
+     "mean": 1.169625619,
+     "sd": 0.02605595925
+    },
+    "touchdown_time": {
+     "min": 466.6916667,
+     "median": 466.9041667,
+     "max": 467.1916667,
+     "mean": 466.9179167,
+     "sd": 0.127081356
+    }
+   },
+   {
+    "attitude_gain": 0.037,
+    "pass": 0,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 1.001133906,
+     "median": 1.049436932,
+     "max": 1.102848652,
+     "mean": 1.047706874,
+     "sd": 0.0272552518
+    },
+    "touchdown_time": {
+     "min": 466.3166667,
+     "median": 466.5166667,
+     "max": 466.7666667,
+     "mean": 466.5066667,
+     "sd": 0.1176524767
+    }
+   },
+   {
+    "attitude_gain": 0.038,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.8773205104,
+     "median": 0.9390731194,
+     "max": 0.9931219525,
+     "mean": 0.9349377334,
+     "sd": 0.0305717174
+    },
+    "touchdown_time": {
+     "min": 466.0166667,
+     "median": 466.1791667,
+     "max": 466.4166667,
+     "mean": 466.1766667,
+     "sd": 0.1055686357
+    }
+   },
+   {
+    "attitude_gain": 0.039,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.7820862308,
+     "median": 0.8348832917,
+     "max": 0.8863034999,
+     "mean": 0.8309644333,
+     "sd": 0.02966081973
+    },
+    "touchdown_time": {
+     "min": 465.7666667,
+     "median": 465.9291667,
+     "max": 466.1166667,
+     "mean": 465.9154167,
+     "sd": 0.09982715325
+    }
+   },
+   {
+    "attitude_gain": 0.04,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.6790391484,
+     "median": 0.7381461269,
+     "max": 0.802362235,
+     "mean": 0.7372426763,
+     "sd": 0.0332190641
+    },
+    "touchdown_time": {
+     "min": 465.5416667,
+     "median": 465.6916667,
+     "max": 465.8416667,
+     "mean": 465.6866667,
+     "sd": 0.08568608559
+    }
+   },
+   {
+    "attitude_gain": 0.041,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.5824708654,
+     "median": 0.6547836359,
+     "max": 0.7346929856,
+     "mean": 0.6523369912,
+     "sd": 0.03761743149
+    },
+    "touchdown_time": {
+     "min": 465.3666667,
+     "median": 465.4916667,
+     "max": 465.6166667,
+     "mean": 465.4916667,
+     "sd": 0.07822033657
+    }
+   },
+   {
+    "attitude_gain": 0.042,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.5137786361,
+     "median": 0.5739804989,
+     "max": 0.6683697116,
+     "mean": 0.5760014633,
+     "sd": 0.03768592455
+    },
+    "touchdown_time": {
+     "min": 465.1916667,
+     "median": 465.3166667,
+     "max": 465.4416667,
+     "mean": 465.3204167,
+     "sd": 0.07401768992
+    }
+   },
+   {
+    "attitude_gain": 0.043,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.4235422822,
+     "median": 0.5057729992,
+     "max": 0.5945273668,
+     "mean": 0.5020258387,
+     "sd": 0.03953084159
+    },
+    "touchdown_time": {
+     "min": 465.0166667,
+     "median": 465.1541667,
+     "max": 465.2916667,
+     "mean": 465.1491667,
+     "sd": 0.08433173842
+    }
+   },
+   {
+    "attitude_gain": 0.044,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.3626240013,
+     "median": 0.4411311603,
+     "max": 0.5042363375,
+     "mean": 0.4348786703,
+     "sd": 0.03531535084
+    },
+    "touchdown_time": {
+     "min": 464.7666667,
+     "median": 464.9791667,
+     "max": 465.0916667,
+     "mean": 464.9666667,
+     "sd": 0.09032106475
+    }
+   },
+   {
+    "attitude_gain": 0.045,
+    "pass": 20,
+    "of": 20,
+    "horizontal_speed": {
+     "min": 0.3032917436,
+     "median": 0.3844375175,
+     "max": 0.4326495565,
+     "mean": 0.3744553046,
+     "sd": 0.03432468022
+    },
+    "touchdown_time": {
+     "min": 464.5416667,
+     "median": 464.8041667,
+     "max": 464.8916667,
+     "mean": 464.7766667,
+     "sd": 0.08973645624
+    }
+   }
+  ],
+  "flights": 20,
+  "unaccounted": 0,
+  "highest_gain_with_no_pass": 0.037,
+  "lowest_gain_with_all_pass": 0.038,
+  "levels_with_mixed_outcomes": 0,
+  "every_flight_has_the_same_pass_pattern": true,
+  "gain_where_median_speed_meets_limit": 0.03744794513,
+  "default_gain": 0.04,
+  "default_gain_margin_fraction": 0.06380137182
+ },
+ "replay": {
+  "executions": [
+   {
+    "record": "replay_w12_a",
+    "workers": 12,
+    "runs": 48,
+    "runs_with_a_timed_out_exchange": 0,
+    "timed_out_exchanges": 0,
+    "runs_differing_from_first_execution": 0,
+    "largest_touchdown_shift_m": 0.0,
+    "largest_fuel_shift_kg": 0.0,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "scored_pass_by_runner": 48
+   },
+   {
+    "record": "replay_w04",
+    "workers": 4,
+    "runs": 48,
+    "runs_with_a_timed_out_exchange": 0,
+    "timed_out_exchanges": 0,
+    "runs_differing_from_first_execution": 0,
+    "largest_touchdown_shift_m": 0.0,
+    "largest_fuel_shift_kg": 0.0,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "scored_pass_by_runner": 48
+   },
+   {
+    "record": "replay_w12_b",
+    "workers": 12,
+    "runs": 48,
+    "runs_with_a_timed_out_exchange": 0,
+    "timed_out_exchanges": 0,
+    "runs_differing_from_first_execution": 0,
+    "largest_touchdown_shift_m": 0.0,
+    "largest_fuel_shift_kg": 0.0,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "scored_pass_by_runner": 48
+   },
+   {
+    "record": "replay_w24",
+    "workers": 24,
+    "runs": 48,
+    "runs_with_a_timed_out_exchange": 2,
+    "timed_out_exchanges": 6,
+    "runs_differing_from_first_execution": 2,
+    "largest_touchdown_shift_m": 31.58525856,
+    "largest_fuel_shift_kg": 10.0780102,
+    "pass": 46,
+    "fail": 0,
+    "unaccounted": 2,
+    "scored_pass_by_runner": 48
+   }
+  ]
+ },
+ "guidance_rate": {
+  "runs": 48,
+  "exchanges_per_run_as_shipped": {
+   "min": 3724.0,
+   "median": 3725.5,
+   "max": 3728.0,
+   "mean": 3725.666667,
+   "sd": 0.9748613286
+  },
+  "exchanges_per_run_at_documented_rate": {
+   "min": 11167.0,
+   "median": 11170.0,
+   "max": 11177.0,
+   "mean": 11170.91667,
+   "sd": 2.508142767
+  },
+  "post_step_every_n_ticks_as_shipped": 3.0,
+  "post_step_every_n_ticks_at_120hz_telemetry": 1.0,
+  "pass_as_shipped": 48,
+  "pass_at_documented_rate": 48,
+  "unaccounted_at_documented_rate": 0,
+  "paired_change_horizontal_speed_mps": {
+   "median": -0.04220247466,
+   "low": -0.04617501819,
+   "high": -0.03804631081,
+   "min": -0.05870554193,
+   "max": -0.02323266547
+  },
+  "paired_change_t_touchdown_s": {
+   "median": -0.275,
+   "low": -0.2833333333,
+   "high": -0.2666666667,
+   "min": -0.325,
+   "max": -0.1666666667
+  },
+  "paired_change_fuel_remaining_kg": {
+   "median": 1.32932499,
+   "low": 1.26297082,
+   "high": 1.542985532,
+   "min": -3.927346623,
+   "max": 3.799619958
+  },
+  "paired_change_td_x_m": {
+   "median": 2.996592702,
+   "low": 1.117665318,
+   "high": 5.029242723,
+   "min": -10.56771157,
+   "max": 46.13860716
+  },
+  "horizontal_speed_as_shipped": {
+   "min": 0.6464025451,
+   "median": 0.7115007709,
+   "max": 0.819469618,
+   "mean": 0.7161815166,
+   "sd": 0.04349151653
+  },
+  "horizontal_speed_at_documented_rate": {
+   "min": 0.6010010768,
+   "median": 0.6630036385,
+   "max": 0.7772928198,
+   "mean": 0.6735222507,
+   "sd": 0.04485640608
+  }
+ },
+ "development": {
+  "runs": 400,
+  "pass": 400,
+  "fail": 0,
+  "unaccounted": 0,
+  "horizontal_speed": {
+   "min": 0.6138765626,
+   "median": 0.7151424658,
+   "max": 0.8329916385,
+   "mean": 0.7154187158,
+   "sd": 0.03995133795
+  },
+  "touchdown_time": {
+   "min": 465.4666667,
+   "median": 465.6916667,
+   "max": 466.0166667,
+   "mean": 465.6975417,
+   "sd": 0.10216876
+  },
+  "first_throttle_down_s": {
+   "min": 0.04166666667,
+   "median": 65.79166667,
+   "max": 119.9166667,
+   "mean": 66.01447917,
+   "sd": 22.05054081
+  },
+  "runs_throttled_down_in_first_second": 18,
+  "drivers": [
+   {
+    "variable": "init_downrange_offset_m",
+    "correlation_with_horizontal_speed": -0.837388786
+   },
+   {
+    "variable": "init_downrange_speed_mps",
+    "correlation_with_horizontal_speed": -0.4014325244
+   },
+   {
+    "variable": "propellant_kg",
+    "correlation_with_horizontal_speed": -0.1970665046
+   },
+   {
+    "variable": "init_altitude_m",
+    "correlation_with_horizontal_speed": 0.1731929722
+   }
+  ]
+ },
+ "certify": {
+  "certificate": {
+   "schema": "mccert.certificate/1",
+   "generated_by": "mccert 0.1.0",
+   "claim": {
+    "statement": "P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml",
+    "confidence": 0.95,
+    "independent_unit": "run",
+    "method": "fixed",
+    "look_every": 1
+   },
+   "design_held_fixed": {
+    "attitude_gain": 0.04,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+   },
+   "population_drawn": {
+    "dry_mass_kg": {
+     "min_drawn": 6750.153406,
+     "max_drawn": 6949.9929,
+     "distinct": 3400
+    },
+    "gravity_scale": {
+     "min_drawn": 0.9980001959,
+     "max_drawn": 1.001998899,
+     "distinct": 3400
+    },
+    "init_altitude_m": {
+     "min_drawn": 11650.20458,
+     "max_drawn": 11949.96407,
+     "distinct": 3400
+    },
+    "init_crossrange_speed_mps": {
+     "min_drawn": -2.99950974,
+     "max_drawn": 2.997400281,
+     "distinct": 3400
+    },
+    "init_downrange_offset_m": {
+     "min_drawn": -1499.309075,
+     "max_drawn": 1499.871518,
+     "distinct": 3400
+    },
+    "init_downrange_speed_mps": {
+     "min_drawn": 784.0062225,
+     "max_drawn": 813.9996489,
+     "distinct": 3400
+    },
+    "init_pitch_deg": {
+     "min_drawn": -79.99427112,
+     "max_drawn": -70.00019344,
+     "distinct": 3400
+    },
+    "init_vertical_speed_mps": {
+     "min_drawn": -31.99688879,
+     "max_drawn": -18.00115862,
+     "distinct": 3400
+    },
+    "isp_s": {
+     "min_drawn": 308.0007204,
+     "max_drawn": 313.998916,
+     "distinct": 3400
+    },
+    "propellant_kg": {
+     "min_drawn": 3800.270132,
+     "max_drawn": 4199.807061,
+     "distinct": 3400
+    },
+    "rcs_propellant_kg": {
+     "min_drawn": 180.0048289,
+     "max_drawn": 319.9783782,
+     "distinct": 3400
+    },
+    "throttle_response_hz": {
+     "min_drawn": 2.000833731,
+     "max_drawn": 4.998489282,
+     "distinct": 3400
+    },
+    "thrust_scale": {
+     "min_drawn": 0.9800194646,
+     "max_drawn": 1.019998542,
+     "distinct": 3400
+    }
+   },
+   "record": {
+    "plan_sha256": "97c6cbd2bc39dad34783f9ea61c2d263ee6007ae9bce9d351da015adf18ac0db",
+    "results_sha256": "a7aa8d779123aa268218c2324406c70e687982123ab7b7e746ed9a497d7057a0",
+    "plan_rows": 3400,
+    "runs_in_record": 3400,
+    "pass": 3400,
+    "fail": 0,
+    "unaccounted": 0,
+    "unaccounted_reasons": {},
+    "reflown_rows": [
+     {
+      "run_id": "run_0003250",
+      "source": "repairs/01",
+      "results_sha256": "36f8781a7a07d37d27c35d87dbb1ee911a2c0f2889f59e47bad5fed4b1a38921",
+      "plan_row": 3251,
+      "was": "udp_timeouts = 3.0",
+      "now": "pass",
+      "used": true,
+      "note": ""
+     }
+    ],
+    "as_first_run": {
+     "pass": 3399,
+     "fail": 0,
+     "unaccounted": 1
+    },
+    "result_rows_not_in_plan": 0,
+    "problems": []
+   },
+   "units": {
+    "count": 3400,
+    "pass": 3400,
+    "fail_or_unaccounted": 0
+   },
+   "fixed_size_reading": {
+    "condition": "the plan fixed the size before the first run, and this is the only look",
+    "observed_rate": 1.0,
+    "lower_bound": 0.9991192903,
+    "upper_bound": 1.0
+   },
+   "anytime_valid_reading": {
+    "condition": "valid at every look, in plan order, however long the campaign runs",
+    "observed_rate": 1.0,
+    "lower_bound": 0.9986734025,
+    "upper_bound": 1.0
+   },
+   "ladder": [
+    {
+     "claim": 0.95,
+     "smallest_clean_campaign": 59,
+     "sequential_verdict": "certified",
+     "sequential_units_at_decision": 88,
+     "fixed_size_verdict": "certified",
+     "failures_allowed_at_this_size": 148,
+     "clean_units_still_needed": null
+    },
+    {
+     "claim": 0.99,
+     "smallest_clean_campaign": 299,
+     "sequential_verdict": "certified",
+     "sequential_units_at_decision": 449,
+     "fixed_size_verdict": "certified",
+     "failures_allowed_at_this_size": 24,
+     "clean_units_still_needed": null
+    },
+    {
+     "claim": 0.9973,
+     "smallest_clean_campaign": 1109,
+     "sequential_verdict": "certified",
+     "sequential_units_at_decision": 1670,
+     "fixed_size_verdict": "certified",
+     "failures_allowed_at_this_size": 4,
+     "clean_units_still_needed": null
+    },
+    {
+     "claim": 0.99865,
+     "smallest_clean_campaign": 2218,
+     "sequential_verdict": "certified",
+     "sequential_units_at_decision": 3342,
+     "fixed_size_verdict": "certified",
+     "failures_allowed_at_this_size": 0,
+     "clean_units_still_needed": null
+    }
+   ],
+   "margins": [
+    {
+     "metric": "horizontal_speed_mps",
+     "limit": 1.0,
+     "side": "upper",
+     "worst_observed": 0.8567615466,
+     "median_observed": 0.7128449228,
+     "bounds": [
+      {
+       "content": 0.95,
+       "rank": 149,
+       "bound": 0.7846474135,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99,
+       "rank": 25,
+       "bound": 0.8214021084,
+       "inside_limit": true
+      },
+      {
+       "content": 0.9973,
+       "rank": 5,
+       "bound": 0.8441583329,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99865,
+       "rank": 1,
+       "bound": 0.8567615466,
+       "inside_limit": true
+      }
+     ]
+    },
+    {
+     "metric": "touchdown_speed_mps",
+     "limit": 3.0,
+     "side": "upper",
+     "worst_observed": 0.4775419566,
+     "median_observed": 0.4691557947,
+     "bounds": [
+      {
+       "content": 0.95,
+       "rank": 149,
+       "bound": 0.47405474,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99,
+       "rank": 25,
+       "bound": 0.475600605,
+       "inside_limit": true
+      },
+      {
+       "content": 0.9973,
+       "rank": 5,
+       "bound": 0.4764493996,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99865,
+       "rank": 1,
+       "bound": 0.4775419566,
+       "inside_limit": true
+      }
+     ]
+    },
+    {
+     "metric": "upright_dot",
+     "limit": 0.94,
+     "side": "lower",
+     "worst_observed": 0.9912850065,
+     "median_observed": 0.9923941273,
+     "bounds": [
+      {
+       "content": 0.95,
+       "rank": 149,
+       "bound": 0.9917601128,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99,
+       "rank": 25,
+       "bound": 0.9915984207,
+       "inside_limit": true
+      },
+      {
+       "content": 0.9973,
+       "rank": 5,
+       "bound": 0.9914609519,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99865,
+       "rank": 1,
+       "bound": 0.9912850065,
+       "inside_limit": true
+      }
+     ]
+    },
+    {
+     "metric": "fuel_remaining_kg",
+     "limit": 0.0,
+     "side": "lower",
+     "worst_observed": 126.6809313,
+     "median_observed": 334.4168635,
+     "bounds": [
+      {
+       "content": 0.95,
+       "rank": 149,
+       "bound": 194.1663865,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99,
+       "rank": 25,
+       "bound": 162.5366475,
+       "inside_limit": true
+      },
+      {
+       "content": 0.9973,
+       "rank": 5,
+       "bound": 143.4949125,
+       "inside_limit": true
+      },
+      {
+       "content": 0.99865,
+       "rank": 1,
+       "bound": 126.6809313,
+       "inside_limit": true
+      }
+     ]
+    }
+   ],
+   "gate": null
+  },
+  "as_first_run": {
+   "pass": 3399,
+   "fail": 0,
+   "unaccounted": 1,
+   "scored_pass_by_runner": 3400,
+   "fixed_size_lower_bound": 0.9986055137,
+   "anytime_lower_bound": 0.9979861455,
+   "rungs_certified": [
+    0.95,
+    0.99,
+    0.9973
+   ],
+   "runs_with_a_timed_out_exchange": [
+    {
+     "run_id": "run_0003250",
+     "plan_row": 3251,
+     "reason": "udp_timeouts = 3.0",
+     "upright_dot_as_flown": 0.9835088057,
+     "horizontal_speed_as_flown": 0.6599868268
+    }
+   ],
+   "upright_dot_of_valid_runs": {
+    "min": 0.9912850065,
+    "median": 0.9923940998,
+    "max": 0.9934436703,
+    "mean": 0.9923886079,
+    "sd": 0.0003578188726
+   }
+  },
+  "reflown_rows": [
+   {
+    "run_id": "run_0003250",
+    "source": "repairs/01",
+    "results_sha256": "36f8781a7a07d37d27c35d87dbb1ee911a2c0f2889f59e47bad5fed4b1a38921",
+    "plan_row": 3251,
+    "was": "udp_timeouts = 3.0",
+    "now": "pass",
+    "used": true,
+    "note": ""
+   }
+  ],
+  "path": [
+   {
+    "runs": 59,
+    "pass": 59,
+    "fixed_size_lower_bound": 0.9504923901,
+    "anytime_lower_bound": 0.9267804405
+   },
+   {
+    "runs": 88,
+    "pass": 88,
+    "fixed_size_lower_bound": 0.9665305111,
+    "anytime_lower_bound": 0.9501999307
+   },
+   {
+    "runs": 100,
+    "pass": 100,
+    "fixed_size_lower_bound": 0.9704869504,
+    "anytime_lower_bound": 0.9560213197
+   },
+   {
+    "runs": 299,
+    "pass": 299,
+    "fixed_size_lower_bound": 0.9900308532,
+    "anytime_lower_bound": 0.9850348704
+   },
+   {
+    "runs": 450,
+    "pass": 450,
+    "fixed_size_lower_bound": 0.9933649271,
+    "anytime_lower_bound": 0.9900273019
+   },
+   {
+    "runs": 1000,
+    "pass": 1000,
+    "fixed_size_lower_bound": 0.9970087505,
+    "anytime_lower_bound": 0.9954979063
+   },
+   {
+    "runs": 1109,
+    "pass": 1109,
+    "fixed_size_lower_bound": 0.9973023537,
+    "anytime_lower_bound": 0.9959393569
+   },
+   {
+    "runs": 2000,
+    "pass": 2000,
+    "fixed_size_lower_bound": 0.9985032551,
+    "anytime_lower_bound": 0.9977460015
+   },
+   {
+    "runs": 2218,
+    "pass": 2218,
+    "fixed_size_lower_bound": 0.998650266,
+    "anytime_lower_bound": 0.9979672777
+   },
+   {
+    "runs": 3000,
+    "pass": 3000,
+    "fixed_size_lower_bound": 0.999001921,
+    "anytime_lower_bound": 0.9984966775
+   },
+   {
+    "runs": 3400,
+    "pass": 3400,
+    "fixed_size_lower_bound": 0.9991192903,
+    "anytime_lower_bound": 0.9986734025
+   }
+  ],
+  "workers": 12,
+  "wall_minutes": 54.55796667,
+  "runs_per_minute": 62.31903804,
+  "horizontal_speed": {
+   "min": 0.6108044709,
+   "median": 0.7128449228,
+   "max": 0.8567615466,
+   "mean": 0.7157087439,
+   "sd": 0.04093421636
+  },
+  "touchdown_time": {
+   "min": 465.4166667,
+   "median": 465.6916667,
+   "max": 466.0416667,
+   "mean": 465.6957475,
+   "sd": 0.1013428559
+  },
+  "fraction_of_limit_used_by_worst_run": 0.8567615466
+ },
+ "comparisons": {
+  "pairs": 299,
+  "baseline": {
+   "pass": 299,
+   "fail": 0,
+   "unaccounted": 0
+  },
+  "ab_calibrated": {
+   "design": {
+    "attitude_gain": 0.04255879071,
+    "horizontal_gain": 0.09607289494,
+    "track_gain": 0.03300056735,
+    "vertical_gain": 0.5749323665
+   },
+   "pass": 299,
+   "fail": 0,
+   "unaccounted": 0,
+   "both_pass": 299,
+   "regressions": 0,
+   "fixes": 0,
+   "both_fail": 0,
+   "regression_rate_upper_bound": 0.009969146793,
+   "p_value_candidate_is_worse": 1.0,
+   "difference_lower_bound_anytime": -0.02694264525,
+   "difference_upper_bound_anytime": 0.02694264525,
+   "pairs_until_shown_worse": null,
+   "regression_free_99_verdict": "inconclusive",
+   "regression_free_99_pairs": 299,
+   "change_horizontal_speed_mps": {
+    "baseline_median": 0.716663245,
+    "candidate_median": 0.485822425,
+    "paired_median_change": -0.2286984621,
+    "low": -0.2312869757,
+    "high": -0.226773864,
+    "pairing_gain": 10.88880493
+   },
+   "change_fuel_remaining_kg": {
+    "baseline_median": 346.4763785,
+    "candidate_median": 354.228796,
+    "paired_median_change": 5.94606695,
+    "low": 5.676848231,
+    "high": 6.348055862,
+    "pairing_gain": 1878.443692
+   },
+   "change_rcs_fuel_remaining_kg": {
+    "baseline_median": 222.3188052,
+    "candidate_median": 219.1340706,
+    "paired_median_change": -2.523337872,
+    "low": -2.635542442,
+    "high": -2.369240238,
+    "pairing_gain": 1339.037102
+   },
+   "change_downrange_miss_m": {
+    "baseline_median": 345.0196621,
+    "candidate_median": 290.0050521,
+    "paired_median_change": -54.09095704,
+    "low": -78.96620087,
+    "high": -31.19943476,
+    "pairing_gain": 12.68766176
+   },
+   "change_t_touchdown_s": {
+    "baseline_median": 465.6916667,
+    "candidate_median": 463.7916667,
+    "paired_median_change": -1.9,
+    "low": -1.925,
+    "high": -1.875,
+    "pairing_gain": 2.523217027
+   },
+   "candidate_horizontal_speed": {
+    "min": 0.4061924221,
+    "median": 0.485822425,
+    "max": 0.6373280372,
+    "mean": 0.4894036665,
+    "sd": 0.0463758669
+   }
+  },
+  "ab_detuned": {
+   "design": {
+    "attitude_gain": 0.036,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+   },
+   "pass": 0,
+   "fail": 299,
+   "unaccounted": 0,
+   "both_pass": 0,
+   "regressions": 299,
+   "fixes": 0,
+   "both_fail": 0,
+   "regression_rate_upper_bound": 1.0,
+   "p_value_candidate_is_worse": 9.818186931e-91,
+   "difference_lower_bound_anytime": -1.0,
+   "difference_upper_bound_anytime": -0.9730573547,
+   "pairs_until_shown_worse": 11,
+   "regression_free_99_verdict": "refuted",
+   "regression_free_99_pairs": 1,
+   "change_horizontal_speed_mps": {
+    "baseline_median": 0.716663245,
+    "candidate_median": 1.148865823,
+    "paired_median_change": 0.4327323616,
+    "low": 0.4311118855,
+    "high": 0.4348405966,
+    "pairing_gain": 9.748206394
+   },
+   "change_fuel_remaining_kg": {
+    "baseline_median": 346.4763785,
+    "candidate_median": 340.014431,
+    "paired_median_change": -4.308547833,
+    "low": -4.829535675,
+    "high": -3.960443575,
+    "pairing_gain": 2020.971876
+   },
+   "change_rcs_fuel_remaining_kg": {
+    "baseline_median": 222.3188052,
+    "candidate_median": 225.6314086,
+    "paired_median_change": 3.613215518,
+    "low": 3.451948077,
+    "high": 3.805756406,
+    "pairing_gain": 1572.83757
+   },
+   "change_downrange_miss_m": {
+    "baseline_median": 345.0196621,
+    "candidate_median": 344.3193494,
+    "paired_median_change": -1.077024752,
+    "low": -4.114499203,
+    "high": 4.534963938,
+    "pairing_gain": 226.452722
+   },
+   "change_t_touchdown_s": {
+    "baseline_median": 465.6916667,
+    "candidate_median": 466.8916667,
+    "paired_median_change": 1.225,
+    "low": 1.2,
+    "high": 1.225,
+    "pairing_gain": 4.890743761
+   },
+   "candidate_horizontal_speed": {
+    "min": 1.08856184,
+    "median": 1.148865823,
+    "max": 1.225784189,
+    "mean": 1.151954304,
+    "sd": 0.03012245801
+   }
+  },
+  "ab_damped": {
+   "design": {
+    "attitude_gain": 0.05,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+   },
+   "pass": 299,
+   "fail": 0,
+   "unaccounted": 0,
+   "both_pass": 299,
+   "regressions": 0,
+   "fixes": 0,
+   "both_fail": 0,
+   "regression_rate_upper_bound": 0.009969146793,
+   "p_value_candidate_is_worse": 1.0,
+   "difference_lower_bound_anytime": -0.02694264525,
+   "difference_upper_bound_anytime": 0.02694264525,
+   "pairs_until_shown_worse": null,
+   "regression_free_99_verdict": "inconclusive",
+   "regression_free_99_pairs": 299,
+   "change_horizontal_speed_mps": {
+    "baseline_median": 0.716663245,
+    "candidate_median": 0.02765870144,
+    "paired_median_change": -0.6967728595,
+    "low": -0.7016760776,
+    "high": -0.6919523057,
+    "pairing_gain": 0.9605177192
+   },
+   "change_fuel_remaining_kg": {
+    "baseline_median": 346.4763785,
+    "candidate_median": 349.8422059,
+    "paired_median_change": 3.360214841,
+    "low": 3.093145142,
+    "high": 3.62019379,
+    "pairing_gain": 2548.642914
+   },
+   "change_rcs_fuel_remaining_kg": {
+    "baseline_median": 222.3188052,
+    "candidate_median": 215.7221524,
+    "paired_median_change": -5.864368129,
+    "low": -6.014372335,
+    "high": -5.702716119,
+    "pairing_gain": 628.3952722
+   },
+   "change_downrange_miss_m": {
+    "baseline_median": 345.0196621,
+    "candidate_median": 355.2728401,
+    "paired_median_change": -6.327679321,
+    "low": -12.54150503,
+    "high": -1.667349208,
+    "pairing_gain": 72.01677417
+   },
+   "change_t_touchdown_s": {
+    "baseline_median": 465.6916667,
+    "candidate_median": 463.5666667,
+    "paired_median_change": -2.125,
+    "low": -2.125,
+    "high": -2.125,
+    "pairing_gain": 2.815145816
+   },
+   "candidate_horizontal_speed": {
+    "min": 0.001401417996,
+    "median": 0.02765870144,
+    "max": 0.1077917426,
+    "mean": 0.03259823415,
+    "sd": 0.02268899531
+   }
+  },
+  "baseline_horizontal_speed": {
+   "min": 0.6399460216,
+   "median": 0.716663245,
+   "max": 0.8217691501,
+   "mean": 0.7172861474,
+   "sd": 0.03856363156
+  }
+ },
+ "gates": {
+  "gate": {
+   "plan_rows": 1200,
+   "runs_used": 450,
+   "pass": 450,
+   "fail": 0,
+   "unaccounted": 0,
+   "verdict": "certified",
+   "decided_after": 450,
+   "anytime_lower_bound": 0.9900273019,
+   "anytime_upper_bound": 1.0
+  },
+  "gate_detuned": {
+   "plan_rows": 1200,
+   "runs_used": 30,
+   "pass": 0,
+   "fail": 30,
+   "unaccounted": 0,
+   "verdict": "refuted",
+   "decided_after": 30,
+   "anytime_lower_bound": 0.0,
+   "anytime_upper_bound": 0.1381534336
+  }
+ },
+ "fidelity": {
+  "built_from_the_record": {
+   "touchdown_time_s": {
+    "sim": 465.7166667,
+    "record": 467.0
+   },
+   "touchdown_vertical_speed_mps": {
+    "sim": 0.4686854701,
+    "record": 0.51816
+   },
+   "altitude_rmse_m": 229.0098726,
+   "altitude_error_by_segment": [
+    {
+     "from_s": 0,
+     "to_s": 60,
+     "rms_altitude_error_m": 314.2399787,
+     "largest_error_m": 700.31
+    },
+    {
+     "from_s": 60,
+     "to_s": 120,
+     "rms_altitude_error_m": 545.9890179,
+     "largest_error_m": 877.34
+    },
+    {
+     "from_s": 120,
+     "to_s": 219,
+     "rms_altitude_error_m": 57.18376249,
+     "largest_error_m": 189.69
+    },
+    {
+     "from_s": 219,
+     "to_s": 353,
+     "rms_altitude_error_m": 46.36591981,
+     "largest_error_m": -94.608
+    },
+    {
+     "from_s": 353,
+     "to_s": 465.7166667,
+     "rms_altitude_error_m": 4.416592354,
+     "largest_error_m": -14.0449
+    }
+   ],
+   "high_gate": {
+    "t_s": 219.0,
+    "sim_altitude_m": 2201.77168,
+    "record_altitude_m": 2172.9192,
+    "sim_descent_rate_mps": 35.0685992,
+    "record_descent_rate_mps": 38.1,
+    "sim_horizontal_speed_mps": 152.767976
+   }
+  },
+  "descent_rate_callouts": [
+   {
+    "get": "102:41:51",
+    "t_s": 238.0,
+    "record_altitude_m": 1524.0,
+    "sim_altitude_m": 1599.27984,
+    "record_descent_rate_mps": 30.48,
+    "sim_descent_rate_mps": 29.4869416
+   },
+   {
+    "get": "102:42:13",
+    "t_s": 260.0,
+    "record_altitude_m": 914.4,
+    "sim_altitude_m": 882.956456,
+    "record_descent_rate_mps": 21.336,
+    "sim_descent_rate_mps": 30.352772
+   },
+   {
+    "get": "102:42:24",
+    "t_s": 271.0,
+    "record_altitude_m": 609.6,
+    "sim_altitude_m": 598.467176,
+    "record_descent_rate_mps": 15.24,
+    "sim_descent_rate_mps": 20.5103888
+   },
+   {
+    "get": "102:42:37",
+    "t_s": 284.0,
+    "record_altitude_m": 304.8,
+    "sim_altitude_m": 413.222128,
+    "record_descent_rate_mps": 9.144,
+    "sim_descent_rate_mps": 11.38438
+   },
+   {
+    "get": "102:43:01",
+    "t_s": 308.0,
+    "record_altitude_m": 228.6,
+    "sim_altitude_m": 196.78056,
+    "record_descent_rate_mps": 7.0104,
+    "sim_descent_rate_mps": 5.67913416
+   },
+   {
+    "get": "102:43:07",
+    "t_s": 314.0,
+    "record_altitude_m": 213.36,
+    "sim_altitude_m": 165.247376,
+    "record_descent_rate_mps": 6.4008,
+    "sim_descent_rate_mps": 5.12980144
+   },
+   {
+    "get": "102:43:11",
+    "t_s": 318.0,
+    "record_altitude_m": 182.88,
+    "sim_altitude_m": 145.47356,
+    "record_descent_rate_mps": 5.7912,
+    "sim_descent_rate_mps": 4.67890224
+   },
+   {
+    "get": "102:43:16",
+    "t_s": 323.0,
+    "record_altitude_m": 164.592,
+    "sim_altitude_m": 124.275584,
+    "record_descent_rate_mps": 4.572,
+    "sim_descent_rate_mps": 3.75260568
+   },
+   {
+    "get": "102:43:26",
+    "t_s": 333.0,
+    "record_altitude_m": 121.92,
+    "sim_altitude_m": 96.4863904,
+    "record_descent_rate_mps": 2.7432,
+    "sim_descent_rate_mps": 1.97060736
+   },
+   {
+    "get": "102:43:33",
+    "t_s": 340.0,
+    "record_altitude_m": 106.68,
+    "sim_altitude_m": 84.8915208,
+    "record_descent_rate_mps": 1.2192,
+    "sim_descent_rate_mps": 1.05911272
+   },
+   {
+    "get": "102:43:35",
+    "t_s": 342.0,
+    "record_altitude_m": 100.584,
+    "sim_altitude_m": 83.0857232,
+    "record_descent_rate_mps": 1.0668,
+    "sim_descent_rate_mps": 0.768179208
+   },
+   {
+    "get": "102:43:46",
+    "t_s": 353.0,
+    "record_altitude_m": 91.44,
+    "sim_altitude_m": 77.0610728,
+    "record_descent_rate_mps": 1.0668,
+    "sim_descent_rate_mps": 0.5176988
+   },
+   {
+    "get": "102:43:52",
+    "t_s": 359.0,
+    "record_altitude_m": 82.296,
+    "sim_altitude_m": 74.8325856,
+    "record_descent_rate_mps": 0.4572,
+    "sim_descent_rate_mps": 0.256130264
+   },
+   {
+    "get": "102:44:07",
+    "t_s": 374.0,
+    "record_altitude_m": 76.2,
+    "sim_altitude_m": 67.3698496,
+    "record_descent_rate_mps": 0.762,
+    "sim_descent_rate_mps": 0.548415128
+   },
+   {
+    "get": "102:44:16",
+    "t_s": 383.0,
+    "record_altitude_m": 67.056,
+    "sim_altitude_m": 61.7147392,
+    "record_descent_rate_mps": 1.0668,
+    "sim_descent_rate_mps": 0.818512776
+   },
+   {
+    "get": "102:44:24",
+    "t_s": 391.0,
+    "record_altitude_m": 60.96,
+    "sim_altitude_m": 54.0346608,
+    "record_descent_rate_mps": 1.3716,
+    "sim_descent_rate_mps": 1.08271136
+   },
+   {
+    "get": "102:44:31",
+    "t_s": 398.0,
+    "record_altitude_m": 48.768,
+    "sim_altitude_m": 46.1479504,
+    "record_descent_rate_mps": 1.9812,
+    "sim_descent_rate_mps": 1.151186
+   },
+   {
+    "get": "102:44:40",
+    "t_s": 407.0,
+    "record_altitude_m": 36.576,
+    "sim_altitude_m": 35.9462488,
+    "record_descent_rate_mps": null,
+    "sim_descent_rate_mps": 0.84553636
+   },
+   {
+    "get": "102:44:45",
+    "t_s": 412.0,
+    "record_altitude_m": 30.48,
+    "sim_altitude_m": 32.1961712,
+    "record_descent_rate_mps": 1.0668,
+    "sim_descent_rate_mps": 0.71402608
+   },
+   {
+    "get": "102:44:54",
+    "t_s": 421.0,
+    "record_altitude_m": 22.86,
+    "sim_altitude_m": 24.38164,
+    "record_descent_rate_mps": 0.1524,
+    "sim_descent_rate_mps": 1.01866776
+   },
+   {
+    "get": "102:45:08",
+    "t_s": 435.0,
+    "record_altitude_m": 18.288,
+    "sim_altitude_m": 17.8446968,
+    "record_descent_rate_mps": 0.762,
+    "sim_descent_rate_mps": 0.591425928
+   },
+   {
+    "get": "102:45:17",
+    "t_s": 444.0,
+    "record_altitude_m": 12.192,
+    "sim_altitude_m": 12.483644,
+    "record_descent_rate_mps": 0.762,
+    "sim_descent_rate_mps": 0.4308288
+   },
+   {
+    "get": "102:45:21",
+    "t_s": 448.0,
+    "record_altitude_m": 9.144,
+    "sim_altitude_m": 10.9051672,
+    "record_descent_rate_mps": 0.762,
+    "sim_descent_rate_mps": 0.402168264
+   },
+   {
+    "get": "102:45:25",
+    "t_s": 452.0,
+    "record_altitude_m": 6.096,
+    "sim_altitude_m": 9.04741464,
+    "record_descent_rate_mps": 0.1524,
+    "sim_descent_rate_mps": 0.524273808
+   }
+  ],
+  "not_built_from_it": {
+   "forward_speed_callouts": [
+    {
+     "get": "102:43:26",
+     "t_s": 333.0,
+     "role": "input",
+     "record_mps": 17.6784,
+     "sim_mps": 17.8281104,
+     "sim_forward_velocity_mps": 17.8281104,
+     "sim_min_within_13s_before_mps": 17.9054,
+     "sim_max_within_13s_before_mps": 31.3486,
+     "reference_mps": 17.720452
+    },
+    {
+     "get": "102:43:46",
+     "t_s": 353.0,
+     "role": "input",
+     "record_mps": 14.3256,
+     "sim_mps": 15.5086808,
+     "sim_forward_velocity_mps": 15.5086808,
+     "sim_min_within_13s_before_mps": 12.5826,
+     "sim_max_within_13s_before_mps": 15.4873,
+     "reference_mps": 14.3016472
+    },
+    {
+     "get": "102:44:07",
+     "t_s": 374.0,
+     "role": "held-out",
+     "record_mps": 5.7912,
+     "sim_mps": 10.4312144,
+     "sim_forward_velocity_mps": 10.4312144,
+     "sim_min_within_13s_before_mps": 10.4431,
+     "sim_max_within_13s_before_mps": 15.1802,
+     "reference_mps": 11.9346392
+    },
+    {
+     "get": "102:44:16",
+     "t_s": 383.0,
+     "role": "held-out",
+     "record_mps": 3.9624,
+     "sim_mps": 10.7637624,
+     "sim_forward_velocity_mps": 10.7637624,
+     "sim_min_within_13s_before_mps": 10.2424,
+     "sim_max_within_13s_before_mps": 11.4309,
+     "reference_mps": 10.8312416
+    },
+    {
+     "get": "102:44:23",
+     "t_s": 390.0,
+     "role": "held-out",
+     "record_mps": 3.3528,
+     "sim_mps": 10.968464,
+     "sim_forward_velocity_mps": 10.968464,
+     "sim_min_within_13s_before_mps": 10.2439,
+     "sim_max_within_13s_before_mps": 11.0766,
+     "reference_mps": 9.94615832
+    },
+    {
+     "get": "102:44:33",
+     "t_s": 400.0,
+     "role": "held-out",
+     "record_mps": 2.7432,
+     "sim_mps": 8.64402904,
+     "sim_forward_velocity_mps": 8.64402904,
+     "sim_min_within_13s_before_mps": 8.66703,
+     "sim_max_within_13s_before_mps": 11.0766,
+     "reference_mps": 8.730842
+    },
+    {
+     "get": "102:44:45",
+     "t_s": 412.0,
+     "role": "held-out",
+     "record_mps": 2.7432,
+     "sim_mps": 4.76844176,
+     "sim_forward_velocity_mps": 4.76844176,
+     "sim_min_within_13s_before_mps": 4.81453,
+     "sim_max_within_13s_before_mps": 8.91386,
+     "reference_mps": 7.28331568
+    },
+    {
+     "get": "102:44:54",
+     "t_s": 421.0,
+     "role": "held-out",
+     "record_mps": 1.8288,
+     "sim_mps": 1.07222144,
+     "sim_forward_velocity_mps": -1.07222144,
+     "sim_min_within_13s_before_mps": 0.00143392,
+     "sim_max_within_13s_before_mps": 6.57042,
+     "reference_mps": 6.16637888
+    },
+    {
+     "get": "102:45:08",
+     "t_s": 435.0,
+     "role": "held-out",
+     "record_mps": 0.6096,
+     "sim_mps": 0.446310296,
+     "sim_forward_velocity_mps": -0.446310296,
+     "sim_min_within_13s_before_mps": 0.484564,
+     "sim_max_within_13s_before_mps": 2.92279,
+     "reference_mps": 4.34720192
+    },
+    {
+     "get": "102:45:25",
+     "t_s": 452.0,
+     "role": "held-out",
+     "record_mps": 1.2192,
+     "sim_mps": 0.18113432,
+     "sim_forward_velocity_mps": 0.18113432,
+     "sim_min_within_13s_before_mps": 0.207525,
+     "sim_max_within_13s_before_mps": 2.02219,
+     "reference_mps": 2.06645232
+    }
+   ],
+   "held_out_callouts": 8,
+   "sim_over_record_ratio_min": 0.1485681759,
+   "sim_over_record_ratio_max": 3.271434025,
+   "held_out_callouts_outside_sim_range_even_allowing_13s": 5,
+   "throttle": {
+    "full_throttle_command": 0.925,
+    "transitions": [
+     {
+      "t_s": 65.2917,
+      "to": "throttled",
+      "command": 0.595563
+     },
+     {
+      "t_s": 69.1667,
+      "to": "full",
+      "command": 0.925
+     },
+     {
+      "t_s": 75.6667,
+      "to": "throttled",
+      "command": 0.588606
+     },
+     {
+      "t_s": 83.6667,
+      "to": "full",
+      "command": 0.925
+     },
+     {
+      "t_s": 103.417,
+      "to": "throttled",
+      "command": 0.591285
+     }
+    ],
+    "seconds_at_full_throttle": 91.5,
+    "record_throttle_recovery_s": 98.0,
+    "first_throttle_down_s": 65.2917,
+    "final_throttle_down_s": 103.417
+   },
+   "propellant": {
+    "sim_used_kg": 3647.360368,
+    "sim_remaining_kg": 302.6396318,
+    "by_phase": [
+     {
+      "from_s": 0,
+      "to_s": 98,
+      "propellant_kg": 1277.559544
+     },
+     {
+      "from_s": 98,
+      "to_s": 219,
+      "propellant_kg": 1100.971016
+     },
+     {
+      "from_s": 219,
+      "to_s": 353,
+      "propellant_kg": 803.363664
+     },
+     {
+      "from_s": 353,
+      "to_s": 465.7166667,
+      "propellant_kg": 464.668256
+     }
+    ],
+    "record_remaining_usable_kg": 316.6074743,
+    "record_remaining_total_kg": 349.2661249
+   },
+   "pitch": {
+    "rmse_deg": 11.01621797,
+    "largest_error_deg": -26.65445,
+    "at_touchdown_deg": 6.946328213,
+    "record_at_touchdown_deg": 0.8
+   },
+   "touchdown_horizontal": {
+    "sim_speed_mps": 0.7175669817,
+    "record_lateral_mps": 0.64008,
+    "record_forward_mps": 0.0,
+    "limit_mps": 1.0
+   },
+   "landing_point_downrange_m": -208.7894214,
+   "last_minute": {
+    "speed_peaks": [
+     {
+      "t_s": 426.917,
+      "speed_mps": 2.92279,
+      "forward": false
+     },
+     {
+      "t_s": 443.542,
+      "speed_mps": 2.02219,
+      "forward": true
+     },
+     {
+      "t_s": 460.167,
+      "speed_mps": 1.36022,
+      "forward": false
+     }
+    ],
+    "reversals_of_direction": 3,
+    "half_period_s": 16.625,
+    "amplitude_ratio_per_swing": 0.6821906641,
+    "damping_ratio": 0.1208442256,
+    "share_of_last_10s_over_limit": 0.7875,
+    "share_of_last_30s_over_limit": 0.6291666667,
+    "speed_5s_before_touchdown_mps": 1.35220152,
+    "footpad_height_5s_before_touchdown_m": 2.2085364
+   }
+  }
+ },
+ "terminal": {
+  "runs": 48,
+  "pass": 48,
+  "fail": 0,
+  "unaccounted": 0,
+  "runs_over_limit_seconds_before_touchdown": [
+   {
+    "seconds_before": 0.0,
+    "runs_over_limit": 0,
+    "of": 48
+   },
+   {
+    "seconds_before": 1.0,
+    "runs_over_limit": 0,
+    "of": 48
+   },
+   {
+    "seconds_before": 2.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 3.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 4.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 5.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 6.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 8.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 10.0,
+    "runs_over_limit": 0,
+    "of": 48
+   },
+   {
+    "seconds_before": 15.0,
+    "runs_over_limit": 0,
+    "of": 48
+   },
+   {
+    "seconds_before": 20.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 25.0,
+    "runs_over_limit": 48,
+    "of": 48
+   },
+   {
+    "seconds_before": 30.0,
+    "runs_over_limit": 0,
+    "of": 48
+   }
+  ],
+  "peak_speed_in_last_10s": {
+   "min": 1.3406,
+   "median": 1.35998,
+   "max": 1.38733,
+   "mean": 1.360139792,
+   "sd": 0.01097231031
+  },
+  "share_of_last_10s_over_limit": {
+   "min": 0.75,
+   "median": 0.775,
+   "max": 0.8,
+   "mean": 0.7776041667,
+   "sd": 0.01151962171
+  },
+  "touchdown_time": {
+   "min": 465.4916667,
+   "median": 465.6791667,
+   "max": 465.9916667,
+   "mean": 465.70625,
+   "sd": 0.1141379966
+  },
+  "touchdown_horizontal_speed": {
+   "min": 0.6464025451,
+   "median": 0.7115007709,
+   "max": 0.819469618,
+   "mean": 0.7161815166,
+   "sd": 0.04349151653
+  },
+  "null_begins_below_m": 40.0,
+  "null_begins_at_s": {
+   "min": 402.892,
+   "median": 403.142,
+   "max": 403.267,
+   "mean": 403.1524167,
+   "sd": 0.1088910901
+  },
+  "null_begins_seconds_before_touchdown": {
+   "min": 62.37466667,
+   "median": 62.52466667,
+   "max": 62.79966667,
+   "mean": 62.55383333,
+   "sd": 0.1102865385
+  },
+  "downrange_speed_when_the_null_begins": {
+   "min": 7.79371,
+   "median": 7.88455,
+   "max": 8.16423,
+   "mean": 7.920425208,
+   "sd": 0.09990992988
+  },
+  "swing": {
+   "period_s": {
+    "min": 33.1449523,
+    "median": 33.16141162,
+    "max": 33.19299865,
+    "mean": 33.16430323,
+    "sd": 0.01109314436
+   },
+   "decay_per_s": {
+    "min": 0.02240570286,
+    "median": 0.02282898102,
+    "max": 0.02313645009,
+    "mean": 0.0228157662,
+    "sd": 0.0001925164424
+   },
+   "damping_ratio": {
+    "min": 0.1175449535,
+    "median": 0.1196550312,
+    "max": 0.1211612465,
+    "mean": 0.1195634374,
+    "sd": 0.000981075958
+   },
+   "rms_error_mps": {
+    "min": 0.01003640966,
+    "median": 0.01043115891,
+    "max": 0.01104287107,
+    "mean": 0.01045182813,
+    "sd": 0.0002335332496
+   }
+  },
+  "reversals_before_touchdown": {
+   "fewest": 3,
+   "most": 3
+  },
+  "reversal_times_s": [
+   {
+    "min": 419.017,
+    "median": 419.267,
+    "max": 419.892,
+    "mean": 419.3321042,
+    "sd": 0.1997165267
+   },
+   {
+    "min": 435.642,
+    "median": 436.017,
+    "max": 436.517,
+    "mean": 436.0143958,
+    "sd": 0.1868153873
+   },
+   {
+    "min": 452.267,
+    "median": 452.642,
+    "max": 453.142,
+    "mean": 452.6133542,
+    "sd": 0.189904062
+   }
+  ],
+  "largest_speed_after_each_reversal": [
+   {
+    "min": 2.90435,
+    "median": 2.927135,
+    "max": 2.97514,
+    "mean": 2.928674167,
+    "sd": 0.01733733247
+   },
+   {
+    "min": 2.0007,
+    "median": 2.02257,
+    "max": 2.0602,
+    "mean": 2.023671458,
+    "sd": 0.0132024996
+   },
+   {
+    "min": 1.34039,
+    "median": 1.35932,
+    "max": 1.38731,
+    "mean": 1.359863542,
+    "sd": 0.01104215279
+   }
+  ],
+  "under_the_limit_for_the_last_s": {
+   "min": 1.024666667,
+   "median": 1.649666667,
+   "max": 1.974666667,
+   "mean": 1.616333333,
+   "sd": 0.217415509
+  },
+  "descent_rate_last_5s": {
+   "min": 0.4375295,
+   "median": 0.4428315,
+   "max": 0.44584105,
+   "mean": 0.4423984563,
+   "sd": 0.001795717147
+  },
+  "seconds_per_metre_at_that_rate": {
+   "min": 2.242951832,
+   "median": 2.258195317,
+   "max": 2.285560174,
+   "mean": 2.260442299,
+   "sd": 0.009204125868
+  }
+ },
+ "corners": {
+  "fit_from": "dev",
+  "horizontal_speed_fit": {
+   "runs": 400,
+   "r_squared": 0.8950329323,
+   "residual_sd": 0.01315984143,
+   "intercept": 0.7169433339,
+   "coefficients": {
+    "init_downrange_offset_m": -0.05830911964,
+    "init_downrange_speed_mps": -0.02556073024,
+    "thrust_scale": 0.009784943138,
+    "propellant_kg": -0.00800934497,
+    "throttle_response_hz": 0.00694359694,
+    "dry_mass_kg": -0.005241796035,
+    "init_altitude_m": 0.004797092584,
+    "init_vertical_speed_mps": 0.003859881938,
+    "rcs_propellant_kg": -0.002950731058,
+    "isp_s": 0.002350676965,
+    "init_pitch_deg": -0.001657344884,
+    "gravity_scale": 0.0003842434653,
+    "init_crossrange_speed_mps": -3.200386074e-06
+   },
+   "predicted_max_over_box": 0.8467960361,
+   "predicted_min_over_box": 0.5870906316
+  },
+  "fuel_remaining_fit": {
+   "runs": 400,
+   "r_squared": 0.9976906905,
+   "residual_sd": 4.019152839,
+   "intercept": 333.1483263,
+   "coefficients": {
+    "propellant_kg": 133.4284997,
+    "dry_mass_kg": -33.6920697,
+    "init_downrange_speed_mps": -33.00676171,
+    "isp_s": 29.00768265,
+    "rcs_propellant_kg": -23.41483099,
+    "init_vertical_speed_mps": 6.128258346,
+    "gravity_scale": -3.347728665,
+    "thrust_scale": 1.126291422,
+    "init_altitude_m": -0.7498396298,
+    "init_crossrange_speed_mps": -0.4669756657,
+    "init_pitch_deg": 0.3419430542,
+    "throttle_response_hz": -0.2992137993,
+    "init_downrange_offset_m": 0.1155614145
+   },
+   "predicted_max_over_box": 598.273983,
+   "predicted_min_over_box": 68.02266961
+  },
+  "fit_tested_on_certify": {
+   "horizontal_speed": {
+    "runs": 3400,
+    "rmse": 0.01355379664,
+    "largest_error": 0.06730554487,
+    "r_squared": 0.890452136,
+    "worst_prediction_in_box": 0.8467960361,
+    "gap_to_limit": 0.1532039639,
+    "gap_in_rmse": 11.30339844,
+    "gap_in_largest_errors": 2.276245801
+   },
+   "fuel_remaining": {
+    "runs": 3400,
+    "rmse": 4.130949866,
+    "largest_error": 19.07957406,
+    "r_squared": 0.997575553,
+    "worst_prediction_in_box": 68.02266961,
+    "gap_to_limit": 68.02266961,
+    "gap_in_rmse": 16.46659287,
+    "gap_in_largest_errors": 3.565209025
+   }
+  },
+  "declared_ends": {
+   "fast": {
+    "inputs": 13,
+    "ends_that_disagree_with_the_fit": [],
+    "their_coefficients": {}
+   },
+   "dry": {
+    "inputs": 13,
+    "ends_that_disagree_with_the_fit": [],
+    "their_coefficients": {}
+   }
+  },
+  "flown": {
+   "runs": 68,
+   "pass": 68,
+   "fail": 0,
+   "unaccounted": 0,
+   "horizontal_speed": {
+    "min": 0.5944847712,
+    "median": 0.7061279908,
+    "max": 0.8441506108,
+    "mean": 0.7208043082,
+    "sd": 0.07067407772
+   },
+   "fuel_remaining": {
+    "min": 61.80293586,
+    "median": 333.7859543,
+    "max": 583.8824388,
+    "mean": 335.8106189,
+    "sd": 145.6490961
+   },
+   "touchdown_speed": {
+    "min": 0.456423564,
+    "median": 0.4686650668,
+    "max": 0.4779754796,
+    "mean": 0.4682608079,
+    "sd": 0.005871864377
+   },
+   "upright_dot": {
+    "min": 0.9913892282,
+    "median": 0.9923573486,
+    "max": 0.9931882702,
+    "mean": 0.9923399442,
+    "sd": 0.0005782661673
+   },
+   "largest_fraction_of_speed_limit_used": 0.8441506108,
+   "largest_error_of_the_fit_horizontal_speed": 0.05262667546,
+   "largest_error_of_the_fit_fuel_remaining": 14.39154421
+  },
+  "named_corners": {
+   "fast": {
+    "state": "pass",
+    "horizontal_speed": 0.8286935426,
+    "horizontal_speed_predicted": 0.8467960361,
+    "fuel_remaining": 317.3308784,
+    "fuel_remaining_predicted": 321.7084106,
+    "touchdown_speed": 0.4605951665,
+    "upright_dot": 0.9931571356,
+    "t_touchdown_s": 465.5416667
+   },
+   "fast_mirror": {
+    "state": "pass",
+    "horizontal_speed": 0.5944847712,
+    "horizontal_speed_predicted": 0.5870906316,
+    "fuel_remaining": 350.2410303,
+    "fuel_remaining_predicted": 344.5882421,
+    "touchdown_speed": 0.4779754796,
+    "upright_dot": 0.9914894219,
+    "t_touchdown_s": 465.8166667
+   },
+   "dry": {
+    "state": "pass",
+    "horizontal_speed": 0.7301147643,
+    "horizontal_speed_predicted": 0.7472921166,
+    "fuel_remaining": 61.80293586,
+    "fuel_remaining_predicted": 68.02266961,
+    "touchdown_speed": 0.4687034974,
+    "upright_dot": 0.9930555276,
+    "t_touchdown_s": 465.5666667
+   },
+   "dry_mirror": {
+    "state": "pass",
+    "horizontal_speed": 0.7050940546,
+    "horizontal_speed_predicted": 0.6865945512,
+    "fuel_remaining": 583.8824388,
+    "fuel_remaining_predicted": 598.273983,
+    "touchdown_speed": 0.4685342847,
+    "upright_dot": 0.9918352142,
+    "t_touchdown_s": 465.9416667
+   }
+  },
+  "factorial": {
+   "runs": 64,
+   "pass": 64,
+   "fastest": {
+    "corner": "factorial_111100",
+    "horizontal_speed": 0.8441506108,
+    "predicted": 0.8042905828
+   },
+   "horizontal_speed": {
+    "min": 0.6070451694,
+    "median": 0.7058755392,
+    "max": 0.8441506108,
+    "mean": 0.7211922786,
+    "sd": 0.06977440407
+   }
+  }
+ },
+ "traced": {
+  "terminal": {
+   "same_plan": true,
+   "runs": 48,
+   "pass": 48,
+   "fail": 0,
+   "unaccounted": 0,
+   "untraced_record": "replay_w12_a",
+   "untraced_pass": 48,
+   "untraced_fail": 0,
+   "untraced_unaccounted": 0,
+   "runs_with_a_different_outcome": 0,
+   "runs_differing_in_any_recorded_quantity": 0,
+   "largest_horizontal_speed_difference": 0.0
+  },
+  "stock_traced": {
+   "same_plan": true,
+   "runs": 30,
+   "pass": 23,
+   "fail": 7,
+   "unaccounted": 0,
+   "untraced_record": "stock",
+   "untraced_pass": 23,
+   "untraced_fail": 7,
+   "untraced_unaccounted": 0,
+   "runs_with_a_different_outcome": 0,
+   "runs_differing_in_any_recorded_quantity": 0,
+   "largest_horizontal_speed_difference": 0.0
+  },
+  "gainbox_traced": {
+   "same_plan": true,
+   "runs": 300,
+   "pass": 232,
+   "fail": 68,
+   "unaccounted": 0,
+   "untraced_record": "gainbox",
+   "untraced_pass": 232,
+   "untraced_fail": 68,
+   "untraced_unaccounted": 0,
+   "runs_with_a_different_outcome": 0,
+   "runs_differing_in_any_recorded_quantity": 0,
+   "largest_horizontal_speed_difference": 0.0
+  }
+ },
+ "hooks": {
+  "hook_pass": {
+   "elodin_exit_code": 0,
+   "runs": 299,
+   "passed": 299,
+   "fail": 0,
+   "unaccounted": 0,
+   "gate_claim": 0.99,
+   "gate_verdict": "certified",
+   "lower_bound": 0.9900308532
+  },
+  "hook_short": {
+   "elodin_exit_code": 1,
+   "runs": 48,
+   "passed": 48,
+   "fail": 0,
+   "unaccounted": 0,
+   "gate_claim": 0.99,
+   "gate_verdict": "inconclusive",
+   "lower_bound": 0.9394965907
+  }
+ },
+ "corner_walks": {
+  "corner_walk_fast": {
+   "start": "fast",
+   "metric": "horizontal_speed_mps",
+   "seek": "max",
+   "flights": 40,
+   "pass": 40,
+   "fail": 0,
+   "unaccounted": 0,
+   "steps_taken": 2,
+   "stopped_at_a_local_worst_case": true,
+   "start_value": 0.8286935426,
+   "worst_value": 0.862381071,
+   "inputs_changed": [
+    "dry_mass_kg",
+    "init_altitude_m"
+   ],
+   "worst_corner": {
+    "init_downrange_offset_m": "lo",
+    "init_downrange_speed_mps": "lo",
+    "thrust_scale": "hi",
+    "propellant_kg": "lo",
+    "throttle_response_hz": "hi",
+    "dry_mass_kg": "hi",
+    "init_altitude_m": "lo",
+    "init_vertical_speed_mps": "hi",
+    "rcs_propellant_kg": "lo",
+    "isp_s": "hi",
+    "init_pitch_deg": "lo",
+    "gravity_scale": "hi",
+    "init_crossrange_speed_mps": "lo"
+   }
+  },
+  "corner_walk_dry": {
+   "start": "dry",
+   "metric": "fuel_remaining_kg",
+   "seek": "min",
+   "flights": 14,
+   "pass": 14,
+   "fail": 0,
+   "unaccounted": 0,
+   "steps_taken": 0,
+   "stopped_at_a_local_worst_case": true,
+   "start_value": 61.80293586,
+   "worst_value": 61.80293586,
+   "inputs_changed": [],
+   "worst_corner": {
+    "propellant_kg": "lo",
+    "dry_mass_kg": "hi",
+    "init_downrange_speed_mps": "hi",
+    "isp_s": "lo",
+    "rcs_propellant_kg": "hi",
+    "init_vertical_speed_mps": "lo",
+    "gravity_scale": "hi",
+    "thrust_scale": "lo",
+    "init_altitude_m": "hi",
+    "init_crossrange_speed_mps": "hi",
+    "init_pitch_deg": "lo",
+    "throttle_response_hz": "hi",
+    "init_downrange_offset_m": "lo"
+   }
+  }
+ },
+ "altimeter": {
+  "workers": 12,
+  "wall_minutes": 15.11675,
+  "flights": 48,
+  "levels_tested": 21,
+  "runs": 1008,
+  "pass": 704,
+  "fail": 304,
+  "unaccounted": 0,
+  "reflown_rows": 0,
+  "levels": [
+   {
+    "altimeter_bias_m": -8.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.4654564915,
+     "median": 0.5082358549,
+     "max": 0.5770796671,
+     "mean": 0.510724233,
+     "sd": 0.02711575852
+    },
+    "touchdown_time": {
+     "min": 481.7416667,
+     "median": 481.9166667,
+     "max": 482.2166667,
+     "mean": 481.9411458,
+     "sd": 0.1123361198
+    },
+    "touchdown_speed": {
+     "min": 0.4799496894,
+     "median": 0.4843655303,
+     "max": 0.486288921,
+     "mean": 0.4840490474,
+     "sd": 0.001546114874
+    },
+    "upright_dot": {
+     "min": 0.9963992428,
+     "median": 0.996814097,
+     "max": 0.9970967645,
+     "mean": 0.9967895931,
+     "sd": 0.0001632816558
+    },
+    "touchdown_time_change": {
+     "min": 16.2,
+     "median": 16.225,
+     "max": 16.3,
+     "mean": 16.23489583,
+     "sd": 0.01911581676
+    },
+    "horizontal_speed_change": {
+     "min": -0.250122167,
+     "median": -0.2027358144,
+     "max": -0.1754573789,
+     "mean": -0.2054572836,
+     "sd": 0.01727376735
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.2945270449,
+    "forecast_touchdown_time_median": 483.7287644,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.2159882869,
+     "largest": 0.2365163976
+    }
+   },
+   {
+    "altimeter_bias_m": -6.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.8669265049,
+     "median": 0.8849794721,
+     "max": 0.9118895346,
+     "mean": 0.8853826812,
+     "sd": 0.009539117714
+    },
+    "touchdown_time": {
+     "min": 477.5166667,
+     "median": 477.6916667,
+     "max": 477.9916667,
+     "mean": 477.7182292,
+     "sd": 0.1096908434
+    },
+    "touchdown_speed": {
+     "min": 0.4676601985,
+     "median": 0.4709960911,
+     "max": 0.4734102584,
+     "mean": 0.4709542118,
+     "sd": 0.001294722511
+    },
+    "upright_dot": {
+     "min": 0.9995573725,
+     "median": 0.9997653965,
+     "max": 0.9998867425,
+     "mean": 0.9997535843,
+     "sd": 8.448779383e-05
+    },
+    "touchdown_time_change": {
+     "min": 12.0,
+     "median": 12.0,
+     "max": 12.05,
+     "mean": 12.01197917,
+     "sd": 0.01363426469
+    },
+    "horizontal_speed_change": {
+     "min": 0.09241991651,
+     "median": 0.1701659682,
+     "max": 0.2423087034,
+     "mean": 0.1692011646,
+     "sd": 0.03860313019
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.8463775448,
+    "forecast_touchdown_time_median": 479.2224185,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.03708262238,
+     "largest": 0.05431124847
+    }
+   },
+   {
+    "altimeter_bias_m": -5.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.8613134806,
+     "median": 0.8839730172,
+     "max": 0.9182682911,
+     "mean": 0.8869034141,
+     "sd": 0.01323212755
+    },
+    "touchdown_time": {
+     "min": 475.4416667,
+     "median": 475.5916667,
+     "max": 475.8916667,
+     "mean": 475.6208333,
+     "sd": 0.1063581531
+    },
+    "touchdown_speed": {
+     "min": 0.4791429831,
+     "median": 0.4839740155,
+     "max": 0.4875872022,
+     "mean": 0.4838845975,
+     "sd": 0.002077728327
+    },
+    "upright_dot": {
+     "min": 0.9994752446,
+     "median": 0.9997784771,
+     "max": 0.9999108991,
+     "mean": 0.9997576878,
+     "sd": 0.0001109077116
+    },
+    "touchdown_time_change": {
+     "min": 9.9,
+     "median": 9.9,
+     "max": 9.975,
+     "mean": 9.914583333,
+     "sd": 0.01774024555
+    },
+    "horizontal_speed_change": {
+     "min": 0.06149183055,
+     "median": 0.1720251889,
+     "max": 0.2718657461,
+     "mean": 0.1707218975,
+     "sd": 0.05356746763
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.9495637964,
+    "forecast_touchdown_time_median": 476.9667299,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.0632578234,
+     "largest": 0.0850385514
+    }
+   },
+   {
+    "altimeter_bias_m": -4.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.703732153,
+     "median": 0.7452105278,
+     "max": 0.7991808459,
+     "mean": 0.7457693267,
+     "sd": 0.02474248933
+    },
+    "touchdown_time": {
+     "min": 473.4166667,
+     "median": 473.5666667,
+     "max": 473.8416667,
+     "mean": 473.5963542,
+     "sd": 0.1010129876
+    },
+    "touchdown_speed": {
+     "min": 0.5001137525,
+     "median": 0.5034438535,
+     "max": 0.5079801689,
+     "mean": 0.5036513306,
+     "sd": 0.001974143504
+    },
+    "upright_dot": {
+     "min": 0.9972931517,
+     "median": 0.9980072391,
+     "max": 0.9983745554,
+     "mean": 0.9979617479,
+     "sd": 0.0002694390984
+    },
+    "touchdown_time_change": {
+     "min": 7.85,
+     "median": 7.8875,
+     "max": 7.95,
+     "mean": 7.890104167,
+     "sd": 0.02459219698
+    },
+    "horizontal_speed_change": {
+     "min": -0.1098110579,
+     "median": 0.03213442938,
+     "max": 0.1527783009,
+     "mean": 0.02958781016,
+     "sd": 0.06682222324
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.8765686475,
+    "forecast_touchdown_time_median": 474.7106217,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.134357216,
+     "largest": 0.1534414399
+    }
+   },
+   {
+    "altimeter_bias_m": -3.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.4249252294,
+     "median": 0.4843883515,
+     "max": 0.5524090785,
+     "mean": 0.4840967042,
+     "sd": 0.03362894873
+    },
+    "touchdown_time": {
+     "min": 471.4666667,
+     "median": 471.6166667,
+     "max": 471.8666667,
+     "mean": 471.6421875,
+     "sd": 0.0997989446
+    },
+    "touchdown_speed": {
+     "min": 0.5169124558,
+     "median": 0.5183332889,
+     "max": 0.520879089,
+     "mean": 0.5185067596,
+     "sd": 0.0009184478797
+    },
+    "upright_dot": {
+     "min": 0.9942416637,
+     "median": 0.9951499628,
+     "max": 0.9955298803,
+     "mean": 0.9950599771,
+     "sd": 0.0003120282402
+    },
+    "touchdown_time_change": {
+     "min": 5.875,
+     "median": 5.925,
+     "max": 6.0,
+     "mean": 5.9359375,
+     "sd": 0.02867010174
+    },
+    "horizontal_speed_change": {
+     "min": -0.3945443887,
+     "median": -0.2283766535,
+     "max": -0.09399346655,
+     "mean": -0.2320848123,
+     "sd": 0.07621230324
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.6334727944,
+    "forecast_touchdown_time_median": 472.4511693,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.1511750185,
+     "largest": 0.1644909215
+    }
+   },
+   {
+    "altimeter_bias_m": -2.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.07292770505,
+     "median": 0.1339634855,
+     "max": 0.2079457695,
+     "mean": 0.1368335315,
+     "sd": 0.03395600287
+    },
+    "touchdown_time": {
+     "min": 469.5416667,
+     "median": 469.6916667,
+     "max": 469.9666667,
+     "mean": 469.71875,
+     "sd": 0.1006406782
+    },
+    "touchdown_speed": {
+     "min": 0.5164711524,
+     "median": 0.5189735915,
+     "max": 0.5219485843,
+     "mean": 0.5189629719,
+     "sd": 0.001258233031
+    },
+    "upright_dot": {
+     "min": 0.9916757376,
+     "median": 0.9923877445,
+     "max": 0.9926606311,
+     "mean": 0.9923247326,
+     "sd": 0.0002235204123
+    },
+    "touchdown_time_change": {
+     "min": 3.975,
+     "median": 4.0,
+     "max": 4.075,
+     "mean": 4.0125,
+     "sd": 0.02777186698
+    },
+    "horizontal_speed_change": {
+     "min": -0.7265121934,
+     "median": -0.577382332,
+     "max": -0.4384567756,
+     "mean": -0.5793479851,
+     "sd": 0.07482147656
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.2431321898,
+    "forecast_touchdown_time_median": 470.1874845,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.1083598722,
+     "largest": 0.1348650071
+    }
+   },
+   {
+    "altimeter_bias_m": -1.5,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.008063216573,
+     "median": 0.07310843816,
+     "max": 0.1883809639,
+     "mean": 0.07872678615,
+     "sd": 0.04797017871
+    },
+    "touchdown_time": {
+     "min": 468.5666667,
+     "median": 468.7166667,
+     "max": 468.9916667,
+     "mean": 468.7510417,
+     "sd": 0.1051373216
+    },
+    "touchdown_speed": {
+     "min": 0.5079726524,
+     "median": 0.5123710065,
+     "max": 0.5167101796,
+     "mean": 0.5122872292,
+     "sd": 0.00213374226
+    },
+    "upright_dot": {
+     "min": 0.9910067384,
+     "median": 0.9914447127,
+     "max": 0.9917302726,
+     "mean": 0.9914497795,
+     "sd": 0.0001570281117
+    },
+    "touchdown_time_change": {
+     "min": 3.0,
+     "median": 3.05,
+     "max": 3.1,
+     "mean": 3.044791667,
+     "sd": 0.02360937276
+    },
+    "horizontal_speed_change": {
+     "min": -0.6531682111,
+     "median": -0.6381406143,
+     "max": -0.5975087696,
+     "mean": -0.6374547304,
+     "sd": 0.009813476732
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.04361406722,
+    "forecast_touchdown_time_median": 469.055642,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.06572804895,
+     "largest": 0.1204809639
+    }
+   },
+   {
+    "altimeter_bias_m": -1.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.2043450435,
+     "median": 0.2816058055,
+     "max": 0.3887492747,
+     "mean": 0.2850922059,
+     "sd": 0.0466212727
+    },
+    "touchdown_time": {
+     "min": 467.5666667,
+     "median": 467.7416667,
+     "max": 468.0166667,
+     "mean": 467.7625,
+     "sd": 0.1057311591
+    },
+    "touchdown_speed": {
+     "min": 0.4947657713,
+     "median": 0.5012177725,
+     "max": 0.5065017648,
+     "mean": 0.5010878819,
+     "sd": 0.002887295671
+    },
+    "upright_dot": {
+     "min": 0.9907731917,
+     "median": 0.991102446,
+     "max": 0.9913880178,
+     "mean": 0.9911065846,
+     "sd": 0.0001476470491
+    },
+    "touchdown_time_change": {
+     "min": 2.025,
+     "median": 2.05,
+     "max": 2.1,
+     "mean": 2.05625,
+     "sd": 0.01748859811
+    },
+    "horizontal_speed_change": {
+     "min": -0.4420575015,
+     "median": -0.4312001619,
+     "max": -0.4096238659,
+     "mean": -0.4310893107,
+     "sd": 0.005737609439
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.2348867779,
+    "forecast_touchdown_time_median": 467.9237996,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.04988307238,
+     "largest": 0.0729729522
+    }
+   },
+   {
+    "altimeter_bias_m": -0.5,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.4244402472,
+     "median": 0.4971137203,
+     "max": 0.6064939453,
+     "mean": 0.5008927543,
+     "sd": 0.04581507512
+    },
+    "touchdown_time": {
+     "min": 466.5416667,
+     "median": 466.7166667,
+     "max": 467.0166667,
+     "mean": 466.7489583,
+     "sd": 0.1103618725
+    },
+    "touchdown_speed": {
+     "min": 0.4778161541,
+     "median": 0.4866184404,
+     "max": 0.4918291816,
+     "mean": 0.4861422713,
+     "sd": 0.003489478146
+    },
+    "upright_dot": {
+     "min": 0.9908192755,
+     "median": 0.991477022,
+     "max": 0.9918724798,
+     "mean": 0.9914069999,
+     "sd": 0.0002357989339
+    },
+    "touchdown_time_change": {
+     "min": 1.025,
+     "median": 1.05,
+     "max": 1.075,
+     "mean": 1.042708333,
+     "sd": 0.01360375157
+    },
+    "horizontal_speed_change": {
+     "min": -0.2219622979,
+     "median": -0.2148706902,
+     "max": -0.2093318574,
+     "mean": -0.2152887623,
+     "sd": 0.003003513779
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.4799993179,
+    "forecast_touchdown_time_median": 466.7952903,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.01873787009,
+     "largest": 0.02744024719
+    }
+   },
+   {
+    "altimeter_bias_m": -0.25,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.5348735401,
+     "median": 0.6049236142,
+     "max": 0.7135515383,
+     "mean": 0.6091911639,
+     "sd": 0.04496697964
+    },
+    "touchdown_time": {
+     "min": 466.0166667,
+     "median": 466.2041667,
+     "max": 466.5166667,
+     "mean": 466.2322917,
+     "sd": 0.1141137217
+    },
+    "touchdown_speed": {
+     "min": 0.4687796066,
+     "median": 0.4782002555,
+     "max": 0.4832537486,
+     "mean": 0.4776928681,
+     "sd": 0.003656994767
+    },
+    "upright_dot": {
+     "min": 0.9911063273,
+     "median": 0.9918686286,
+     "max": 0.9923723462,
+     "mean": 0.9918171838,
+     "sd": 0.0002952230006
+    },
+    "touchdown_time_change": {
+     "min": 0.5,
+     "median": 0.525,
+     "max": 0.55,
+     "mean": 0.5260416667,
+     "sd": 0.007216878365
+    },
+    "horizontal_speed_change": {
+     "min": -0.1115290049,
+     "median": -0.1068244721,
+     "max": -0.1036195539,
+     "mean": -0.1069903527,
+     "sd": 0.001897331008
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.5994091998,
+    "forecast_touchdown_time_median": 466.2315062,
+    "forecast_method": "extrapolation",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.006878353635,
+     "largest": 0.01217354011
+    }
+   },
+   {
+    "altimeter_bias_m": 0.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.6464025451,
+     "median": 0.7115007709,
+     "max": 0.819469618,
+     "mean": 0.7161815166,
+     "sd": 0.04349151653
+    },
+    "touchdown_time": {
+     "min": 465.4916667,
+     "median": 465.6791667,
+     "max": 465.9916667,
+     "mean": 465.70625,
+     "sd": 0.1141379966
+    },
+    "touchdown_speed": {
+     "min": 0.4596522436,
+     "median": 0.4696570339,
+     "max": 0.4739987563,
+     "mean": 0.4689483047,
+     "sd": 0.00368999804
+    },
+    "upright_dot": {
+     "min": 0.9915820905,
+     "median": 0.9924547447,
+     "max": 0.9930315438,
+     "mean": 0.992398651,
+     "sd": 0.0003529158782
+    },
+    "touchdown_time_change": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "horizontal_speed_change": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.7115007709,
+    "forecast_touchdown_time_median": 465.6791667,
+    "forecast_method": "record",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 2.710659147e-05,
+     "largest": 4.967691838e-05
+    }
+   },
+   {
+    "altimeter_bias_m": 0.25,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.7555789882,
+     "median": 0.8162005345,
+     "max": 0.9196345794,
+     "mean": 0.8209856981,
+     "sd": 0.04115142688
+    },
+    "touchdown_time": {
+     "min": 464.9416667,
+     "median": 465.1416667,
+     "max": 465.4416667,
+     "mean": 465.1645833,
+     "sd": 0.1143707732
+    },
+    "touchdown_speed": {
+     "min": 0.4510922897,
+     "median": 0.4608947077,
+     "max": 0.4651332705,
+     "mean": 0.4602118005,
+     "sd": 0.003552579822
+    },
+    "upright_dot": {
+     "min": 0.9922359636,
+     "median": 0.9931741612,
+     "max": 0.9938309134,
+     "mean": 0.9931427069,
+     "sd": 0.000402120629
+    },
+    "touchdown_time_change": {
+     "min": -0.55,
+     "median": -0.55,
+     "max": -0.525,
+     "mean": -0.5416666667,
+     "sd": 0.01190982668
+    },
+    "horizontal_speed_change": {
+     "min": 0.09997080714,
+     "median": 0.1044387156,
+     "max": 0.1289559377,
+     "mean": 0.1048041815,
+     "sd": 0.004259209807
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.8166127087,
+    "forecast_touchdown_time_median": 465.1294655,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.00330447147,
+     "largest": 0.02215275582
+    }
+   },
+   {
+    "altimeter_bias_m": 0.5,
+    "of": 48,
+    "pass": 46,
+    "fail": 2,
+    "unaccounted": 0,
+    "too_fast_horizontally": 2,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.8604738201,
+     "median": 0.9148737753,
+     "max": 1.016781154,
+     "mean": 0.92101931,
+     "sd": 0.03857990342
+    },
+    "touchdown_time": {
+     "min": 464.3916667,
+     "median": 464.5916667,
+     "max": 464.9166667,
+     "mean": 464.6171875,
+     "sd": 0.1156031343
+    },
+    "touchdown_speed": {
+     "min": 0.4431853711,
+     "median": 0.4527683551,
+     "max": 0.4568868396,
+     "mean": 0.4519692729,
+     "sd": 0.00330456739
+    },
+    "upright_dot": {
+     "min": 0.9930505717,
+     "median": 0.9940278589,
+     "max": 0.9947686454,
+     "mean": 0.9940193585,
+     "sd": 0.000440592159
+    },
+    "touchdown_time_change": {
+     "min": -1.125,
+     "median": -1.1,
+     "max": -1.05,
+     "mean": -1.0890625,
+     "sd": 0.01450077951
+    },
+    "horizontal_speed_change": {
+     "min": 0.1952577475,
+     "median": 0.2039861663,
+     "max": 0.2290243711,
+     "mean": 0.2048377935,
+     "sd": 0.006281694089
+    },
+    "forecast_fail": 2,
+    "forecast_horizontal_speed_median": 0.9162042642,
+    "forecast_touchdown_time_median": 464.5809714,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.003044486488,
+     "largest": 0.02042118921
+    }
+   },
+   {
+    "altimeter_bias_m": 0.75,
+    "of": 48,
+    "pass": 20,
+    "fail": 28,
+    "unaccounted": 0,
+    "too_fast_horizontally": 28,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.9617873904,
+     "median": 1.008988808,
+     "max": 1.104739072,
+     "mean": 1.015032442,
+     "sd": 0.03526467527
+    },
+    "touchdown_time": {
+     "min": 463.8416667,
+     "median": 464.0416667,
+     "max": 464.3416667,
+     "mean": 464.0619792,
+     "sd": 0.1145825274
+    },
+    "touchdown_speed": {
+     "min": 0.4367142237,
+     "median": 0.4452810997,
+     "max": 0.449312138,
+     "mean": 0.4446219033,
+     "sd": 0.002920433529
+    },
+    "upright_dot": {
+     "min": 0.9940128351,
+     "median": 0.9950035753,
+     "max": 0.9958229009,
+     "mean": 0.9949958223,
+     "sd": 0.000460217268
+    },
+    "touchdown_time_change": {
+     "min": -1.675,
+     "median": -1.65,
+     "max": -1.625,
+     "mean": -1.644270833,
+     "sd": 0.01480330553
+    },
+    "horizontal_speed_change": {
+     "min": 0.2833171131,
+     "median": 0.2979869422,
+     "max": 0.3246889636,
+     "mean": 0.2988509258,
+     "sd": 0.009593658793
+    },
+    "forecast_fail": 28,
+    "forecast_horizontal_speed_median": 1.009940084,
+    "forecast_touchdown_time_median": 464.0226812,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 46,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.002941707217,
+     "largest": 0.01958578171
+    }
+   },
+   {
+    "altimeter_bias_m": 1.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.054862434,
+     "median": 1.094523808,
+     "max": 1.183241884,
+     "mean": 1.101447955,
+     "sd": 0.03135933095
+    },
+    "touchdown_time": {
+     "min": 463.2666667,
+     "median": 463.4666667,
+     "max": 463.7916667,
+     "mean": 463.49375,
+     "sd": 0.1183702869
+    },
+    "touchdown_speed": {
+     "min": 0.431706428,
+     "median": 0.4390866002,
+     "max": 0.4428277969,
+     "mean": 0.438607323,
+     "sd": 0.002448123186
+    },
+    "upright_dot": {
+     "min": 0.9950701668,
+     "median": 0.9960359586,
+     "max": 0.9968819378,
+     "mean": 0.9960287711,
+     "sd": 0.0004598094332
+    },
+    "touchdown_time_change": {
+     "min": -2.25,
+     "median": -2.2,
+     "max": -2.175,
+     "mean": -2.2125,
+     "sd": 0.01710418637
+    },
+    "horizontal_speed_change": {
+     "min": 0.3628231477,
+     "median": 0.3849441685,
+     "max": 0.413345754,
+     "mean": 0.3852664389,
+     "sd": 0.01358350299
+    },
+    "forecast_fail": 48,
+    "forecast_horizontal_speed_median": 1.095261369,
+    "forecast_touchdown_time_median": 463.4569354,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.002739597947,
+     "largest": 0.0183921457
+    }
+   },
+   {
+    "altimeter_bias_m": 1.5,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.209901483,
+     "median": 1.235728982,
+     "max": 1.303895568,
+     "mean": 1.242519714,
+     "sd": 0.0209498277
+    },
+    "touchdown_time": {
+     "min": 462.1166667,
+     "median": 462.3166667,
+     "max": 462.6416667,
+     "mean": 462.3432292,
+     "sd": 0.1173064556
+    },
+    "touchdown_speed": {
+     "min": 0.428641287,
+     "median": 0.4327890225,
+     "max": 0.4349541283,
+     "mean": 0.4323029782,
+     "sd": 0.001829330293
+    },
+    "upright_dot": {
+     "min": 0.9972374443,
+     "median": 0.9980195507,
+     "max": 0.9987438464,
+     "mean": 0.9980109943,
+     "sd": 0.0003717709051
+    },
+    "touchdown_time_change": {
+     "min": -3.425,
+     "median": -3.35,
+     "max": -3.325,
+     "mean": -3.363020833,
+     "sd": 0.02062170885
+    },
+    "horizontal_speed_change": {
+     "min": 0.4654968007,
+     "median": 0.5262665503,
+     "max": 0.5754400331,
+     "mean": 0.5263381976,
+     "sd": 0.02492161914
+    },
+    "forecast_fail": 48,
+    "forecast_horizontal_speed_median": 1.236101498,
+    "forecast_touchdown_time_median": 462.304302,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.003583456511,
+     "largest": 0.02074524834
+    }
+   },
+   {
+    "altimeter_bias_m": 2.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.309641323,
+     "median": 1.331175273,
+     "max": 1.365253085,
+     "mean": 1.331156235,
+     "sd": 0.01157025764
+    },
+    "touchdown_time": {
+     "min": 460.9666667,
+     "median": 461.1666667,
+     "max": 461.4666667,
+     "mean": 461.190625,
+     "sd": 0.1155420083
+    },
+    "touchdown_speed": {
+     "min": 0.4284482668,
+     "median": 0.4354522098,
+     "max": 0.4405082213,
+     "mean": 0.4353878829,
+     "sd": 0.002657800473
+    },
+    "upright_dot": {
+     "min": 0.9990401,
+     "median": 0.9994767753,
+     "max": 0.9998167043,
+     "mean": 0.9994657461,
+     "sd": 0.0001999192633
+    },
+    "touchdown_time_change": {
+     "min": -4.575,
+     "median": -4.5,
+     "max": -4.475,
+     "mean": -4.515625,
+     "sd": 0.02165063509
+    },
+    "horizontal_speed_change": {
+     "min": 0.5445040666,
+     "median": 0.6154779468,
+     "max": 0.687767731,
+     "mean": 0.614974718,
+     "sd": 0.03668346515
+    },
+    "forecast_fail": 48,
+    "forecast_horizontal_speed_median": 1.331335105,
+    "forecast_touchdown_time_median": 461.1517892,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.001157923181,
+     "largest": 0.007737982353
+    }
+   },
+   {
+    "altimeter_bias_m": 3.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.288322023,
+     "median": 1.321580275,
+     "max": 1.370170415,
+     "mean": 1.324509689,
+     "sd": 0.01982961094
+    },
+    "touchdown_time": {
+     "min": 458.7666667,
+     "median": 458.9416667,
+     "max": 459.1916667,
+     "mean": 458.9604167,
+     "sd": 0.1016486439
+    },
+    "touchdown_speed": {
+     "min": 0.4578981839,
+     "median": 0.4673709751,
+     "max": 0.4773289768,
+     "mean": 0.4674336567,
+     "sd": 0.004666313796
+    },
+    "upright_dot": {
+     "min": 0.9985625196,
+     "median": 0.9993686833,
+     "max": 0.9996724071,
+     "mean": 0.9993106545,
+     "sd": 0.0002688300078
+    },
+    "touchdown_time_change": {
+     "min": -6.8,
+     "median": -6.75,
+     "max": -6.7,
+     "mean": -6.745833333,
+     "sd": 0.02595686547
+    },
+    "horizontal_speed_change": {
+     "min": 0.4809994494,
+     "median": 0.6099186612,
+     "max": 0.7237678701,
+     "mean": 0.6083281725,
+     "sd": 0.06105058249
+    },
+    "forecast_fail": 48,
+    "forecast_horizontal_speed_median": 1.320773274,
+    "forecast_touchdown_time_median": 458.9270511,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.002506081854,
+     "largest": 0.017118265
+    }
+   },
+   {
+    "altimeter_bias_m": 4.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.025668242,
+     "median": 1.09573848,
+     "max": 1.168536998,
+     "mean": 1.095698493,
+     "sd": 0.03620272519
+    },
+    "touchdown_time": {
+     "min": 456.7416667,
+     "median": 456.8916667,
+     "max": 457.1166667,
+     "mean": 456.9161458,
+     "sd": 0.09275476465
+    },
+    "touchdown_speed": {
+     "min": 0.50609639,
+     "median": 0.5116254903,
+     "max": 0.5224429766,
+     "mean": 0.5122551928,
+     "sd": 0.004084295439
+    },
+    "upright_dot": {
+     "min": 0.9935041803,
+     "median": 0.995176685,
+     "max": 0.9958450454,
+     "mean": 0.9950489041,
+     "sd": 0.0005636244229
+    },
+    "touchdown_time_change": {
+     "min": -8.875,
+     "median": -8.7875,
+     "max": -8.725,
+     "mean": -8.790104167,
+     "sd": 0.0333180927
+    },
+    "horizontal_speed_change": {
+     "min": 0.2061986242,
+     "median": 0.3840323641,
+     "max": 0.5221344531,
+     "mean": 0.3795169768,
+     "sd": 0.07858827841
+    },
+    "forecast_fail": 48,
+    "forecast_horizontal_speed_median": 1.095002812,
+    "forecast_touchdown_time_median": 456.8876798,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.005673847098,
+     "largest": 0.03429484179
+    }
+   },
+   {
+    "altimeter_bias_m": 6.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.116127631,
+     "median": 0.2106192916,
+     "max": 0.2982532699,
+     "mean": 0.2070319324,
+     "sd": 0.0476714809
+    },
+    "touchdown_time": {
+     "min": 453.0416667,
+     "median": 453.1916667,
+     "max": 453.3916667,
+     "mean": 453.1989583,
+     "sd": 0.09210284685
+    },
+    "touchdown_speed": {
+     "min": 0.539134439,
+     "median": 0.5438749024,
+     "max": 0.5497023654,
+     "mean": 0.5436704543,
+     "sd": 0.002546054823
+    },
+    "upright_dot": {
+     "min": 0.9818428961,
+     "median": 0.9831966417,
+     "max": 0.9836614511,
+     "mean": 0.9830893529,
+     "sd": 0.0004006339166
+    },
+    "touchdown_time_change": {
+     "min": -12.6,
+     "median": -12.5,
+     "max": -12.425,
+     "mean": -12.50729167,
+     "sd": 0.03959849467
+    },
+    "horizontal_speed_change": {
+     "min": -0.6984614506,
+     "median": -0.5011518518,
+     "max": -0.3481492751,
+     "mean": -0.5091495842,
+     "sd": 0.08922867132
+    },
+    "forecast_fail": 0,
+    "forecast_horizontal_speed_median": 0.2058779085,
+    "forecast_touchdown_time_median": 453.1739311,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 48,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.007706174665,
+     "largest": 0.02929988457
+    }
+   },
+   {
+    "altimeter_bias_m": 8.0,
+    "of": 48,
+    "pass": 14,
+    "fail": 34,
+    "unaccounted": 0,
+    "too_fast_horizontally": 34,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.9501859569,
+     "median": 1.041517995,
+     "max": 1.21942856,
+     "mean": 1.053245153,
+     "sd": 0.06672667634
+    },
+    "touchdown_time": {
+     "min": 448.9666667,
+     "median": 449.1916667,
+     "max": 449.4666667,
+     "mean": 449.1973958,
+     "sd": 0.1162626776
+    },
+    "touchdown_speed": {
+     "min": 0.4158496058,
+     "median": 0.4410635584,
+     "max": 0.4496143514,
+     "mean": 0.4387497291,
+     "sd": 0.008872451845
+    },
+    "upright_dot": {
+     "min": 0.9815237318,
+     "median": 0.983213977,
+     "max": 0.9846990415,
+     "mean": 0.9832101769,
+     "sd": 0.0007947134661
+    },
+    "touchdown_time_change": {
+     "min": -16.6,
+     "median": -16.5,
+     "max": -16.475,
+     "mean": -16.50885417,
+     "sd": 0.02800531073
+    },
+    "horizontal_speed_change": {
+     "min": 0.2869605481,
+     "median": 0.3292531327,
+     "max": 0.399958942,
+     "mean": 0.3370636366,
+     "sd": 0.02693885756
+    },
+    "forecast_fail": 34,
+    "forecast_horizontal_speed_median": 1.047949,
+    "forecast_touchdown_time_median": 449.16229,
+    "forecast_method": "traces",
+    "flights_whose_outcome_was_forecast": 46,
+    "forecast_error_horizontal_speed": {
+     "rms": 0.01669994921,
+     "largest": 0.078772991
+    }
+   }
+  ],
+  "tolerated": {
+   "every_descent_lands_from_m": -8.0,
+   "to_m": 0.25,
+   "lowest_error_tested_m": -8.0,
+   "highest_error_tested_m": 8.0,
+   "first_error_above_with_a_failure_m": 0.5,
+   "first_error_below_with_a_failure_m": null,
+   "errors_at_which_every_descent_fails_m": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "errors_with_mixed_outcomes_m": [
+    0.5,
+    0.75,
+    8.0
+   ]
+  },
+  "error_free_level_against_replay_w12_a": {
+   "runs": 48,
+   "runs_differing_in_any_recorded_quantity": 0
+  },
+  "touchdown_moves_s_per_metre": -2.12997003,
+  "failures_too_fast_horizontally": 304,
+  "failures_on_any_other_limit": 0,
+  "forecast": {
+   "levels_with_the_forecast_failure_count": 21,
+   "levels": 21,
+   "flights_forecast": 960,
+   "flights_forecast_right": 956,
+   "flights_at_errors_with_mixed_outcomes": 144,
+   "of_those_forecast_right": 140,
+   "flights_missed": [
+    {
+     "altimeter_bias_m": 0.75,
+     "flight": 17,
+     "forecast_horizontal_speed_mps": 1.0004,
+     "flown_horizontal_speed_mps": 0.9993119216
+    },
+    {
+     "altimeter_bias_m": 0.75,
+     "flight": 47,
+     "forecast_horizontal_speed_mps": 0.9826,
+     "flown_horizontal_speed_mps": 1.002185782
+    },
+    {
+     "altimeter_bias_m": 8.0,
+     "flight": 17,
+     "forecast_horizontal_speed_mps": 1.0246,
+     "flown_horizontal_speed_mps": 0.9852395386
+    },
+    {
+     "altimeter_bias_m": 8.0,
+     "flight": 31,
+     "forecast_horizontal_speed_mps": 0.9766,
+     "flown_horizontal_speed_mps": 1.013457118
+    }
+   ],
+   "misses_furthest_from_the_limit_mps": 0.0246,
+   "read_from_traces": {
+    "errors": 10,
+    "largest_rms_error_horizontal_speed": 0.01669994921,
+    "largest_error_horizontal_speed": 0.078772991,
+    "largest_error_median_touchdown_time_s": 0.02937662728
+   },
+   "extrapolated": {
+    "errors": 10,
+    "largest_rms_error_horizontal_speed": 0.2159882869,
+    "largest_error_horizontal_speed": 0.2365163976,
+    "largest_error_median_touchdown_time_s": 1.812097722
+   },
+   "largest_miss_in_failures": 0,
+   "levels_missed": []
+  },
+  "landing_rate_if_the_error_were_normal": [
+   {
+    "error_sd_m": 0.1,
+    "landing_rate": 0.9999665876,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 0.2,
+    "landing_rate": 0.9975142439,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 0.25,
+    "landing_rate": 0.9923339294,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 0.3,
+    "landing_rate": 0.9827955002,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 0.5,
+    "landing_rate": 0.9146037831,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 1.0,
+    "landing_rate": 0.7611289224,
+    "share_of_errors_inside_the_tested_range": 1.0
+   },
+   {
+    "error_sd_m": 2.0,
+    "landing_rate": 0.6477698731,
+    "share_of_errors_inside_the_tested_range": 0.9999366575
+   }
+  ],
+  "largest_error_sd_m_that_keeps_the_landing_rate": {
+   "0.99": 0.26,
+   "0.999": 0.16
+  }
+ },
+ "altimeter_damped": {
+  "runs": 576,
+  "pass": 480,
+  "fail": 96,
+  "unaccounted": 0,
+  "levels": [
+   {
+    "altimeter_bias_m": -6.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.2456040376,
+     "median": 0.321178243,
+     "max": 0.3626164757,
+     "mean": 0.3185017514,
+     "sd": 0.02619552687
+    },
+    "touchdown_time": {
+     "min": 475.3916667,
+     "median": 475.6416667,
+     "max": 475.7666667,
+     "mean": 475.6239583,
+     "sd": 0.08597970031
+    },
+    "touchdown_speed": {
+     "min": 0.4918178938,
+     "median": 0.494250941,
+     "max": 0.4969568546,
+     "mean": 0.494143399,
+     "sd": 0.001203400665
+    },
+    "upright_dot": {
+     "min": 0.9966967327,
+     "median": 0.9970007059,
+     "max": 0.9972008482,
+     "mean": 0.9969891359,
+     "sd": 0.0001162232947
+    }
+   },
+   {
+    "altimeter_bias_m": -4.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.672608179,
+     "median": 0.7027064668,
+     "max": 0.721819715,
+     "mean": 0.7014804338,
+     "sd": 0.01105898799
+    },
+    "touchdown_time": {
+     "min": 471.2666667,
+     "median": 471.5166667,
+     "max": 471.6416667,
+     "mean": 471.503125,
+     "sd": 0.08628847174
+    },
+    "touchdown_speed": {
+     "min": 0.4793854018,
+     "median": 0.4817027523,
+     "max": 0.4832001677,
+     "mean": 0.4816087797,
+     "sd": 0.000871032372
+    },
+    "upright_dot": {
+     "min": 0.9992754722,
+     "median": 0.9996309771,
+     "max": 0.9997736413,
+     "mean": 0.9996191183,
+     "sd": 0.0001210443649
+    }
+   },
+   {
+    "altimeter_bias_m": -2.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.5648664982,
+     "median": 0.5985151516,
+     "max": 0.6557003699,
+     "mean": 0.5992943559,
+     "sd": 0.02289451835
+    },
+    "touchdown_time": {
+     "min": 467.2166667,
+     "median": 467.4416667,
+     "max": 467.5666667,
+     "mean": 467.4369792,
+     "sd": 0.07729747904
+    },
+    "touchdown_speed": {
+     "min": 0.5022099187,
+     "median": 0.5067425481,
+     "max": 0.5091882218,
+     "mean": 0.5066790355,
+     "sd": 0.001571709475
+    },
+    "upright_dot": {
+     "min": 0.9977843735,
+     "median": 0.9982122993,
+     "max": 0.998873291,
+     "mean": 0.9982202716,
+     "sd": 0.0002455527198
+    }
+   },
+   {
+    "altimeter_bias_m": -1.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.2997355132,
+     "median": 0.3495888541,
+     "max": 0.4321357096,
+     "mean": 0.3486844708,
+     "sd": 0.03311522582
+    },
+    "touchdown_time": {
+     "min": 465.2666667,
+     "median": 465.4916667,
+     "max": 465.6166667,
+     "mean": 465.4864583,
+     "sd": 0.07631094239
+    },
+    "touchdown_speed": {
+     "min": 0.5157072204,
+     "median": 0.517187317,
+     "max": 0.5187634338,
+     "mean": 0.5172507389,
+     "sd": 0.000647668509
+    },
+    "upright_dot": {
+     "min": 0.9948239582,
+     "median": 0.9952895449,
+     "max": 0.9961826267,
+     "mean": 0.9953486862,
+     "sd": 0.0002962546386
+    }
+   },
+   {
+    "altimeter_bias_m": 0.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.0008844350719,
+     "median": 0.02401484658,
+     "max": 0.1085700276,
+     "mean": 0.03180852245,
+     "sd": 0.02649789257
+    },
+    "touchdown_time": {
+     "min": 463.3416667,
+     "median": 463.5666667,
+     "max": 463.6916667,
+     "mean": 463.5520833,
+     "sd": 0.07749971402
+    },
+    "touchdown_speed": {
+     "min": 0.511183104,
+     "median": 0.5134221256,
+     "max": 0.5171368767,
+     "mean": 0.5134865583,
+     "sd": 0.001408249076
+    },
+    "upright_dot": {
+     "min": 0.9924686565,
+     "median": 0.9928175203,
+     "max": 0.9933563513,
+     "mean": 0.9928401178,
+     "sd": 0.0001913219085
+    }
+   },
+   {
+    "altimeter_bias_m": 0.5,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.07934618727,
+     "median": 0.1932248471,
+     "max": 0.2608164087,
+     "mean": 0.1914001589,
+     "sd": 0.04150188442
+    },
+    "touchdown_time": {
+     "min": 462.3416667,
+     "median": 462.5916667,
+     "max": 462.7166667,
+     "mean": 462.5729167,
+     "sd": 0.08145942731
+    },
+    "touchdown_speed": {
+     "min": 0.5018183671,
+     "median": 0.5052480591,
+     "max": 0.5107184142,
+     "mean": 0.5052675125,
+     "sd": 0.002164211632
+    },
+    "upright_dot": {
+     "min": 0.9919966497,
+     "median": 0.9922951424,
+     "max": 0.9925402035,
+     "mean": 0.9922700537,
+     "sd": 0.0001476371029
+    }
+   },
+   {
+    "altimeter_bias_m": 1.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.2797802354,
+     "median": 0.3961889841,
+     "max": 0.4608936542,
+     "mean": 0.3929169853,
+     "sd": 0.04141108935
+    },
+    "touchdown_time": {
+     "min": 461.3416667,
+     "median": 461.5916667,
+     "max": 461.7166667,
+     "mean": 461.5723958,
+     "sd": 0.08509062493
+    },
+    "touchdown_speed": {
+     "min": 0.4890709828,
+     "median": 0.4936604964,
+     "max": 0.5003987701,
+     "mean": 0.4935711117,
+     "sd": 0.00272722824
+    },
+    "upright_dot": {
+     "min": 0.9918889655,
+     "median": 0.9923978654,
+     "max": 0.9927865853,
+     "mean": 0.9923859835,
+     "sd": 0.0002136230754
+    }
+   },
+   {
+    "altimeter_bias_m": 2.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.6798546714,
+     "median": 0.7827384501,
+     "max": 0.833038532,
+     "mean": 0.7795103752,
+     "sd": 0.03476075227
+    },
+    "touchdown_time": {
+     "min": 459.2916667,
+     "median": 459.4916667,
+     "max": 459.6416667,
+     "mean": 459.4890625,
+     "sd": 0.08617763436
+    },
+    "touchdown_speed": {
+     "min": 0.4614533532,
+     "median": 0.4670018978,
+     "max": 0.4728711139,
+     "mean": 0.4671073607,
+     "sd": 0.002578954976
+    },
+    "upright_dot": {
+     "min": 0.9937297781,
+     "median": 0.9947928849,
+     "max": 0.995416424,
+     "mean": 0.994797832,
+     "sd": 0.0004294292344
+    }
+   },
+   {
+    "altimeter_bias_m": 3.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.005382203,
+     "median": 1.063458843,
+     "max": 1.0918998,
+     "mean": 1.059716974,
+     "sd": 0.01857255519
+    },
+    "touchdown_time": {
+     "min": 457.1166667,
+     "median": 457.3166667,
+     "max": 457.4666667,
+     "mean": 457.3104167,
+     "sd": 0.08513131284
+    },
+    "touchdown_speed": {
+     "min": 0.4520597686,
+     "median": 0.4558633024,
+     "max": 0.4584133225,
+     "mean": 0.4555387717,
+     "sd": 0.00156522805
+    },
+    "upright_dot": {
+     "min": 0.997566696,
+     "median": 0.9985969517,
+     "max": 0.9990141428,
+     "mean": 0.9985696134,
+     "sd": 0.0003631047402
+    }
+   },
+   {
+    "altimeter_bias_m": 4.0,
+    "of": 48,
+    "pass": 0,
+    "fail": 48,
+    "unaccounted": 0,
+    "too_fast_horizontally": 48,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 1.10641256,
+     "median": 1.130617887,
+     "max": 1.16013649,
+     "mean": 1.131497036,
+     "sd": 0.01354843352
+    },
+    "touchdown_time": {
+     "min": 454.9666667,
+     "median": 455.1666667,
+     "max": 455.2666667,
+     "mean": 455.1489583,
+     "sd": 0.07543461543
+    },
+    "touchdown_speed": {
+     "min": 0.4650186628,
+     "median": 0.4749087361,
+     "max": 0.4797124342,
+     "mean": 0.474749247,
+     "sd": 0.003579202888
+    },
+    "upright_dot": {
+     "min": 0.9996773938,
+     "median": 0.9998943843,
+     "max": 0.9999994187,
+     "mean": 0.9998711912,
+     "sd": 8.892991984e-05
+    }
+   },
+   {
+    "altimeter_bias_m": 6.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.5556386336,
+     "median": 0.622512995,
+     "max": 0.7346204177,
+     "mean": 0.6186581723,
+     "sd": 0.04709701837
+    },
+    "touchdown_time": {
+     "min": 451.0666667,
+     "median": 451.2416667,
+     "max": 451.3166667,
+     "mean": 451.225,
+     "sd": 0.05842191855
+    },
+    "touchdown_speed": {
+     "min": 0.5363402615,
+     "median": 0.5404909761,
+     "max": 0.5443796947,
+     "mean": 0.5404981425,
+     "sd": 0.001708758369
+    },
+    "upright_dot": {
+     "min": 0.9890826779,
+     "median": 0.9901314937,
+     "max": 0.9919720554,
+     "mean": 0.9902035392,
+     "sd": 0.0006383273786
+    }
+   },
+   {
+    "altimeter_bias_m": 8.0,
+    "of": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "too_fast_horizontally": 0,
+    "too_fast_down": 0,
+    "tilted": 0,
+    "out_of_propellant": 0,
+    "did_not_land": 0,
+    "horizontal_speed": {
+     "min": 0.2789394212,
+     "median": 0.4497789949,
+     "max": 0.5354800633,
+     "mean": 0.4454342672,
+     "sd": 0.06304011653
+    },
+    "touchdown_time": {
+     "min": 447.3166667,
+     "median": 447.4916667,
+     "max": 447.5916667,
+     "mean": 447.4833333,
+     "sd": 0.07425755448
+    },
+    "touchdown_speed": {
+     "min": 0.496992841,
+     "median": 0.507270419,
+     "max": 0.5221112087,
+     "mean": 0.5070476952,
+     "sd": 0.006156655298
+    },
+    "upright_dot": {
+     "min": 0.9810609514,
+     "median": 0.981734565,
+     "max": 0.9823505116,
+     "mean": 0.981704095,
+     "sd": 0.0003310452997
+    }
+   }
+  ],
+  "tolerated": {
+   "every_descent_lands_from_m": -6.0,
+   "to_m": 2.0,
+   "lowest_error_tested_m": -6.0,
+   "highest_error_tested_m": 8.0,
+   "first_error_above_with_a_failure_m": 3.0,
+   "first_error_below_with_a_failure_m": null,
+   "errors_at_which_every_descent_fails_m": [
+    3.0,
+    4.0
+   ],
+   "errors_with_mixed_outcomes_m": []
+  },
+  "expectation": {
+   "passes_at_m": {
+    "0.5": true,
+    "1.0": true
+   },
+   "fails_somewhere_between_m": [
+    2.0,
+    4.0
+   ],
+   "failures_between": 96
+  }
+ },
+ "rate_and_gain": {
+  "runs": 80,
+  "pass": 48,
+  "fail": 32,
+  "unaccounted": 0,
+  "exchanges_per_run": {
+   "min": 11173.0,
+   "median": 11186.0,
+   "max": 11206.0,
+   "mean": 11186.8625,
+   "sd": 9.177219664
+  },
+  "levels": [
+   {
+    "attitude_gain": 0.036,
+    "of": 20,
+    "pass_at_8hz": 0,
+    "pass_at_24hz": 0,
+    "forecast_pass_at_24hz": 0,
+    "forecast_range": [
+     0,
+     0
+    ],
+    "horizontal_speed_at_8hz": {
+     "min": 1.132893497,
+     "median": 1.16674169,
+     "max": 1.222955136,
+     "mean": 1.169625619,
+     "sd": 0.02605595925
+    },
+    "horizontal_speed_at_24hz": {
+     "min": 1.088306494,
+     "median": 1.132503976,
+     "max": 1.176908948,
+     "mean": 1.131058582,
+     "sd": 0.02466418091
+    },
+    "paired_change": {
+     "min": -0.0515706066,
+     "median": -0.03847921958,
+     "max": -0.02725229428,
+     "mean": -0.03856703677,
+     "sd": 0.006879976601
+    }
+   },
+   {
+    "attitude_gain": 0.037,
+    "of": 20,
+    "pass_at_8hz": 0,
+    "pass_at_24hz": 8,
+    "forecast_pass_at_24hz": 9,
+    "forecast_range": [
+     4,
+     11
+    ],
+    "horizontal_speed_at_8hz": {
+     "min": 1.001133906,
+     "median": 1.049436932,
+     "max": 1.102848652,
+     "mean": 1.047706874,
+     "sd": 0.0272552518
+    },
+    "horizontal_speed_at_24hz": {
+     "min": 0.9640721349,
+     "median": 1.011480933,
+     "max": 1.059797324,
+     "mean": 1.009441374,
+     "sd": 0.0267400961
+    },
+    "paired_change": {
+     "min": -0.04798877019,
+     "median": -0.03793297413,
+     "max": -0.03021559038,
+     "mean": -0.03826549973,
+     "sd": 0.005192319616
+    }
+   },
+   {
+    "attitude_gain": 0.038,
+    "of": 20,
+    "pass_at_8hz": 20,
+    "pass_at_24hz": 20,
+    "forecast_pass_at_24hz": 20,
+    "forecast_range": [
+     20,
+     20
+    ],
+    "horizontal_speed_at_8hz": {
+     "min": 0.8773205104,
+     "median": 0.9390731194,
+     "max": 0.9931219525,
+     "mean": 0.9349377334,
+     "sd": 0.0305717174
+    },
+    "horizontal_speed_at_24hz": {
+     "min": 0.8454483538,
+     "median": 0.9007952461,
+     "max": 0.9526556094,
+     "mean": 0.8968687796,
+     "sd": 0.02805470477
+    },
+    "paired_change": {
+     "min": -0.04800764935,
+     "median": -0.03923146169,
+     "max": -0.02791586712,
+     "mean": -0.0380689538,
+     "sd": 0.006003073239
+    }
+   },
+   {
+    "attitude_gain": 0.039,
+    "of": 20,
+    "pass_at_8hz": 20,
+    "pass_at_24hz": 20,
+    "forecast_pass_at_24hz": 20,
+    "forecast_range": [
+     20,
+     20
+    ],
+    "horizontal_speed_at_8hz": {
+     "min": 0.7820862308,
+     "median": 0.8348832917,
+     "max": 0.8863034999,
+     "mean": 0.8309644333,
+     "sd": 0.02966081973
+    },
+    "horizontal_speed_at_24hz": {
+     "min": 0.7345766749,
+     "median": 0.7977534391,
+     "max": 0.8471291854,
+     "mean": 0.7898539435,
+     "sd": 0.03077054832
+    },
+    "paired_change": {
+     "min": -0.05669141813,
+     "median": -0.04179984133,
+     "max": -0.0284650816,
+     "mean": -0.04111048975,
+     "sd": 0.007592910955
+    }
+   }
+  ],
+  "gain_where_median_speed_meets_limit_at_8hz": 0.03744794513,
+  "gain_where_median_speed_meets_limit_at_24hz": 0.03710372554,
+  "descents_that_fail_at_8hz_and_land_at_24hz": 8,
+  "descents_that_land_at_8hz_and_fail_at_24hz": 0,
+  "paired_change_all_levels": {
+   "min": -0.05669141813,
+   "median": -0.03940843527,
+   "max": -0.02725229428,
+   "mean": -0.03900299501,
+   "sd": 0.006475507893
+  },
+  "forecast_change": -0.04220247466
+ },
+ "fourteenth": {
+  "certificate": {
+   "schema": "mccert.certificate/1",
+   "generated_by": "mccert 0.1.0",
+   "claim": {
+    "statement": "P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml and an altimeter error drawn from a normal distribution (mean 0, standard deviation 0.5 m)",
+    "confidence": 0.95,
+    "independent_unit": "run",
+    "method": "fixed",
+    "look_every": 1
+   },
+   "design_held_fixed": {
+    "attitude_gain": 0.04,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+   },
+   "population_drawn": {
+    "dry_mass_kg": {
+     "min_drawn": 6750.255945,
+     "max_drawn": 6948.987494,
+     "distinct": 600
+    },
+    "gravity_scale": {
+     "min_drawn": 0.9980057799,
+     "max_drawn": 1.001999513,
+     "distinct": 600
+    },
+    "init_altitude_m": {
+     "min_drawn": 11651.65691,
+     "max_drawn": 11949.53283,
+     "distinct": 600
+    },
+    "init_crossrange_speed_mps": {
+     "min_drawn": -2.983405772,
+     "max_drawn": 2.998712647,
+     "distinct": 600
+    },
+    "init_downrange_offset_m": {
+     "min_drawn": -1494.582156,
+     "max_drawn": 1494.083525,
+     "distinct": 600
+    },
+    "init_downrange_speed_mps": {
+     "min_drawn": 784.0744036,
+     "max_drawn": 813.977949,
+     "distinct": 600
+    },
+    "init_pitch_deg": {
+     "min_drawn": -79.99233851,
+     "max_drawn": -70.00506,
+     "distinct": 600
+    },
+    "init_vertical_speed_mps": {
+     "min_drawn": -31.99301681,
+     "max_drawn": -18.00599227,
+     "distinct": 600
+    },
+    "isp_s": {
+     "min_drawn": 308.0005405,
+     "max_drawn": 313.9866989,
+     "distinct": 600
+    },
+    "propellant_kg": {
+     "min_drawn": 3800.595791,
+     "max_drawn": 4199.781854,
+     "distinct": 600
+    },
+    "rcs_propellant_kg": {
+     "min_drawn": 180.0154663,
+     "max_drawn": 319.069326,
+     "distinct": 600
+    },
+    "throttle_response_hz": {
+     "min_drawn": 2.008470059,
+     "max_drawn": 4.999582262,
+     "distinct": 600
+    },
+    "thrust_scale": {
+     "min_drawn": 0.9800424749,
+     "max_drawn": 1.01999851,
+     "distinct": 600
+    }
+   },
+   "record": {
+    "plan_sha256": "67e36bb859e80aac5f6dc061c098c8382f3325420b53a363f8b46aa0fddbea7f",
+    "results_sha256": "0c9634dba3439da5b812e727ccc5e046b69b35f71f53edf0d64f9d7ac2a9ef88",
+    "plan_rows": 600,
+    "runs_in_record": 600,
+    "pass": 535,
+    "fail": 65,
+    "unaccounted": 0,
+    "unaccounted_reasons": {},
+    "reflown_rows": [],
+    "as_first_run": null,
+    "result_rows_not_in_plan": 0,
+    "problems": []
+   },
+   "units": {
+    "count": 600,
+    "pass": 535,
+    "fail_or_unaccounted": 65
+   },
+   "fixed_size_reading": {
+    "condition": "the plan fixed the size before the first run, and this is the only look",
+    "observed_rate": 0.8916666667,
+    "lower_bound": 0.8685073617,
+    "upper_bound": 0.9119022096
+   },
+   "anytime_valid_reading": {
+    "condition": "valid at every look, in plan order, however long the campaign runs",
+    "observed_rate": 0.8916666667,
+    "lower_bound": 0.8494843969,
+    "upper_bound": 0.9313934823
+   },
+   "ladder": [
+    {
+     "claim": 0.8,
+     "smallest_clean_campaign": 14,
+     "sequential_verdict": "certified",
+     "sequential_units_at_decision": 171,
+     "fixed_size_verdict": "certified",
+     "failures_allowed_at_this_size": 103,
+     "clean_units_still_needed": null
+    },
+    {
+     "claim": 0.9,
+     "smallest_clean_campaign": 29,
+     "sequential_verdict": "inconclusive",
+     "sequential_units_at_decision": 600,
+     "fixed_size_verdict": "inconclusive",
+     "failures_allowed_at_this_size": 47,
+     "clean_units_still_needed": 192
+    },
+    {
+     "claim": 0.95,
+     "smallest_clean_campaign": 59,
+     "sequential_verdict": "refuted",
+     "sequential_units_at_decision": 42,
+     "fixed_size_verdict": "refuted",
+     "failures_allowed_at_this_size": 20,
+     "clean_units_still_needed": null
+    },
+    {
+     "claim": 0.99,
+     "smallest_clean_campaign": 299,
+     "sequential_verdict": "refuted",
+     "sequential_units_at_decision": 7,
+     "fixed_size_verdict": "refuted",
+     "failures_allowed_at_this_size": 1,
+     "clean_units_still_needed": null
+    }
+   ],
+   "margins": [],
+   "gate": null
+  },
+  "error_sd_m": 0.5,
+  "runs": 600,
+  "pass": 535,
+  "fail": 65,
+  "unaccounted": 0,
+  "reflown_rows": 0,
+  "landing_share": 0.8916666667,
+  "drawn_error": {
+   "min": -1.419063625,
+   "median": 0.04928969414,
+   "max": 1.475863768,
+   "mean": 0.04603475531,
+   "sd": 0.503877872
+  },
+  "rows_with_an_error_above_one_sd": 114,
+  "rows_expected_above_one_sd": 95.19315236,
+  "first_failures_at_plan_rows": [
+   5,
+   7,
+   13
+  ],
+  "largest_difference_between_drawn_and_applied_error_m": 2.220446049e-16,
+  "failures_too_fast_horizontally": 65,
+  "failures_on_any_other_limit": 0,
+  "smallest_error_that_failed_m": 0.5402788589,
+  "largest_error_that_landed_m": 0.801298689,
+  "by_error": [
+   {
+    "error_above_m": null,
+    "up_to_m": 0.25,
+    "rows": 406,
+    "fail": 0,
+    "forecast_fail": 0,
+    "unaccounted": 0
+   },
+   {
+    "error_above_m": 0.25,
+    "up_to_m": 0.5,
+    "rows": 80,
+    "fail": 0,
+    "forecast_fail": 0,
+    "unaccounted": 0
+   },
+   {
+    "error_above_m": 0.5,
+    "up_to_m": 0.75,
+    "rows": 66,
+    "fail": 22,
+    "forecast_fail": 23,
+    "unaccounted": 0
+   },
+   {
+    "error_above_m": 0.75,
+    "up_to_m": 1.0,
+    "rows": 30,
+    "fail": 25,
+    "forecast_fail": 25,
+    "unaccounted": 0
+   },
+   {
+    "error_above_m": 1.0,
+    "up_to_m": null,
+    "rows": 18,
+    "fail": 18,
+    "forecast_fail": 18,
+    "unaccounted": 0
+   }
+  ],
+  "forecast": {
+   "fail": 66,
+   "landing_share": 0.89,
+   "rows_whose_outcome_was_forecast": 593,
+   "rows": 600,
+   "forecast_fail_but_landed": 4,
+   "forecast_land_but_failed": 3,
+   "speed_error": {
+    "rows": 586,
+    "rms": 0.01420776899,
+    "largest": 0.06852855526,
+    "mean": -0.0004890340495
+   },
+   "second_method_expected_fail": 61.48449051,
+   "second_method_sd": 4.238706735,
+   "second_method_population_landing_rate": 0.9146037831
+  },
+  "horizontal_speed": {
+   "min": 0.05140264643,
+   "median": 0.7276990766,
+   "max": 1.254928664,
+   "mean": 0.7301389138,
+   "sd": 0.2113806805
+  },
+  "touchdown_time": {
+   "min": 462.3416667,
+   "median": 465.5916667,
+   "max": 468.6916667,
+   "mean": 465.5655833,
+   "sd": 1.090162641
+  },
+  "workers": 12,
+  "wall_minutes": 11.30726667
+ },
+ "inventory": {
+  "records": [
+   {
+    "record": "ab_calibrated",
+    "runs": 299,
+    "rows_with_a_result": 299,
+    "pass": 299,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c95a9ac4529b6534"
+   },
+   {
+    "record": "ab_damped",
+    "runs": 299,
+    "rows_with_a_result": 299,
+    "pass": 299,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "e79c6252b2cad087"
+   },
+   {
+    "record": "ab_detuned",
+    "runs": 299,
+    "rows_with_a_result": 299,
+    "pass": 0,
+    "fail": 299,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "cf6b19fba2dc253f"
+   },
+   {
+    "record": "ab_stock",
+    "runs": 299,
+    "rows_with_a_result": 299,
+    "pass": 299,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "534f8bc7fbab269e"
+   },
+   {
+    "record": "altimeter",
+    "runs": 1008,
+    "rows_with_a_result": 1008,
+    "pass": 704,
+    "fail": 304,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "eb6a7c1be7311b72"
+   },
+   {
+    "record": "altimeter_damped",
+    "runs": 576,
+    "rows_with_a_result": 576,
+    "pass": 480,
+    "fail": 96,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "000794c74a83c106"
+   },
+   {
+    "record": "certify/repairs/01",
+    "runs": 1,
+    "rows_with_a_result": 1,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 1,
+    "plan_sha256": "58e95bbfbc9597e8"
+   },
+   {
+    "record": "certify",
+    "runs": 3400,
+    "rows_with_a_result": 3400,
+    "pass": 3399,
+    "fail": 0,
+    "unaccounted": 1,
+    "runs_with_a_timed_out_exchange": 1,
+    "workers": 12,
+    "plan_sha256": "97c6cbd2bc39dad3"
+   },
+   {
+    "record": "cliff",
+    "runs": 320,
+    "rows_with_a_result": 320,
+    "pass": 160,
+    "fail": 160,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "b032d6a346983df5"
+   },
+   {
+    "record": "cliff_24hz",
+    "runs": 80,
+    "rows_with_a_result": 80,
+    "pass": 48,
+    "fail": 32,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "3d041e0c8099a7af"
+   },
+   {
+    "record": "corner_walk_dry/step_00",
+    "runs": 1,
+    "rows_with_a_result": 1,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 1,
+    "plan_sha256": "f2ac141e45d77f82"
+   },
+   {
+    "record": "corner_walk_dry/step_01",
+    "runs": 13,
+    "rows_with_a_result": 13,
+    "pass": 13,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 8,
+    "plan_sha256": "e2a79afdb4753e36"
+   },
+   {
+    "record": "corner_walk_fast/step_00",
+    "runs": 1,
+    "rows_with_a_result": 1,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 1,
+    "plan_sha256": "8cfcf77fc416ab9f"
+   },
+   {
+    "record": "corner_walk_fast/step_01",
+    "runs": 13,
+    "rows_with_a_result": 13,
+    "pass": 13,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 8,
+    "plan_sha256": "eff7c8b295f37c6d"
+   },
+   {
+    "record": "corner_walk_fast/step_02",
+    "runs": 13,
+    "rows_with_a_result": 13,
+    "pass": 13,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 8,
+    "plan_sha256": "43eb8c43ecd2eb35"
+   },
+   {
+    "record": "corner_walk_fast/step_03",
+    "runs": 13,
+    "rows_with_a_result": 13,
+    "pass": 13,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 8,
+    "plan_sha256": "c5a90281e2709b36"
+   },
+   {
+    "record": "corners/repairs/01",
+    "runs": 1,
+    "rows_with_a_result": 1,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 1,
+    "plan_sha256": "f7a94d5937ab2bd5"
+   },
+   {
+    "record": "corners",
+    "runs": 68,
+    "rows_with_a_result": 68,
+    "pass": 67,
+    "fail": 0,
+    "unaccounted": 1,
+    "runs_with_a_timed_out_exchange": 1,
+    "workers": 12,
+    "plan_sha256": "8ca640989b2ff2ff"
+   },
+   {
+    "record": "dev",
+    "runs": 400,
+    "rows_with_a_result": 400,
+    "pass": 400,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "aca1368d51600c08"
+   },
+   {
+    "record": "fourteenth",
+    "runs": 600,
+    "rows_with_a_result": 600,
+    "pass": 535,
+    "fail": 65,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "67e36bb859e80aac"
+   },
+   {
+    "record": "gainbox",
+    "runs": 300,
+    "rows_with_a_result": 300,
+    "pass": 232,
+    "fail": 68,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "e19e19f13758a7ff"
+   },
+   {
+    "record": "gainbox_traced",
+    "runs": 300,
+    "rows_with_a_result": 300,
+    "pass": 232,
+    "fail": 68,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "e19e19f13758a7ff"
+   },
+   {
+    "record": "gate",
+    "runs": 1200,
+    "rows_with_a_result": 450,
+    "pass": 450,
+    "fail": 0,
+    "unaccounted": 750,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": null,
+    "plan_sha256": "7a3e59d9fd410ab2"
+   },
+   {
+    "record": "gate_detuned",
+    "runs": 1200,
+    "rows_with_a_result": 30,
+    "pass": 0,
+    "fail": 30,
+    "unaccounted": 1170,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": null,
+    "plan_sha256": "d322cf1b0710fcb7"
+   },
+   {
+    "record": "hook_pass",
+    "runs": 299,
+    "rows_with_a_result": 299,
+    "pass": 299,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "534f8bc7fbab269e"
+   },
+   {
+    "record": "hook_short",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "hypercubes",
+    "runs": 240,
+    "rows_with_a_result": 240,
+    "pass": 182,
+    "fail": 58,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "7dc2850dd2594ae4"
+   },
+   {
+    "record": "nominal",
+    "runs": 1,
+    "rows_with_a_result": 1,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 1,
+    "plan_sha256": "5c5997ee5c2bacac"
+   },
+   {
+    "record": "replay_24hz",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "replay_w04",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 4,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "replay_w12_a",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "replay_w12_b",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "replay_w24",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 46,
+    "fail": 0,
+    "unaccounted": 2,
+    "runs_with_a_timed_out_exchange": 2,
+    "workers": 24,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "stock",
+    "runs": 30,
+    "rows_with_a_result": 30,
+    "pass": 23,
+    "fail": 7,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "f62dd842373337a5"
+   },
+   {
+    "record": "stock_traced",
+    "runs": 30,
+    "rows_with_a_result": 30,
+    "pass": 23,
+    "fail": 7,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "f62dd842373337a5"
+   },
+   {
+    "record": "terminal",
+    "runs": 48,
+    "rows_with_a_result": 48,
+    "pass": 48,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "c0c9645e4fa3b48e"
+   },
+   {
+    "record": "upstream_stock",
+    "runs": 30,
+    "rows_with_a_result": 30,
+    "pass": 23,
+    "fail": 7,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "f62dd842373337a5"
+   }
+  ],
+  "campaigns": 29,
+  "descents_flown": 9750,
+  "flown_at_12_workers": 9117,
+  "timed_out_at_12_workers": 2
+ }
+}

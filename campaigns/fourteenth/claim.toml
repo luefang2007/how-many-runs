@@ -1,0 +1,14 @@
+# The claim the 600-run campaign with a drawn altimeter error is read against.
+#
+# Written before the campaign ran, with its forecast (prediction.json). The reading is
+# the certification campaign's: the exact bound on all 600 rows at 95% confidence,
+# and the anytime-valid test replayed in plan order. The top rung is the 99% that the
+# release gate in campaigns/gate asks for. The forecast says this record refutes it.
+
+[claim]
+statement = "P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml and an altimeter error drawn from a normal distribution (mean 0, standard deviation 0.5 m)"
+confidence = 0.95
+ladder = [0.80, 0.90, 0.95, 0.99]
+unit = "run"        # every row of the plan is one independent draw
+method = "fixed"    # primary reading: one look, at all 600 rows
+batch = 1           # secondary reading: the anytime-valid test, replayed run by run

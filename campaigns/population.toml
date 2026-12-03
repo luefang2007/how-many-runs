@@ -1,0 +1,26 @@
+# The dispersion population Q: what differs from one descent to the next.
+#
+# Every range is the example's own (apollo/sim.py PARAMS and upstream spec.toml),
+# sampled as independent uniforms exactly as upstream samples them. Nothing here was
+# chosen by this project. What this file adds is the split into two levels, because
+# the two levels are drawn at different times in a real programme.
+
+[flight]
+# Redrawn on every descent: the state at landing-radar lock-on.
+init_altitude_m = [11650.0, 11950.0]
+init_vertical_speed_mps = [-32.0, -18.0]
+init_downrange_speed_mps = [784.0, 814.0]
+init_crossrange_speed_mps = [-3.0, 3.0]
+init_downrange_offset_m = [-1500.0, 1500.0]
+init_pitch_deg = [-80.0, -70.0]
+
+[vehicle]
+# Fixed once a vehicle is built and a model is chosen: mass properties, the engine,
+# its throttle actuator, and the gravity model.
+dry_mass_kg = [6750.0, 6950.0]
+propellant_kg = [3800.0, 4200.0]
+rcs_propellant_kg = [180.0, 320.0]
+thrust_scale = [0.98, 1.02]
+isp_s = [308.0, 314.0]
+gravity_scale = [0.998, 1.002]
+throttle_response_hz = [2.0, 5.0]

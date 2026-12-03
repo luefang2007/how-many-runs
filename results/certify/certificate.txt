@@ -1,0 +1,47 @@
+Monte Carlo certificate
+=======================
+claim        P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml
+confidence   95%
+unit         run, drawn independently
+
+record       3400 planned runs: 3400 pass, 0 fail, 0 unaccounted
+             plan    sha256 97c6cbd2bc39dad3
+             results sha256 a7aa8d779123aa26
+             re-flown: run_0003250 (plan row 3251) was udp_timeouts = 3.0; flown again from the same plan row: pass [repairs/01]
+             as first run: 3399 pass, 0 fail, 1 unaccounted
+
+pass rate    observed 100.000%
+             at least 99.912% at 95% confidence (exact, one look at the planned size)
+             at least 99.867% at 95% confidence (valid at every look)
+
+claim     one look       failures  clean units   every look     decided 
+          at this size   allowed   still needed  in plan order  after   
+95%       certified      148       -             certified      88      
+99%       certified      24        -             certified      449     
+99.73%    certified      4         -             certified      1670    
+99.865%   certified      0         -             certified      3342    
+"clean units still needed" holds only if every further unit passes.
+
+margin       horizontal_speed_mps must be at most 1; worst seen 0.8568, median 0.7128
+             95% of flights: at most 0.7846 (the 149th worst run), inside the limit
+             99% of flights: at most 0.8214 (the 25th worst run), inside the limit
+             99.73% of flights: at most 0.8442 (the 5th worst run), inside the limit
+             99.865% of flights: at most 0.8568 (the 1st worst run), inside the limit
+
+margin       touchdown_speed_mps must be at most 3; worst seen 0.4775, median 0.4692
+             95% of flights: at most 0.4741 (the 149th worst run), inside the limit
+             99% of flights: at most 0.4756 (the 25th worst run), inside the limit
+             99.73% of flights: at most 0.4764 (the 5th worst run), inside the limit
+             99.865% of flights: at most 0.4775 (the 1st worst run), inside the limit
+
+margin       upright_dot must be at least 0.94; worst seen 0.9913, median 0.9924
+             95% of flights: at least 0.9918 (the 149th worst run), inside the limit
+             99% of flights: at least 0.9916 (the 25th worst run), inside the limit
+             99.73% of flights: at least 0.9915 (the 5th worst run), inside the limit
+             99.865% of flights: at least 0.9913 (the 1st worst run), inside the limit
+
+margin       fuel_remaining_kg must be at least 0; worst seen 126.7, median 334.4
+             95% of flights: at least 194.2 (the 149th worst run), inside the limit
+             99% of flights: at least 162.5 (the 25th worst run), inside the limit
+             99.73% of flights: at least 143.5 (the 5th worst run), inside the limit
+             99.865% of flights: at least 126.7 (the 1st worst run), inside the limit

@@ -1,0 +1,57 @@
+──── elodin monte-carlo campaign summary ────
+  runs:              182 ok / 58 failed / 0 invalid / 0 degraded / 0 skipped / 240 total
+  workers:           12
+  wall time:         246.375 s
+  avg run wall:      10.536 s
+  parallel eff.:     85.5%
+  disk allocated:    11239424 bytes
+  cpu avg/peak:      55.0% / 89.8%
+  load/ctx-switch:   peak load1=18.81 peak ctxt/s=87803
+  concurrency:       mean=10.4 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         6        1   5921.0 ms
+         8        2   7278.0 ms
+         9        3   8374.7 ms
+        10       46  10522.5 ms
+        11      188  10633.5 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    downrange_miss_m        240     0.8491   414.8747   970.5354  1412.2174
+    fuel_remaining_kg       240   154.4534   344.6342   475.0424   554.8303
+    horizontal_speed_mps    240     0.0093     0.6401     1.7267     1.8650
+    pitch_rmse_deg          240     9.2731    11.1460    12.1315    12.7632
+    post_step_calls         240 17569.0000 18489.4458 18733.0000 18882.0000
+    prop_used_kg            240  3492.4524  3655.4630  3749.0145  3797.4778
+    rcs_fuel_remaining_kg    240   133.4780   220.4193   284.4162   299.2868
+    t_throttle_down_s       240     0.0417    66.7818    78.7917   119.7917
+    t_touchdown_s           240   439.2167   462.2278   468.3167   472.0417
+    td_x_m                  240 -1412.2129  -200.4451   680.2922  1086.8131
+    td_y_m                  240   -47.1390    -0.0069    12.0214    42.5556
+    tick_stride             240     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps     240     0.3466     0.4770     0.5163     0.5269
+    traj_rmse_m             240   117.2595   240.5165   468.7203   742.7340
+    udp_exchanges           240  3514.0000  3697.9125  3747.0000  3776.0000
+    udp_timeouts            240     0.0000     0.0000     0.0000     0.0000
+    upright_dot             240     0.9892     0.9945     0.9995     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    2248.2 ms    4854.6 ms
+    compile           860.1 ms    1095.6 ms
+    loop             7165.8 ms    9714.3 ms
+    teardown          697.3 ms    1054.8 ms
+    process exit      694.8 ms    1050.0 ms
+
+──── elodin campaign simulation summary (240 runs) ────
+  aggregate sim wall: 1562.685 s
+  simulation cycles:  4,715,280    mean cycle: 330.2 µs  (effective 3017 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               70 ns     123 ns     4.8 ms
+    read (db → world)     2.0 µs     6.6 µs    25.9 ms
+    tick function        63.2 µs   151.8 µs    37.9 ms
+    commit world         22.4 µs    75.4 µs    30.1 ms
+    wait_for_write         60 ns     108 ns    12.8 ms
+    post_step           240.4 µs     1.0 ms   117.5 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────

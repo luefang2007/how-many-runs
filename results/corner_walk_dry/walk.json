@@ -1,0 +1,69 @@
+{
+ "start": "dry",
+ "metric": "fuel_remaining_kg",
+ "seek": "min",
+ "flights": 14,
+ "failures_found": 0,
+ "steps_taken": 0,
+ "stopped_at_a_local_worst_case": true,
+ "worst_corner": {
+  "propellant_kg": "lo",
+  "dry_mass_kg": "hi",
+  "init_downrange_speed_mps": "hi",
+  "isp_s": "lo",
+  "rcs_propellant_kg": "hi",
+  "init_vertical_speed_mps": "lo",
+  "gravity_scale": "hi",
+  "thrust_scale": "lo",
+  "init_altitude_m": "hi",
+  "init_crossrange_speed_mps": "hi",
+  "init_pitch_deg": "lo",
+  "throttle_response_hz": "hi",
+  "init_downrange_offset_m": "lo"
+ },
+ "worst_value": 61.8029358640896,
+ "walk": [
+  {
+   "step": 0,
+   "corner": {
+    "propellant_kg": "lo",
+    "dry_mass_kg": "hi",
+    "init_downrange_speed_mps": "hi",
+    "isp_s": "lo",
+    "rcs_propellant_kg": "hi",
+    "init_vertical_speed_mps": "lo",
+    "gravity_scale": "hi",
+    "thrust_scale": "lo",
+    "init_altitude_m": "hi",
+    "init_crossrange_speed_mps": "hi",
+    "init_pitch_deg": "lo",
+    "throttle_response_hz": "hi",
+    "init_downrange_offset_m": "lo"
+   },
+   "state": "pass",
+   "fuel_remaining_kg": 61.8029358640896,
+   "changed": null
+  },
+  {
+   "step": 1,
+   "neighbours": {
+    "init_altitude_m": 68.32733549912493,
+    "init_vertical_speed_mps": 67.92370384124297,
+    "init_downrange_speed_mps": 137.04445052079402,
+    "init_crossrange_speed_mps": 61.8029358640896,
+    "init_downrange_offset_m": 74.62171290383161,
+    "init_pitch_deg": 63.90470484680022,
+    "dry_mass_kg": 132.32292568104472,
+    "propellant_kg": 339.59089193508606,
+    "rcs_propellant_kg": 104.94543236300184,
+    "thrust_scale": 71.40426736522035,
+    "isp_s": 121.51373534615324,
+    "gravity_scale": 63.97272718612858,
+    "throttle_response_hz": 62.05484464339367
+   },
+   "failures": 0,
+   "unaccounted": 0,
+   "moved": false
+  }
+ ]
+}

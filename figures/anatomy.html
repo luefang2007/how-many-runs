@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why did 7 of 30 landings fail?</title>
+<!--
+  One figure page in Lue Fang's house style (navy ink and one blue ramp on light paper).
+  1080 x 1350.  English: this file.  Chinese: ?lang=zh.  Checking view (never export it): ?audit=1.
+  Records: data_anatomy.js, written by analysis/figure_data.py from results/. Every printed number is computed from
+  them in numbers(); nothing on the page is typed in by hand except names and dates.
+-->
+<style>
+:root{
+  --paper:#F3F1ED;   /* stone paper. Warm alternative: #F8F2EB. Navy ink on either; never an orange accent */
+  --ink:#091D57;     /* navy: title, the claim's numbers, the claim's marks, the one hero */
+  --ink2:#4E5672;    /* lede, labels */
+  --note:#5D6273;    /* notes inside the figure */
+  --ink3:#737787;    /* key line, axis titles, captions, footer sources */
+  --ink4:#868A97;    /* kicker only */
+  --rule:#CFCFCF;    /* axes */
+  --guide:#898C92;   /* diagonals, reference lines, leaders */
+  --tick:#87888A;    /* tick marks and tick labels */
+  --ghost:#BDBCB9;   /* a possible place that is empty */
+  --display:"Segoe UI Variable Display","Segoe UI","Inter","Helvetica Neue","Noto Sans SC","PingFang SC",sans-serif;
+  --text:"Segoe UI Variable Text","Segoe UI","Inter","Helvetica Neue","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:var(--paper);overflow:hidden}
+body{font-family:var(--text);color:var(--ink2);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.page{position:relative;width:1080px;height:1350px;background:var(--paper)}
+.page>*{position:absolute;left:76px;width:928px}
+
+/* the head flows as one block; the figure takes what it leaves, with equal air above and below */
+.head{top:80px}
+.kicker{font:600 10.75px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink4)}
+h1{margin-top:24px;font:700 52px/1.04 var(--display);letter-spacing:-.03em;color:var(--ink)}
+h1.two{font-size:43px;line-height:1.08}
+h1>span{display:block}                  /* one span per title line; a v() number inside a line stays inline */
+.lede{margin-top:18px;max-width:800px;font:400 17.5px/1.52 var(--text);color:var(--ink2)}
+.lede b{font-weight:600;color:var(--ink)}
+.key{margin-top:16px;max-width:880px;font:400 12.5px/1.55 var(--text);color:var(--ink3)}
+.key .kl,.key .ki{white-space:nowrap}   /* lines break only where copy().key says; an item never splits */
+.lede b,#fig text,footer{font-variant-numeric:tabular-nums lining-nums}
+
+#fig{left:0;width:1080px}
+#fig text{font-family:var(--text)}
+#fig .lbl{font-size:13px;fill:var(--ink2)}
+#fig .lbl.b{font-weight:600;fill:var(--ink)}
+#fig .num{font-size:17px;font-weight:700;letter-spacing:-.02em;fill:var(--ink)}
+#fig .sub{font-size:8.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;fill:var(--ink3)}
+#fig .cap{font-size:9.3px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;fill:var(--ink3)}
+#fig .cap.b{fill:var(--ink)}
+#fig .tick{font-size:9.5px;fill:var(--tick)}
+#fig .note{font-size:12px;fill:var(--note)}
+#fig .claim{font-size:16px;font-weight:700;fill:var(--ink)}
+#fig .halo{paint-order:stroke fill;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+#fig .num.halo,#fig .claim.halo{stroke-width:6px}
+
+/* one line, never wrapped: the audit warns when the sources come within 120 px of the name */
+footer{bottom:48px;display:flex;justify-content:space-between;align-items:baseline;font:600 9.5px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+footer>span{white-space:nowrap}
+footer b{flex:none;white-space:nowrap;margin-left:24px;font-size:9.75px;font-weight:700;letter-spacing:.18em;color:var(--ink)}
+
+/* Chinese: a little more air in running text, less tracking in capitals, nothing under 10 px; Latin words keep
+   their own case (Chinese has none, so a caps transform would only shout the Latin); half-width punctuation in
+   the title, so a full-width comma leaves no hole */
+html[lang^=zh] h1{font-feature-settings:"halt"}
+html[lang^=zh] .kicker{letter-spacing:.1em;text-transform:none}
+html[lang^=zh] .lede{font-size:17px;line-height:1.7}
+html[lang^=zh] .key{font-size:13px;line-height:1.7}
+html[lang^=zh] #fig .lbl,html[lang^=zh] #fig .note{font-size:13px}
+html[lang^=zh] #fig .cap,html[lang^=zh] #fig .sub{font-size:10.5px;letter-spacing:.06em;text-transform:none}
+html[lang^=zh] #fig .tick{font-size:10px}
+html[lang^=zh] footer{letter-spacing:.06em}
+html[lang^=zh] footer>span{font-size:10.5px;text-transform:none}   /* the sources keep Latin words as written; the name stays in caps */
+
+/* the checking view (?audit=1) and the error banner: never part of an export */
+#audit{position:absolute;left:auto;right:12px;top:12px;width:auto;max-width:280px;padding:6px 8px;background:#fff;border:1px solid #d33;font:10px/1.4 Consolas,monospace;color:#222;white-space:pre-wrap;z-index:9}
+#audit-marks{left:0;top:0;width:1080px;height:1350px;pointer-events:none;z-index:8}
+#page-error{position:fixed;left:0;right:0;top:0;z-index:99;padding:16px 24px;background:#B3261E;color:#fff;font:600 15px/1.5 Consolas,monospace;white-space:pre-wrap}
+</style>
+<script>
+/* Errors: any script error puts a red banner on the page and sets body[data-error]; render.py then prints PAGE ERROR
+   and exports nothing. It sits in its own script so it also catches a syntax error in the page script below. */
+function pageError(message) {
+  const show = () => {
+    const b = document.body; b.dataset.error = b.dataset.error ? b.dataset.error + "\n" + message : message;
+    let el = document.getElementById("page-error");
+    if (!el) { el = document.createElement("div"); el.id = "page-error"; b.appendChild(el); }
+    el.textContent = "PAGE ERROR\n" + b.dataset.error;
+  };
+  if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+}
+// " (line 412:9)" from an error's stack, when it has one
+const lineOf = e => { const m = /:(\d+):(\d+)\)?\s*$/m.exec(String(e && e.stack || "").split("\n").slice(1).join("\n")); return m ? ` (line ${m[1]}:${m[2]})` : ""; };
+window.onerror = (message, source, line, col) => { pageError(`${message}${line ? ` (line ${line}${col ? ":" + col : ""})` : ""}`); };
+</script>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="kicker" data-t="kicker"></div>
+    <h1 id="title"></h1>
+    <div class="lede" data-t="lede"></div>
+    <div class="key" data-t="key"></div>
+  </div>
+  <svg id="fig" width="1080"></svg>
+  <footer><span data-t="sources"></span><b>Lue Fang</b></footer>
+</div>
+
+<script src="data_anatomy.js"></script>
+<script>
+/* ================================================================ shared helpers: leave as is; add a mark when the subject needs one */
+const q = new URLSearchParams(location.search);
+const lang = q.get("lang") === "zh" ? "zh" : "en";
+const AUDIT = q.get("audit") === "1";
+const L = 76, R = 1004;                                   // the page's text column, in figure coordinates too
+const FIG = { top: 0, h: 0 };                             // the figure's box on the page: the plumbing sets it before figure() runs
+const fmt = x => Number(x).toLocaleString("en-US");
+const sum = (a, f = d => d.n) => a.reduce((s, d) => s + f(d), 0);
+// a repeatable random generator, only for the demos' synthetic records: never for real ones, never for drawing
+const seeded = s => () => (s = (s * 9301 + 49297) % 233280) / 233280;
+
+/* ---------------------------------------------------------------- printed numbers
+   Every number the page prints goes through v(x): it prints fmt(x) (or the text given) inside a mark, so the audit
+   can list any digit or number word that was typed instead of computed. Counts in words: word(n) in English,
+   word(n, "zh") in Chinese (zero to twenty, 零 to 二十); zhCount(n) before a Chinese measure word (两档, 两天, 五档).
+   In SVG text the marks become tspans by themselves. */
+const v = (x, shown = fmt(x)) => `<span data-n="${x}">${shown}</span>`;
+const WORDS = {
+  en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+       "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"],
+  zh: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七",
+       "十八", "十九", "二十"],
+};
+const word = (n, lng = "en") => v(n, WORDS[lng][n] ?? fmt(n));
+const zhCount = n => n === 2 ? v(2, "两") : word(n, "zh");
+
+/* ---------------------------------------------------------------- colour
+   Data uses lieflat's Porcelain steps; the frame is neutral grey, so blue always means data.
+   The figure uses declared tones only: the CSS colours, the five steps, LIGHT, RINGS, AREA and the field's bands
+   (declared when field() runs). mix() declares nothing, so the audit lists any other colour as stray and names the
+   mix it is. A new tone used on purpose is declare()d here, with the reason. */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim().toUpperCase();
+const PAPER = css("--paper"), NAVY = css("--ink"), INK2 = css("--ink2"), NOTE = css("--note"), INK3 = css("--ink3"),
+      RULE = css("--rule"), GUIDE = css("--guide"), TICK = css("--tick"), GHOST = css("--ghost");
+const DAWN = "#D0E3FF", SKY = "#BAD6EB", CHINA = "#7096D1", ROYAL = "#334EAC";
+const CLASS = [DAWN, SKY, CHINA, ROYAL, NAVY];            // five classes, pale to navy
+const DECLARED = new Map();                               // hex -> what it is
+const declare = (hex, what) => { DECLARED.set(hex.toUpperCase(), what); return hex; };
+for (const sheet of document.styleSheets) for (const rule of sheet.cssRules) if (rule.selectorText === ":root")
+  for (const p of rule.style) { const c = rule.style.getPropertyValue(p).trim(); if (/^#[0-9a-f]{6}$/i.test(c)) declare(c, p); }
+[["Dawn", DAWN], ["Sky", SKY], ["China", CHINA], ["Royal", ROYAL]].forEach(([name, hex]) => declare(hex, name));
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgbHex = c => "#" + c.map(x => Math.round(x).toString(16).padStart(2, "0")).join("").toUpperCase();
+// an opaque colour: base laid over the paper at opacity a (never rgba for data fills)
+function mix(base, a, over = PAPER) { const b = hexRGB(base), p = hexRGB(over); return rgbHex(b.map((x, i) => x * a + p[i] * (1 - a))); }
+const fieldTone = (k, n = 10, a0 = .13, a1 = .94) => mix(CHINA, a0 + (a1 - a0) * k / (n - 1));   // field bands, never deeper
+const LIGHT = declare(mix(CHINA, .8), "LIGHT, China x 0.8");        // light marks (#8AA8D7)
+const RINGS = declare(mix(NAVY, .75), "RINGS, navy x 0.75");        // ring strokes (#44527C)
+
+// Bins for an ordered variable: at most 5 classes. method "equal" for even data, "quantile" or "log" for skewed counts.
+function bins(values, { k = 5, method = "equal", edges = null } = {}) {
+  const s = values.filter(Number.isFinite).sort((a, b) => a - b), lo = s[0], hi = s.at(-1);
+  const e = edges || Array.from({ length: k - 1 }, (_, i) => method === "quantile" ? s[Math.floor((i + 1) * s.length / k)]
+    : method === "log" ? Math.exp(Math.log(lo) + (Math.log(hi) - Math.log(lo)) * (i + 1) / k) : lo + (hi - lo) * (i + 1) / k);
+  if (e.length > 4) throw new Error("at most 5 classes");
+  return { edges: e, k: e.length + 1, classOf: x => e.filter(b => x >= b).length };
+}
+// Fills larger than r 4 (calendar dots, heat cells, big discs) take their tones from China laid over the paper,
+// the same family as the field: Royal is the chroma peak, on the hue of the tech blue Lue rejected, so it never fills.
+const AREA = [mix(CHINA, .22), mix(CHINA, .45), mix(CHINA, .7), mix(CHINA, .94), NAVY].map((h, i) => i < 4 ? declare(h, `AREA[${i}]`) : h);
+// The colour of class c of k.
+//   area: true      for fills larger than r 4 (uses AREA instead of the Porcelain steps)
+//   reserveNavy     keeps navy for the claim or the hero; the records stop one step short of it
+//   skipPalest      drops the palest step for marks of 1 px or less that stand alone
+function tone(c, k = 5, { area = false, reserveNavy = false, skipPalest = false } = {}) {
+  const P = area ? AREA : CLASS, lo = skipPalest ? 1 : 0, hi = reserveNavy ? 3 : 4;
+  if (k > hi - lo + 1) throw new Error(`${k} classes do not fit ${hi - lo + 1} steps`);
+  return P[k === 1 ? hi : lo + Math.round(c * (hi - lo) / (k - 1))];
+}
+
+/* ---------------------------------------------------------------- one area unit per page
+   Every sized mark — dot, ring, count ring, the claim's disc — has r = r1 · √n. No minimum radius.
+   r1 is set so the page's largest group gets radius fit × pitch (pitch = distance between neighbouring places):
+   fit .65 when the largest groups are hollow count rings that may reach over their neighbours (who-got-worse:
+   r1 = 2.48, the 315 ring is r 44 on a 68 px pitch, so an ordinary group of 30 is r 13.6);
+   fit .5 when every mark must stay inside its own cell (a calendar: the largest just fills its cell). */
+let U = { r1: 2, r: n => n > 0 ? 2 * Math.sqrt(n) : 0 };
+function unit({ nMax, pitch, fit = .65 }) {
+  const r1 = fit * pitch / Math.sqrt(Math.max(1, nMax));
+  U = { r1, r: n => n > 0 ? r1 * Math.sqrt(n) : 0, set: true }; return U;
+}
+
+/* ---------------------------------------------------------------- labels that do not collide */
+const MEASURE = document.createElement("canvas").getContext("2d"), FAMILY = getComputedStyle(document.documentElement).getPropertyValue("--text");
+// the text a string shows: tags (such as v()'s marks) removed, the common entities read
+const plain = s => String(s).replace(/<[^>]*>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+function textW(s, px, weight = 400, track = 0, caps = false) {
+  const str = caps ? plain(s).toUpperCase() : plain(s); MEASURE.font = `${weight} ${px}px ${FAMILY}`;
+  return MEASURE.measureText(str).width + track * px * str.length;
+}
+const PLACED = [], OBST = [];                             // label boxes so far; circles labels must not cover
+const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const covers = (b, c) => { const dx = Math.max(b.x - c.x, 0, c.x - b.x - b.w), dy = Math.max(b.y - c.y, 0, c.y - b.y - b.h); return dx * dx + dy * dy < c.r * c.r; };
+const avoid = (x, y, r) => { OBST.push({ x, y, r }); };
+// first free position for a w × h label beside a mark of radius r at (x, y); null if none (then drop it or use a leader)
+function placeLabel(x, y, r, w, h, { gap = 6, pad = 3, prefer = ["e", "se", "ne", "s", "n", "w", "sw", "nw"], within = null } = {}) {
+  const D = { e: [1, 0], w: [-1, 0], n: [0, -1], s: [0, 1], ne: [.71, -.71], nw: [-.71, -.71], se: [.71, .71], sw: [-.71, .71] };
+  for (const name of prefer) for (const extra of [0, 6, 12]) {
+    const [dx, dy] = D[name], d = r + gap + extra;
+    const cx = x + dx * d + Math.sign(dx) * w / 2, cy = y + dy * d + Math.sign(dy) * h / 2;
+    const box = { x: cx - w / 2 - pad, y: cy - h / 2 - pad, w: w + 2 * pad, h: h + 2 * pad };
+    if (within && (box.x < within.x || box.y < within.y || box.x + box.w > within.x + within.w || box.y + box.h > within.y + within.h)) continue;
+    if (PLACED.some(b => overlaps(b, box)) || OBST.some(c => covers(box, c))) continue;
+    PLACED.push(box); return { x: cx - w / 2, y: cy - h / 2, w, h };
+  }
+  return null;
+}
+// the records that get value labels: largest first, skipping close neighbours
+function topN(items, { n = 3, key = d => d.n, at = d => [d.x, d.y], minGap = 32 } = {}) {
+  const out = [];
+  for (const d of [...items].sort((a, b) => key(b) - key(a))) {
+    const [x, y] = at(d); if (out.every(o => { const [ox, oy] = at(o); return Math.hypot(x - ox, y - oy) >= minGap; })) out.push(d);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- marks
+   Each mark keeps one meaning across the page, and carries data-k="<kind>" so the audit can count what was drawn
+   (parts of a compound mark: "strand.dot", "hero.key"). A mark that sits on a line goes through onLine(). */
+const f2 = x => +(+x).toFixed(2);
+const pathOf = pts => "M" + pts.map(p => `${f2(p[0])} ${f2(p[1])}`).join("L");
+const svgText = s => String(s).replace(/<span data-n=/g, "<tspan data-n=").replace(/<\/span>/g, "</tspan>");   // v()'s marks, as SVG allows
+const NOTES = [];                                         // notes placed on a mark or a label: the audit lists them
+const M = {
+  // k names the kind for the audit's count: say "swatch" for a key's sample dot, which is not a record
+  dot: (x, y, r, fill, { edge = false, k = "dot" } = {}) => r <= 0 ? "" : `<circle data-k="${k}" cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="${fill}"${edge ? ` stroke="rgba(9,29,87,.3)" stroke-width=".4"` : ""}/>`,
+  // an empty place; labels keep clear of it, so it never reads as a full stop after a word
+  ghost(x, y, r = .8) { avoid(x, y, r + 3); return `<circle data-k="ghost" cx="${f2(x)}" cy="${f2(y)}" r="${r}" fill="${GHOST}"/>`; },
+  ring: (x, y, r, { k = "ring" } = {}) => r <= 0 ? "" : `<circle data-k="${k}" cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="${PAPER}" stroke="${RINGS}" stroke-width="1.1"/>`,
+  // a big group as a ring with its count; the number goes inside only when the ring is big enough
+  countRing(x, y, n, caption) {
+    const r = U.r(n); avoid(x, y, r);
+    let s = M.ring(x, y, r, { k: "countRing" });
+    if (r >= 28) return s + M.text(x, y + 3, v(n), "num", "middle", false) + M.text(x, y + 16, caption, "sub", "middle", false);
+    const w = Math.max(textW(fmt(n), 17, 700), textW(caption, 8.5, 600, .12, true)), p = placeLabel(x, y, r, w, 30);
+    return p ? s + M.text(p.x, p.y + 15, v(n), "num") + M.text(p.x, p.y + 28, caption, "sub") : s;
+  },
+  // the claim: one line right-aligned at xRight, a caps line under it, and a navy disc of the claim's own count
+  claim(xRight, y, n, text, sub) {
+    const r = U.r(n), cx = xRight + 18 + r; avoid(cx, y - 5, r + 4);
+    return M.text(xRight, y, text, "claim", "end") + M.text(xRight, y + 14, sub, "sub", "end") + M.dot(cx, y - 5, r, NAVY, { k: "claim" });
+  },
+  // one member of a bundle: constant 0.7 px, one dot per measurement, colour by class; draw pale classes first
+  strand: (pts, color, { width = .7, dotR = 1.3, dots = true } = {}) =>
+    `<path data-k="strand" d="${pathOf(pts)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round"/>` + (dots ? pts.map(p => M.dot(p[0], p[1], dotR, color, { k: "strand.dot" })).join("") : ""),
+  // 1-3 supporting lines in front of the bundle
+  heavy: (pts, { width = 1.35, dotR = 2 } = {}) =>
+    `<path data-k="heavy" d="${pathOf(pts)}" fill="none" stroke="${NAVY}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>` + pts.map(p => M.dot(p[0], p[1], dotR, NAVY, { k: "heavy.dot" })).join(""),
+  // the one hero line: heaviest, with key dots set in a paper ring so they read as separate from the line.
+  // keys: point indices, or { i, fill } for a key dot in another tone
+  hero(pts, keys = [], { width = 2.4, keyR = 3.9, gap = 1.7 } = {}) {
+    pts.forEach(p => avoid(p[0], p[1], width + 2));
+    for (let i = 1; i < pts.length; i++) for (let k = 1; k < 4; k++) avoid(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k / 4, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k / 4, width + 2);
+    return `<path data-k="hero" d="${pathOf(pts)}" fill="none" stroke="${NAVY}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`
+      + keys.map(key => { const { i, fill = NAVY } = typeof key === "number" ? { i: key } : key; return M.onLine(pts[i][0], pts[i][1], keyR, fill, { gap, k: "hero.key" }); }).join("");
+  },
+  // any mark that sits on a line, whatever its colour: a dot set in a paper ring, so the line stops short of it
+  // instead of cutting it. Draw it right after that line.
+  onLine(x, y, r, fill, { gap = 1.7, k = "onLine" } = {}) {
+    avoid(x, y, r + gap + 1);
+    return `<g data-k="${k}"><circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r + gap)}" fill="${PAPER}"/><circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="${fill}"/></g>`;
+  },
+  // text; halo = a paper outline so lines and pale marks pass behind it (never let it cut a navy mark)
+  text: (x, y, s, cls = "lbl", anchor = "start", halo = true) => `<text data-k="text" class="${cls}${halo ? " halo" : ""}" text-anchor="${anchor}" x="${f2(x)}" y="${f2(y)}">${svgText(s)}</text>`,
+  // caps text along a line, a little to one side of it
+  along(x1, y1, x2, y2, s, { at = .5, off = -14, cls = "cap b" } = {}) {
+    const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, x = x1 + (x2 - x1) * at, y = y1 + (y2 - y1) * at;
+    return `<text data-k="along" class="${cls} halo" text-anchor="middle" transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(a)}) translate(0 ${off})">${svgText(s)}</text>`;
+  },
+  // a thin grey axis over the data range; a tick at every unit, labels only where given (numbers print through v())
+  axis({ x1, y1, x2, y2, ticks = [], title = "", side = "bottom" }) {
+    let s = `<line data-k="axis" x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="${RULE}" stroke-width=".8"/>`;
+    for (const [p, label] of ticks) {
+      const lab = typeof label === "number" ? v(label) : label;
+      if (side === "bottom") s += `<line data-k="tick" x1="${f2(p)}" y1="${f2(y1)}" x2="${f2(p)}" y2="${f2(y1 + 5)}" stroke="${TICK}" stroke-width=".7"/>` + (label !== "" ? M.text(p, y1 + 19, lab, "tick", "middle", false) : "");
+      else s += `<line data-k="tick" x1="${f2(x1 - 5)}" y1="${f2(p)}" x2="${f2(x1)}" y2="${f2(p)}" stroke="${TICK}" stroke-width=".7"/>` + (label !== "" ? M.text(x1 - 10, p + 3.5, lab, "tick", "end", false) : "");
+    }
+    if (title && side === "bottom") s += M.text(x1, y1 + 42, title, "cap", "start", false);
+    // a vertical title: English is turned on its side; Chinese stands upright, one character under the next. Upright
+    // Chinese goes in the longest stretch between labelled ticks, so no character sits level with a number ("公里数 20")
+    if (title && side === "left") {
+      if (lang === "zh") {
+        const len = [...plain(title)].length * 10.5 * 1.04, top = Math.min(y1, y2), bot = Math.max(y1, y2);
+        const at = [top, bot, ...ticks.filter(([, l]) => l !== "").map(([p]) => p)].sort((a, b) => a - b);
+        let gap = [top, top]; for (let i = 1; i < at.length; i++) if (at[i] - at[i - 1] > gap[1] - gap[0]) gap = [at[i - 1], at[i]];
+        const y = gap[1] - gap[0] >= len + 24 ? (gap[0] + gap[1] - len) / 2 : top;
+        s += `<text data-k="text" class="cap" x="${f2(x1 - 44)}" y="${f2(y)}" style="writing-mode:vertical-rl">${svgText(title)}</text>`;
+      } else s += `<text data-k="text" class="cap" text-anchor="start" transform="translate(${f2(x1 - 38)} ${f2(Math.max(y1, y2))}) rotate(-90)">${svgText(title)}</text>`;
+    }
+    return s;
+  },
+  // a diagonal, a reference level, a threshold: grey; dash "2 5.1" for a dotted line
+  guide: (x1, y1, x2, y2, { dash = null } = {}) => `<line data-k="guide" x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="${GUIDE}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}" stroke-linecap="round"` : ""}/>`,
+  // a note of 1-3 lines, right-aligned at xRight from yTop down, in the plot's largest empty region; at most two per
+  // page. Its box is measured (12 px English, 13 px Chinese) and kept clear of later labels; the audit lists a note
+  // that sits on a mark or a label.
+  note(xRight, yTop, lines, { lead = 18.9 } = {}) {
+    const px = lang === "zh" ? 13 : 12, w = Math.max(...lines.map(s => textW(s, px))), box = { x: xRight - w, y: yTop, w, h: lines.length * lead };
+    const label = PLACED.find(b => overlaps(b, box)), mark = OBST.find(c => covers(box, c));
+    if (label || mark) NOTES.push({ box, text: `note "${plain(lines[0]).trim()}" sits on ${mark ? `a mark at ${Math.round(mark.x)},${Math.round(mark.y + FIG.top)}` : "a label"}` });
+    PLACED.push(box);
+    return `<g data-k="note">${lines.map((s, i) => M.text(xRight, yTop + 12 + i * lead, s, "note", "end")).join("")}</g>`;
+  },
+  // a leader from a note to its marks, only when the note cannot sit beside them
+  leader: ([x1, y1], [x2, y2], { endGap = 6 } = {}) => { const d = Math.hypot(x2 - x1, y2 - y1), ex = x2 - (x2 - x1) * endGap / d, ey = y2 - (y2 - y1) * endGap / d;
+    return `<path data-k="leader" d="M${f2(x1)} ${f2(y1)}C${f2(x1 + (ex - x1) * .5)} ${f2(y1)} ${f2(ex)} ${f2(y1 + (ey - y1) * .5)} ${f2(ex)} ${f2(ey)}" fill="none" stroke="${GUIDE}" stroke-width=".8"/>`; },
+  // a ring around the one extreme record (at most one per page): dashed close round a small mark; solid and heavier
+  // round a disc above r 30, where a 1 px dash vanishes at phone size
+  peakRing: (x, y, r) => r <= 30
+    ? `<circle data-k="peakRing" cx="${f2(x)}" cy="${f2(y)}" r="${f2(r + 3.5)}" fill="none" stroke="${NAVY}" stroke-width="1" stroke-dasharray="2 3"/>`
+    : `<circle data-k="peakRing" cx="${f2(x)}" cy="${f2(y)}" r="${f2(r + 2)}" fill="none" stroke="${NAVY}" stroke-width="1.6"/>`,
+};
+
+/* ---------------------------------------------------------------- fields: a smooth value over a box
+   f(u, w) gives a value in [0, 1] for u, w in [0, 1] (w grows upward), drawn in `steps` flat bands of fieldTone,
+   with contour lines on top and the levels labelled at one edge. A clip path (page coordinates) trims it.
+   The bands it uses become declared tones. */
+let clipN = 0;
+function field(box, f, { steps = 10, clip = null } = {}) {
+  const dpr = window.devicePixelRatio || 1, W = Math.round(box.w * dpr), H = Math.round(box.h * dpr);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), im = g.createImageData(W, H), lut = Array.from({ length: steps }, (_, k) => hexRGB(declare(fieldTone(k, steps), `field band ${k + 1} of ${steps}`)));
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const val = f((i + .5) / W, 1 - (j + .5) / H); if (val == null) continue;
+    const c = lut[Math.min(steps - 1, Math.max(0, Math.floor(val * steps)))], o = (j * W + i) * 4;
+    im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const id = clip ? "clip" + ++clipN : null;
+  return { id, svg: (clip ? `<clipPath id="${id}"><path d="${clip}"/></clipPath>` : "")
+    + `<image data-k="field" href="${cv.toDataURL()}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" preserveAspectRatio="none"${clip ? ` clip-path="url(#${id})"` : ""}/>` };
+}
+// contour lines at the given levels (marching squares), in Royal at 0.6 px and half opacity
+function isolines(box, f, levels, { res = 180 } = {}) {
+  const nx = res, ny = Math.round(res * box.h / box.w), V = [];
+  for (let j = 0; j <= ny; j++) { const row = []; for (let i = 0; i <= nx; i++) row.push(f(i / nx, 1 - j / ny)); V.push(row); }
+  const X = i => box.x + i / nx * box.w, Y = j => box.y + j / ny * box.h;
+  return levels.map(Lv => {
+    let d = ""; const seg = (p, r) => { d += `M${f2(p[0])} ${f2(p[1])}L${f2(r[0])} ${f2(r[1])}`; };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = V[j][i], b = V[j][i + 1], c = V[j + 1][i + 1], e = V[j + 1][i];
+      if (a == null || b == null || c == null || e == null) continue;
+      const code = (a > Lv ? 8 : 0) | (b > Lv ? 4 : 0) | (c > Lv ? 2 : 0) | (e > Lv ? 1 : 0);
+      if (code === 0 || code === 15) continue;
+      const tt = (p, r) => (Lv - p) / (r - p);
+      const top = [X(i + tt(a, b)), Y(j)], right = [X(i + 1), Y(j + tt(b, c))], bottom = [X(i + tt(e, c)), Y(j + 1)], left = [X(i), Y(j + tt(a, e))];
+      switch (code) {
+        case 1: case 14: seg(left, bottom); break;   case 2: case 13: seg(bottom, right); break;
+        case 3: case 12: seg(left, right); break;    case 4: case 11: seg(top, right); break;
+        case 6: case 9: seg(top, bottom); break;     case 7: case 8: seg(left, top); break;
+        case 5: seg(left, top); seg(bottom, right); break;
+        case 10: seg(left, bottom); seg(top, right); break;
+      }
+    }
+    return `<path data-k="isoline" d="${d}" fill="none" stroke="${ROYAL}" stroke-width=".6" opacity=".5"/>`;
+  }).join("");
+}
+// where level Lv meets the vertical line u (w in [0, 1], or null): for labelling levels at an edge
+function levelAt(f, Lv, u, n = 400) {
+  let prev = f(u, 0);
+  for (let k = 1; k <= n; k++) { const w = k / n, cur = f(u, w);
+    if (prev != null && cur != null && (prev - Lv) * (cur - Lv) <= 0 && prev !== cur) return w - (cur - Lv) / (cur - prev) / n;
+    prev = cur; }
+  return null;
+}
+
+/* ================================================================ the demos: keep the ONE closest to your data
+   Six blocks, in this order: field (the default), strands, timeline, lattice, matrix, route; the header says which
+   shape of data each is for. Each block holds everything about its page: its comment, records, numbers, words,
+   expected marks and figure, and the helpers only it uses, kept inside its figure() (strands' shield(), route's
+   curve()). No block refers to another, so deleting any of them leaves the rest working.
+   Delete whole blocks; the page draws the first block left, or the one ?demo= names. Fill a block in this order:
+     data            one entry per real record (the demos' records are synthetic). Never invent records to fill space
+     numbers(D)      returns N: every number the page prints, computed from data. When the source states a total,
+                     compare it here and throw
+     copy(N)         returns { en, zh }: the words. Every printed number goes through v(), counts in words through
+                     word() and zhCount()
+                       kicker   what kind of work · its subject or occasion · date. Leave out what you do not know
+                       title    the question this page answers, a list of lines: one is best (52 px), two at most (43 px)
+                       lede     the answer with exact numbers, 2-3 sentences; <b> around the 1-4 numbers that matter;
+                                <br> between sentences when each fits on a line. Every bold number is also on the
+                                figure, beside its marks
+                       key      every encoding (shape, area, tone, shading, line weight) as a list of lines, each a
+                                list of items: one line is best, two at most
+                       sources  the parts that add up to the whole, then the source, then the method
+                       and the figure's own words
+     expect          optional { kind: count }, or (D, N) => { ... }: the marks figure() must draw, by their data-k
+                     kind ("a+b" adds kinds up); the audit compares
+     air             optional: the air above and below the figure (default 64; about 30 only beside a large empty corner)
+     sparse          optional: true only when the data has fewer than about 60 records and nothing finer to draw; the
+                     audit's census command then ends with --sparse (ink floor 8 % instead of 15 %)
+     figure(D, N, t) returns the SVG; t is the copy in the page's language
+   Draw in layers: 1 field or pale marks (back) · 2 grey frame · 3 light and hollow marks · 4 navy (claim, hero) · 5 labels.
+   Every demo passes its audit and the tone census in both languages, each language measured in the figure box its own
+   audit prints. timeline and route hold under 60 records with every finer record drawn, so they set sparse: true and
+   their census takes --sparse; the other four pass without it. A value label that finds no free place goes to NOTES
+   (strands, matrix, route), so the audit warns instead of the label being dropped quietly. */
+const DEMOS = {};
+
+/* ---------------------------------------------------------------- figure: anatomy
+   Why did 7 of 30 landings fail? The stock campaign's runs and their re-flights, last seconds of each.
+
+   SOURCES   figures/data_anatomy.js, written by analysis/figure_data.py from results/stock_traced (Elodin's stock
+             campaign, 30 runs, re-flown with a trace) and results/gainbox_traced (each of its 30 gain sets on 10 fresh
+             dispersed descents). Per run: its attitude gain, the sim's own verdict, its horizontal speed four times a
+             second over the last minute, and its horizontal speed at touchdown. numbers() recounts everything and
+             throws if the failures are not exactly the lowest attitude gains.
+   MARKS     one line = one simulated descent over its last seconds, at (seconds before touchdown, horizontal speed) ·
+             the dot at the right edge = its touchdown · dashed grey = the soft-landing limit on horizontal speed
+   TONES     attitude gain in five classes, the lower the gain the deeper; the first class edge is 0.037, the edge of
+             the sampler's seventh stratum, which is where the failures stop. Navy = the stock campaign's own failed runs
+   LAYERS    back: the pale classes (high gain) · frame: grey axes and the limit · middle: the deeper classes ·
+             front (navy): the stock campaign's failed runs and their touchdowns · labels on top
+   LEFT OFF  the other three gains (they differ between gain sets too), vertical speed and tilt (inside their limits
+             in every run), the gain sweep that locates the edge at 0.0374: in the README */
+DEMOS.anatomy = {
+  data: window.RECORDS,
+
+  numbers(D) {
+    const n = {}, all = [...D.stock.map(r => ({ ...r, stock: true })), ...D.reflights.map(r => ({ ...r, stock: false }))];
+    n.all = all; n.limit = D.limit; n.window = 30;
+    n.edges = [.037, .043, .049, .055];                    // class 0 = under 0.037 (deepest) ... class 4 = 0.055 and over
+    n.classOf = g => n.edges.filter(e => g >= e).length; n.k = n.edges.length + 1;
+    n.stock = D.stock.length; n.box = D.reflights.length; n.runs = all.length;
+    n.stockFail = D.stock.filter(r => !r.pass).length; n.stockPass = n.stock - n.stockFail;
+    if (n.stockFail !== D.numbers.stock.fail || n.stock !== D.numbers.stock.runs) throw new Error("the traced stock runs do not match the stock record");
+    if (D.reflights.filter(r => r.pass).length !== D.numbers.gainbox.pass) throw new Error("the traced re-flights do not match the gain-set record");
+    // the claim: the failed stock runs are exactly its lowest attitude gains, and all of them lie under the first edge
+    const byGain = [...D.stock].sort((a, b) => a.attitude_gain - b.attitude_gain);
+    if (byGain.some((r, i) => r.pass !== (i >= n.stockFail))) throw new Error("the failed stock runs are not its lowest attitude gains");
+    n.failGainMax = byGain[n.stockFail - 1].attitude_gain; n.passGainMin = byGain[n.stockFail].attitude_gain;
+    if (!(n.failGainMax < n.edges[0] && n.passGainMin >= n.edges[0])) throw new Error("the first class edge does not separate the failed stock runs");
+    n.perClass = Array.from({ length: n.k }, (_, c) => { const rs = all.filter(r => n.classOf(r.attitude_gain) === c);
+      return { runs: rs.length, landed: rs.filter(r => r.pass).length }; });
+    if (sum(n.perClass, c => c.runs) !== n.runs) throw new Error("the classes do not add up to the runs");
+    n.failOutside = all.filter(r => !r.pass && n.classOf(r.attitude_gain) > 0).length;   // failures above the first edge
+    if (n.failOutside) throw new Error("a descent above the first class edge failed: the lede says all of them land");
+    n.under = n.perClass[0].runs; n.underLanded = n.perClass[0].landed; n.above = n.runs - n.under;
+    // the gain sets, each re-flown on fresh descents
+    const sets = new Map(); for (const r of D.reflights) { const s = sets.get(r.gain_set) ?? { runs: 0, landed: 0 }; s.runs++; s.landed += r.pass ? 1 : 0; sets.set(r.gain_set, s); }
+    n.sets = sets.size; n.per = n.box / n.sets;
+    n.setsAll = [...sets.values()].filter(s => s.landed === s.runs).length; n.setsNone = [...sets.values()].filter(s => s.landed === 0).length;
+    if (n.sets !== n.stock || [...sets.values()].some(s => s.runs !== n.per)) throw new Error("the re-flights are not the same number per gain set");
+    // each run inside the window: its samples, then its touchdown
+    for (const r of all) { r.pts = []; r.t.forEach((t, i) => { if (t >= -n.window) r.pts.push([t, r.hs[i]]); }); r.pts.push([0, r.hs_td]); }
+    n.points = sum(all, r => r.pts.length);
+    n.ymax = Math.ceil(Math.max(...all.map(r => Math.max(...r.pts.map(p => p[1])))) * 2) / 2;
+    const failTd = D.stock.filter(r => !r.pass).map(r => r.hs_td);
+    n.failMin = Math.min(...failTd); n.failMax = Math.max(...failTd);
+    n.landedMax = Math.max(...all.filter(r => r.pass).map(r => r.hs_td));
+    return n;
+  },
+
+  copy(N) {
+    const g = x => v(x, x.toFixed(3)), lim = v(N.limit, N.limit.toFixed(1)), sp = x => v(x, x.toFixed(2));
+    const range = c => c === 0 ? null : c === N.k - 1 ? null : `${g(N.edges[c - 1])}–${g(N.edges[c])}`;
+    return {
+      en: {
+        kicker: "how‑many‑runs &nbsp;·&nbsp; Monte Carlo certificates for Elodin’s Apollo 11 lander &nbsp;·&nbsp; December 2026",
+        title: [`Why did ${v(N.stockFail)} of ${v(N.stock)} landings fail?`],
+        lede: `Elodin’s stock campaign samples ${word(4)} controller gains with the dispersions; <b>${v(N.stockFail)}</b> of its ${v(N.stock)} runs fail.
+               They are its ${v(N.stockFail)} lowest attitude gains: under <b>${g(N.edges[0])}</b> the last swing of horizontal speed is over the <b>${lim}</b> m/s limit at touchdown.
+               Each gain set re‑flown ${v(N.per)} times: ${v(N.underLanded)} of ${v(N.under)} descents under it land, all ${v(N.above)} above.`,
+        key: [["one line = one simulated descent, its last " + v(N.window) + " seconds", "dot = its touchdown", `darker = lower attitude gain, in ${word(N.k)} classes`]],
+        sources: `${v(N.stock)} stock runs + ${v(N.box)} re‑flights = ${v(N.runs)} traced descents &nbsp;·&nbsp; Elodin apollo‑lander &nbsp;·&nbsp; speed read ${v(4)} times a second`,
+        xAxis: "Seconds before touchdown", yAxis: "Horizontal speed · m/s", limit: `soft‑landing limit · ${lim} m/s`,
+        rail: "Attitude gain", landed: "landed",
+        classes: Array.from({ length: N.k }, (_, c) => c === 0 ? `under ${g(N.edges[0])}` : c === N.k - 1 ? `${g(N.edges.at(-1))} and over` : range(c)),
+        of: (a, b) => `${v(a)} of ${v(b)}`,
+        claim: "stock runs failed", claimSub: `touchdown at ${sp(N.failMin)}–${sp(N.failMax)} m/s`,
+      },
+      zh: {
+        kicker: "how‑many‑runs &nbsp;·&nbsp; 给 Elodin 的 Apollo 11 着陆器做蒙特卡洛认证 &nbsp;·&nbsp; 2026 年 12 月",
+        title: [`${v(N.stock)} 次着陆，为什么失败了 ${v(N.stockFail)} 次？`],
+        lede: `Elodin 自带的活动连${zhCount(4)}个控制增益一起抽样，${v(N.stock)} 次失败 <b>${v(N.stockFail)}</b> 次，正是姿态增益最低的 ${v(N.stockFail)} 次。<br>
+               增益低于 <b>${g(N.edges[0])}</b>，水平速度最后一摆到触地仍超过 <b>${lim}</b> 米/秒；重飞后这样的 ${v(N.under)} 次只有 ${v(N.underLanded)} 次着陆。`,
+        key: [["一条线 = 一次仿真下降的最后 " + v(N.window) + " 秒", "圆点 = 触地", `越深 = 姿态增益越低，分${zhCount(N.k)}档`]],
+        sources: `${v(N.stock)} 次原始运行 + ${v(N.box)} 次重飞 = ${v(N.runs)} 次带轨迹的下降 &nbsp;·&nbsp; Elodin apollo‑lander &nbsp;·&nbsp; 速度每秒读 ${v(4)} 次`,
+        xAxis: "距触地的秒数", yAxis: "水平速度 · 米/秒", limit: `软着陆限值 · ${lim} 米/秒`,
+        rail: "姿态增益", landed: "着陆",
+        classes: Array.from({ length: N.k }, (_, c) => c === 0 ? `低于 ${g(N.edges[0])}` : c === N.k - 1 ? `${g(N.edges.at(-1))} 及以上` : range(c)),
+        of: (a, b) => `${v(a)} / ${v(b)}`,
+        claim: "次原始运行失败", claimSub: `触地时 ${sp(N.failMin)}–${sp(N.failMax)} 米/秒`,
+      },
+    };
+  },
+
+  // one line and one touchdown dot per descent
+  expect: (D, N) => ({ "strand+heavy": N.runs, "end+hero.key": N.runs }),
+
+  figure(D, N, t) {
+    const W = N.window, x0 = L + 66, x1 = R - 196, yTop = 8, yBot = FIG.h - 62;
+    const X = s => x0 + (s + W) / W * (x1 - x0), Y = s => yBot - s / N.ymax * (yBot - yTop);
+    // class tones, deepest first: class 0 in Royal (thin lines only), the four passing classes in four pale steps behind it
+    const TONE = [ROYAL, declare(mix(CHINA, .56), "gain class 2 of 5"), declare(mix(CHINA, .44), "gain class 3 of 5"),
+                  declare(mix(CHINA, .33), "gain class 4 of 5"), declare(mix(CHINA, .22), "gain class 5 of 5")];
+    const P = r => r.pts.map(p => [X(p[0]), Y(p[1])]);
+    let back = "", frame = "", mid = "", front = "", labels = "";
+
+    // 2 frame: axes and the limit
+    const ya = yBot + 14, yt = []; for (let s = 0; s <= N.ymax + 1e-9; s += .5) yt.push(s);
+    frame += M.axis({ x1: x0 - 16, y1: Y(0), x2: x0 - 16, y2: Y(N.ymax), side: "left", title: t.yAxis,
+      ticks: yt.map(s => [Y(s), Number.isInteger(s) ? v(s, s.toFixed(1)) : ""]) });
+    const xt = []; for (let s = -W; s <= 0; s += 5) xt.push([X(s), s % 10 === 0 ? v(Math.abs(s)) : ""]);
+    frame += M.axis({ x1: X(-W), y1: ya, x2: X(0), y2: ya, side: "bottom", title: t.xAxis, ticks: xt });
+    frame += M.guide(X(-W), Y(N.limit), x1 + 14, Y(N.limit), { dash: "2 5.1" });
+    labels += M.text(X(-W) + 2, Y(N.limit) - 9, t.limit, "cap", "start");
+
+    // 1 and 3 the descents, pale classes first so the deeper ones stay whole; a small dot at each touchdown
+    const rest = N.all.filter(r => !(r.stock && !r.pass)).sort((a, b) => N.classOf(b.attitude_gain) - N.classOf(a.attitude_gain));
+    for (const r of rest) {
+      const c = N.classOf(r.attitude_gain), pts = P(r), s = M.strand(pts, TONE[c], { dots: false, width: c === 0 ? .8 : .7 })
+        + M.dot(pts.at(-1)[0], pts.at(-1)[1], c === 0 ? 1.9 : 1.6, TONE[c], { k: "end" });
+      if (c >= 3) back += s; else mid += s;
+    }
+
+    // 4 the stock campaign's failed runs, in navy, each with its touchdown
+    const failed = N.all.filter(r => r.stock && !r.pass).sort((a, b) => a.hs_td - b.hs_td);
+    for (const r of failed) { const pts = P(r);
+      front += `<path data-k="heavy" d="${pathOf(pts)}" fill="none" stroke="${NAVY}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>`;
+      pts.forEach((p, i) => { if (i % 4 === 0) avoid(p[0], p[1], 3); }); }
+    for (const r of failed) front += M.onLine(X(0), Y(r.hs_td), 3.4, NAVY, { gap: 1.2, k: "hero.key" });
+
+    // 5 the rail: the classes, each beside where its descents touch down, with how many of them landed
+    const rx = x1 + 30, med = c => { const a = N.all.filter(r => N.classOf(r.attitude_gain) === c).map(r => r.hs_td).sort((p, q) => p - q); return a[a.length >> 1]; };
+    const rows = Array.from({ length: N.k }, (_, c) => ({ c, y: Y(med(c)) })).sort((a, b) => a.y - b.y);
+    for (let pass = 0; pass < 6; pass++) for (let i = 1; i < rows.length; i++) if (rows[i].y - rows[i - 1].y < 22) { const m = (rows[i].y + rows[i - 1].y) / 2; rows[i - 1].y = m - 11; rows[i].y = m + 11; }
+    const low = Math.max(...rows.map(r => r.y)); if (low > yBot - 6) rows.forEach(r => { r.y -= low - (yBot - 6); });
+    labels += M.text(rx - 4, yTop + 6, t.rail, "cap", "start", false) + M.text(R, yTop + 6, t.landed, "cap", "end", false);
+    for (const { c, y } of rows) { const cls = c === 0 ? "lbl b" : "lbl", pc = N.perClass[c];
+      labels += M.dot(rx, y, 3.2, TONE[c], { edge: c >= 3, k: "swatch" }) + M.text(rx + 10, y + 3.5, t.classes[c], cls, "start", false)
+        + M.text(R, y + 3.5, t.of(pc.landed, pc.runs), cls, "end", false); }
+
+    // the claim, beside the navy touchdowns: how many of the stock campaign's own runs failed, and how fast they landed
+    // It goes in the nearest place that no descent crosses: every sample of every line is an obstacle (they are
+    // 5 px apart, so no line can cross a box this size between two of them).
+    const yMid = (Y(N.failMin) + Y(N.failMax)) / 2, w = Math.max(textW(t.claim, 13) + 26, textW(plain(t.claimSub), 13));
+    const drawn = N.all.flatMap(P);
+    let p = null;
+    for (let x = X(0) - 24 - w; x >= x0 + 20; x -= 6) for (let y = yTop + 10; y <= yBot - 46; y += 6) {
+      if (drawn.some(q => q[0] > x - 10 && q[0] < x + w + 10 && q[1] > y - 8 && q[1] < y + 44)) continue;
+      const d = Math.hypot(x + w - X(0), y + 18 - yMid);   // from the label's right edge to the navy touchdowns
+      if (!p || d < p.d) p = { x, y, d };
+    }
+    // no halo: nothing is behind it, and a halo around the dash of a range eats into the digit before it
+    if (p) labels += M.text(p.x, p.y + 15, v(N.stockFail), "num", "start", false) + M.text(p.x + textW(fmt(N.stockFail), 17, 700) + 6, p.y + 15, t.claim, "lbl b", "start", false)
+      + M.text(p.x, p.y + 33, t.claimSub, "lbl", "start", false);
+    else NOTES.push({ box: { x: X(0) - 40, y: yMid - 10, w: 20, h: 20 }, text: "the claim found no free place beside the navy touchdowns" });
+
+    return back + frame + mid + front + labels;
+  },
+};
+
+/* ================================================================ measuring the page: leave as is
+   The plumbing balances the air with these; the audit reports with them. All in page px. */
+const hexOf = c => { const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(c || "");
+  return m && (m[4] === undefined || +m[4] > 0) ? rgbHex([+m[1], +m[2], +m[3]]) : null; };
+const corners = ([x0, y0, x1, y1], m) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+const quad = el => { const b = el.getBBox(); return corners([b.x, b.y, b.x + b.width, b.y + b.height], el.getScreenCTM()); };
+// a text's box, turned with it: across, where its characters start and end (a bbox runs about 1 px past the
+// advance); up and down, its em box. Upright Chinese in a vertical title is one em wide
+const textQuad = el => {
+  const b = el.getBBox(), cs = getComputedStyle(el), n = el.getNumberOfChars();
+  let x0 = b.x, x1 = b.x + b.width, y0 = b.y, y1 = b.y + b.height;
+  try {
+    if (cs.writingMode.startsWith("vertical")) { const c = el.getStartPositionOfChar(0).x, hw = parseFloat(cs.fontSize) / 2; x0 = c - hw; x1 = c + hw; }
+    else if (n) { const s = el.getStartPositionOfChar(0).x, e = el.getEndPositionOfChar(n - 1).x; x0 = Math.min(s, e); x1 = Math.max(s, e); }
+  } catch (e) { /* the bbox stands */ }
+  return corners([x0, y0, x1, y1], el.getScreenCTM());
+};
+const range = (P, i) => [Math.min(...P.map(p => p[i])), Math.max(...P.map(p => p[i]))];
+const glyphs = (s, cs) => { MEASURE.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return MEASURE.measureText(cs.textTransform === "uppercase" ? s.toUpperCase() : s); };
+const figureEls = () => [...document.getElementById("fig").querySelectorAll("circle,ellipse,rect,path,line,polyline,polygon,text,image")].filter(el => !el.closest("clipPath,defs,mask,pattern,marker,symbol"));
+// the figure's first and last ink: glyphs for text, fills and strokes for shapes (paper-coloured ones do not count)
+function figureInk(els = figureEls()) {
+  const visible = c => { const h = hexOf(c); return h !== null && h !== PAPER; };
+  let top = Infinity, bottom = -Infinity;
+  for (const el of els) {
+    const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    let y0, y1;
+    if (el.tagName === "text") {
+      if (!el.textContent.trim()) continue;
+      if (!el.getAttribute("transform") && cs.writingMode.startsWith("horizontal")) {
+        const m = el.getScreenCTM(), base = m.b * (+el.getAttribute("x") || 0) + m.d * (+el.getAttribute("y") || 0) + m.f, g = glyphs(el.textContent, cs);
+        [y0, y1] = [base - g.actualBoundingBoxAscent, base + g.actualBoundingBoxDescent];
+      } else [y0, y1] = range(textQuad(el), 1);
+    } else {
+      const fill = el.tagName !== "line" && el.tagName !== "image" && visible(cs.fill), stroke = visible(cs.stroke) && parseFloat(cs.strokeWidth) > 0;
+      if (!fill && !stroke && el.tagName !== "image") continue;
+      const b = el.getBBox(), s = stroke ? parseFloat(cs.strokeWidth) / 2 : 0;
+      let bx = [b.x - s, b.y - s, b.x + b.width + s, b.y + b.height + s];
+      const holder = el.closest("[clip-path]"), id = holder && /url\(["']?#([^"')]+)/.exec(holder.getAttribute("clip-path"));
+      const shape = id && document.getElementById(id[1])?.firstElementChild;
+      if (shape) { const c = shape.getBBox(); bx = [Math.max(bx[0], c.x), Math.max(bx[1], c.y), Math.min(bx[2], c.x + c.width), Math.min(bx[3], c.y + c.height)]; }
+      if (bx[2] <= bx[0] || bx[3] <= bx[1]) continue;
+      [y0, y1] = range(corners(bx, el.getScreenCTM()), 1);
+    }
+    top = Math.min(top, y0); bottom = Math.max(bottom, y1);
+  }
+  return [top, bottom];
+}
+// the glyphs of a block of HTML text, top and bottom
+const baselineOf = el => { const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0";
+  el.appendChild(m); const y = m.getBoundingClientRect().bottom; m.remove(); return y; };
+const textInk = el => { const b = baselineOf(el), g = glyphs(el.textContent, getComputedStyle(el)); return [b - g.actualBoundingBoxAscent, b + g.actualBoundingBoxDescent]; };
+// the bottom of the head's last line of text, and the top of the footer's glyphs; null when either is empty
+function aroundFigure() {
+  const lowest = sel => [...document.querySelectorAll(sel)].filter(el => el.textContent.trim()).at(-1);
+  const upper = lowest(".key .kl") || lowest("h1, .lede");
+  const feet = [...document.querySelectorAll("footer > span, footer > b")].filter(el => el.textContent.trim()).map(textInk);
+  return upper && feet.length ? [textInk(upper)[1], Math.min(...feet.map(f => f[0]))] : null;
+}
+
+/* ================================================================ page plumbing: leave as is */
+const NAMES = Object.keys(DEMOS), NAME = NAMES.includes(q.get("demo")) ? q.get("demo") : NAMES[0], BLOCK = DEMOS[NAME];
+if (!BLOCK) throw new Error("no figure block left: keep one block in DEMOS");
+const D = BLOCK.data, N = BLOCK.numbers(D), t = BLOCK.copy(N)[lang];
+document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+// the key: lines break only where the copy says, items are joined with " · " and never split
+const keyLines = k => typeof k === "string" ? [[k]] : k.every(x => typeof x === "string") ? [k] : k;
+const AS_HTML = { key: k => keyLines(k).map(line => `<span class="kl">${line.map(s => `<span class="ki">${s}</span>`).join(" &nbsp;·&nbsp; ")}</span>`).join("<br>") };
+document.querySelectorAll("[data-t]").forEach(el => { const s = t[el.dataset.t] ?? ""; el.innerHTML = AS_HTML[el.dataset.t] ? AS_HTML[el.dataset.t](s) : s; });
+const h1 = document.getElementById("title"), title = [].concat(t.title);
+h1.innerHTML = title.map(s => `<span>${s}</span>`).join("");
+h1.classList.toggle("two", title.length > 1);
+// equal air above and below the figure: S = 64 by default (56-72); a block sets air: about 30 only when its plot
+// keeps a large empty corner
+const S = BLOCK.air ?? 64, head = document.querySelector(".head"), foot = document.querySelector("footer"), svg = document.getElementById("fig");
+FIG.top = Math.round(head.offsetTop + head.offsetHeight + S);
+FIG.h = Math.round(foot.offsetTop - S) - FIG.top;
+svg.style.top = FIG.top + "px"; svg.setAttribute("height", FIG.h); svg.setAttribute("viewBox", `0 0 1080 ${FIG.h}`);
+try { svg.innerHTML = BLOCK.figure(D, N, t); }
+catch (e) { pageError(`${e.name}: ${e.message}${lineOf(e)}, in figure()`); }
+// equal air, ink to ink: move the figure so the space above its first ink matches the space below its last ink.
+// The figure should still fill FIG.h: the audit warns when it leaves much of its box empty.
+{ const around = aroundFigure(), [inkTop, inkBottom] = figureInk();
+  if (around && inkTop < inkBottom) {
+    const shift = Math.round(((around[1] - inkBottom) - (inkTop - around[0])) / 2);
+    FIG.top += shift; svg.style.top = FIG.top + "px";
+  } }
+if (AUDIT) audit();
+
+/* ================================================================ checking view (?audit=1): never export it
+   A short summary at the top right and red outlines on the page; the full report goes to body[data-audit], which
+   render.py prints in the terminal. */
+function audit() {
+  const rows = [], outline = [], air = [];                // rows: [status, line, details, panel line]; outline: red boxes
+  const add = (status, text, details = [], short = text) => rows.push([status, text, details, short]);   // short: the panel's line
+  const r1 = x => Math.round(x * 10) / 10, more = (a, n = 12) => a.length > n ? [...a.slice(0, n), `... and ${a.length - n} more`] : a;
+  const name = el => `"${el.textContent.replace(/\s+/g, " ").trim().slice(0, 40)}"`;
+  const outlineQuad = P => { const [x0, x1] = range(P, 0), [y0, y1] = range(P, 1); outline.push([x0, y0, x1, y1]); };
+  const els = figureEls();
+  const texts = els.filter(el => el.tagName === "text" && el.textContent.trim());
+  const box = [L, FIG.top, R, FIG.top + FIG.h];
+  const head = [`AUDIT  ${NAME} · ${lang} · a checking view: never export it`, `figure box (page px): ${box.join(",")}`,
+    `tone census of the 2x export (not of this view): closeups.py <image> --tones ${box.join(",")}${BLOCK.sparse ? " --sparse" : ""}`];
+  if (U.set) head.push(`area unit r1 = ${U.r1.toFixed(2)} px per √record`);
+  outline.push([...box, "4 4"]);
+
+  // stray colours: every fill and stroke the figure draws must be a declared tone
+  const strays = new Map();
+  for (const el of els) { const cs = getComputedStyle(el);
+    for (const p of el.tagName === "line" || el.tagName === "image" ? ["stroke"] : ["fill", "stroke"]) {
+      const h = hexOf(cs[p]); if (h && !DECLARED.has(h)) strays.set(h, (strays.get(h) || 0) + 1); } }
+  const mixOf = h => { for (const [nm, base] of [["China", CHINA], ["navy", NAVY], ["Royal", ROYAL], ["Sky", SKY], ["Dawn", DAWN]])
+      for (let i = 1; i < 100; i++) if (mix(base, i / 100) === h) return `${nm} x ${(i / 100).toFixed(2)}, not a declared step`;
+    return "not a palette colour"; };
+  add(strays.size ? "WARN" : "ok", `stray colours: ${strays.size || "none"}`, [...strays].map(([h, n]) => `${h} = ${mixOf(h)} (${n} element${n > 1 ? "s" : ""})`));
+
+  // text outside the column: the figure's text boxes, and every line of the head and the footer
+  const outside = [], edge = (label, x0, x1, y0, y1) => {
+    const why = x0 < L - .5 ? `starts at ${r1(x0)}, ${r1(L - x0)} px left of ${L}` : x1 > R + .5 ? `ends at ${r1(x1)}, ${r1(x1 - R)} px past ${R}` : "";
+    if (why) { outside.push(`${label} ${why}`); outline.push([x0, y0, x1, y1]); } };
+  for (const el of texts) { const P = textQuad(el), [x0, x1] = range(P, 0), [y0, y1] = range(P, 1); edge(`figure ${name(el)}`, x0, x1, y0, y1); }
+  for (const el of document.querySelectorAll(".kicker, #title > span, .lede, .key .kl, footer > span, footer > b")) {
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const rs = [...rg.getClientRects()].filter(r => r.width > 0); if (!rs.length) continue;
+    const part = el.matches(".kl") ? "key" : el.matches("#title > span") ? "title" : el.dataset.t || "signature";
+    edge(`${part} ${name(el)}`, Math.min(...rs.map(r => r.left)), Math.max(...rs.map(r => r.right)), Math.min(...rs.map(r => r.top)), Math.max(...rs.map(r => r.bottom)));
+  }
+  add(outside.length ? "WARN" : "ok", `text outside the ${L}-${R} column: ${outside.length || "none"}`, more(outside), `outside the column: ${outside.length || "none"}`);
+
+  // lines that must stay one line: each title line, each key line, the sources, the name; and the gap from the
+  // sources to the name (the references leave 205 and 264 px; below 120 the bottom line reads as one dense run)
+  const wraps = [];
+  for (const el of document.querySelectorAll("#title > span, .key .kl, footer > span, footer > b")) {
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const tops = new Set([...rg.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top / 4)));
+    if (tops.size > 1) wraps.push(`${el.closest("footer") ? "footer" : el.matches(".kl") ? "key line" : "title line"} ${name(el)} wraps to ${tops.size} lines`);
+  }
+  const fs = document.querySelector("footer > span"), fb = document.querySelector("footer > b");
+  if (fs && fb && fs.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(fs);
+    const right = Math.max(...[...rg.getClientRects()].map(r => r.right)), gap = fb.getBoundingClientRect().left - right;
+    if (gap < 120) wraps.push(`the sources end ${r1(gap)} px from LUE FANG (at least 120): shorten the method to a noun phrase, the rest goes in the post`); }
+  add(wraps.length ? "WARN" : "ok", `one-line text: ${wraps.length ? wraps.length + " problem" + (wraps.length > 1 ? "s" : "") : "ok"}`, wraps, `one-line text: ${wraps.length || "ok"}`);
+
+  // the tick style (9.5 px, the palest grey) is for numbers only; words in it are too faint to read
+  const tickWords = texts.filter(el => el.classList.contains("tick") && /[A-Za-z一-鿿]/.test(el.textContent)).map(name);
+  add(tickWords.length ? "WARN" : "ok", `words in the tick style: ${tickWords.length || "none"}`, tickWords.length ? [...more(tickWords), "use .cap for names and counts in words, .lbl for labels"] : [], `words in tick style: ${tickWords.length || "none"}`);
+
+  // overlapping text: how far two text boxes (turned with their text) reach into each other
+  const depth = (A, B) => { let d = Infinity;
+    for (const P of [A, B]) for (let i = 0; i < 4; i++) {
+      const [ax, ay] = P[i], [bx, by] = P[(i + 1) % 4], len = Math.hypot(bx - ax, by - ay); if (len < 1e-6) continue;
+      const nx = (ay - by) / len, ny = (bx - ax) / len, pa = A.map(p => p[0] * nx + p[1] * ny), pb = B.map(p => p[0] * nx + p[1] * ny);
+      d = Math.min(d, Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb)));
+      if (d <= 0) return 0; }
+    return d === Infinity ? 0 : d; };
+  const TQ = texts.map(el => [el, textQuad(el)]), pairs = [];
+  for (let i = 0; i < TQ.length; i++) for (let j = i + 1; j < TQ.length; j++) {
+    const d = depth(TQ[i][1], TQ[j][1]);
+    if (d > 2) { pairs.push(`${name(TQ[i][0])} and ${name(TQ[j][0])}: ${r1(d)} px`); outlineQuad(TQ[i][1]); outlineQuad(TQ[j][1]); }
+  }
+  add(pairs.length ? "WARN" : "ok", `overlapping text (over 2 px): ${pairs.length || "none"}`, more(pairs), `overlapping text: ${pairs.length || "none"}`);
+
+  // air above and below the figure, ink to ink: the key line's last glyphs to the figure's first ink, and the
+  // figure's last ink to the footer's glyphs. The plumbing has already centred the ink, so the two match; what can
+  // still go wrong is a figure that leaves much of its box empty, which makes both gaps too wide.
+  const around = aroundFigure(), [top, bottom] = figureInk(els);
+  if (around && top < bottom) {
+    const [keyBottom, footTop] = around, a = top - keyBottom, b = footTop - bottom, diff = Math.abs(a - b), S0 = BLOCK.air ?? 64;
+    const loose = Math.min(a, b) > S0 + 16, warn = diff > 8 || loose;
+    air.push([keyBottom, top, a], [bottom, footTop, b]);
+    add(warn ? "WARN" : "ok", `air, ink to ink: ${r1(a)} px above the figure, ${r1(b)} px below${diff > 8 ? ` (they differ by ${r1(diff)} px; at most 8)` : ""}${loose ? ` (the figure leaves about ${Math.round(a + b - 2 * S0)} px of its box unused)` : ""}`,
+      warn ? [loose ? "let the figure fill FIG.h: grow the plot, or move notes and axis titles into the empty band" : "the figure is taller than its box: shrink the plot"] : [], `air ${r1(a)} above, ${r1(b)} below`);
+  } else add("info", "air: nothing to measure");
+
+  // big flat fills: a solid disc over r 24, or a solid shape over 1,800 px², reads as a blob, not as records
+  const shapeArea = el => { const n = 240, len = el.getTotalLength(), p0 = el.getPointAtLength(0); let a = 0, prev = p0;
+    for (let i = 1; i <= n; i++) { const p = el.getPointAtLength(len * i / n); a += prev.x * p.y - p.x * prev.y; prev = p; }
+    return Math.abs(a + prev.x * p0.y - p0.x * prev.y) / 2; };
+  const big = [];
+  for (const el of els) {
+    if (!["circle", "ellipse", "rect", "path", "polygon", "polyline"].includes(el.tagName)) continue;
+    const f = hexOf(getComputedStyle(el).fill); if (!f || f === PAPER) continue;
+    const m = el.getScreenCTM(), k = Math.hypot(m.a, m.b), b = el.getBBox();
+    let what;
+    if (el.tagName === "circle") { const r = el.r.baseVal.value * k; if (r <= 24) continue; what = `disc r ${r1(r)}`; }
+    else { if (b.width * b.height * k * k <= 1800) continue;
+      const area = (el.tagName === "rect" ? b.width * b.height : el.tagName === "ellipse" ? Math.PI * el.rx.baseVal.value * el.ry.baseVal.value : shapeArea(el)) * k * k;
+      if (area <= 1800) continue; what = `${el.tagName} of ${fmt(Math.round(area))} px²`; }
+    const P = quad(el), [x0, x1] = range(P, 0), [y0, y1] = range(P, 1);
+    big.push(`${what}, ${f}${DECLARED.has(f) ? ` (${DECLARED.get(f)})` : ""}, at ${Math.round((x0 + x1) / 2)},${Math.round((y0 + y1) / 2)}`);
+    outline.push([x0, y0, x1, y1, "2 2"]);
+  }
+  add(big.length ? "WARN" : "ok", big.length ? `big flat fills: ${big.length}: use a hollow ring with its number, or a smaller unit` : "big flat fills: none", more(big), `big flat fills: ${big.length || "none"}`);
+
+  // marks drawn, by kind (data-k), against what the block expects
+  const counts = {}; svg.querySelectorAll("[data-k]").forEach(el => { counts[el.dataset.k] = (counts[el.dataset.k] || 0) + 1; });
+  const FRAME = new Set(["text", "along", "note", "axis", "tick", "guide", "leader", "field", "isoline"]);
+  const list = keys => keys.sort((a, b) => counts[b] - counts[a]).map(k => `${k} ${fmt(counts[k])}`).join(" · ") || "none";
+  add("info", `marks drawn: ${list(Object.keys(counts).filter(k => !FRAME.has(k)))}`, [`frame and labels: ${list(Object.keys(counts).filter(k => FRAME.has(k)))}`], null);
+  const ex = typeof BLOCK.expect === "function" ? BLOCK.expect(D, N) : BLOCK.expect;
+  const missed = Object.entries(ex || {}).filter(([kind, want]) => {
+    const got = kind.split("+").reduce((s, k) => s + (counts[k.trim()] || 0), 0);
+    add(got === want ? "ok" : "WARN", `expect ${kind} = ${fmt(want)}: drawn ${fmt(got)}${got === want ? "" : ", MISMATCH"}`, [], null);
+    return got !== want; }).length;
+  if (ex) rows.push([missed ? "WARN" : "ok", "", [], `expect: ${missed ? `${missed} MISMATCH` : "all met"}`, "panel"]);
+
+  // notes placed on a mark or a label (M.note checks as it draws)
+  NOTES.forEach(n => outline.push([n.box.x, n.box.y + FIG.top, n.box.x + n.box.w, n.box.y + FIG.top + n.box.h]));
+  add(NOTES.length ? "WARN" : "ok", `notes on marks or labels: ${NOTES.length || "none"}`, NOTES.map(n => n.text), `notes on marks: ${NOTES.length || "none"}`);
+
+  // typed numbers: digits and number words that did not come through v(), word() or zhCount()
+  // "half" inside a compound (half‑marathon) is a name, not a number; 百 in 百分点 / 百分比 is a unit, not a count
+  const EN = /\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|dozen|twice|half(?![‑-]))\b/gi;
+  const ZH = /(?<!第)(?!百分[点比率数])[零〇两二三四五六七八九十百千万亿]+(?=[个条次天档步点位种年月日周小时分秒倍成项组张页行列层类段份岁名人])/g;
+  const typed = [], scan = (root, where) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let nd = w.nextNode(); nd; nd = w.nextNode()) { if (nd.parentElement.closest("[data-n]")) continue;
+      const s = nd.nodeValue, hits = [...(s.match(/\d[\d,.]*/g) || []), ...(s.match(EN) || []), ...(s.match(ZH) || [])];
+      if (hits.length) typed.push(`${where(nd.parentElement)}: ${hits.map(h => `"${h}"`).join(" ")}`); } };
+  scan(document.querySelector(".head"), el => el.closest("[data-t]")?.dataset.t || "title");
+  scan(document.querySelector("footer"), () => "footer");
+  scan(svg, el => `figure ${name(el.closest("text") || el)}`);
+  add(typed.length ? "info" : "ok", `typed numbers: ${typed.length || "none"}${typed.length ? " (informational: placeholders, or numbers to compute)" : ""}`, more(typed), `typed numbers: ${typed.length || "none"}`);
+
+  // the report, the panel and the red marks
+  const pad = s => s.padEnd(6);
+  document.body.dataset.audit = [...head, ...rows.filter(r => r[4] !== "panel").flatMap(([st, text, det]) => [pad(st) + text, ...det.map(d => "        " + d)])].join("\n");
+  const panel = document.createElement("div"); panel.id = "audit";
+  panel.textContent = [`AUDIT ${NAME} · ${lang} · never export`, `box ${box.join(",")}${U.set ? ` · r1 ${U.r1.toFixed(2)}` : ""}`,
+    ...rows.filter(r => r[3] !== null).map(([st, , , short]) => pad(st) + short), "full report: render.py prints it"].join("\n");
+  const page = document.querySelector(".page"); page.appendChild(panel);
+  page.insertAdjacentHTML("beforeend", `<svg id="audit-marks" viewBox="0 0 1080 1350">`
+    + outline.map(([x0, y0, x1, y1, dash]) => `<rect x="${f2(x0 - 1.5)}" y="${f2(y0 - 1.5)}" width="${f2(x1 - x0 + 3)}" height="${f2(y1 - y0 + 3)}" fill="none" stroke="#d33" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`).join("")
+    + air.map(([y0, y1, d]) => `<line x1="40" y1="${f2(y0)}" x2="40" y2="${f2(y1)}" stroke="#d33" stroke-width="1"/><line x1="34" y1="${f2(y0)}" x2="46" y2="${f2(y0)}" stroke="#d33"/><line x1="34" y1="${f2(y1)}" x2="46" y2="${f2(y1)}" stroke="#d33"/><text x="48" y="${f2((y0 + y1) / 2 + 4)}" fill="#d33" font-size="11" font-family="Consolas,monospace">${r1(d)}</text>`).join("")
+    + `</svg>`);
+}
+</script>
+</body>
+</html>

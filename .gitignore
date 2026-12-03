@@ -1,0 +1,13 @@
+# per-run databases, logs and traces of executed campaigns (the records are in results/)
+out/
+target/
+apollo/controller/target/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# figure tooling: browser profiles and audit views
+.render-profile*/
+figures/audit/

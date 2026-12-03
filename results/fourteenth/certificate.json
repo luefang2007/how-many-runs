@@ -1,0 +1,155 @@
+{
+  "schema": "mccert.certificate/1",
+  "generated_by": "mccert 0.1.0",
+  "claim": {
+    "statement": "P(soft landing) for the descent controller at its default gains, over the dispersion population in campaigns/population.toml and an altimeter error drawn from a normal distribution (mean 0, standard deviation 0.5 m)",
+    "confidence": 0.95,
+    "independent_unit": "run",
+    "method": "fixed",
+    "look_every": 1
+  },
+  "design_held_fixed": {
+    "attitude_gain": 0.04,
+    "horizontal_gain": 0.05,
+    "track_gain": 0.04,
+    "vertical_gain": 0.45
+  },
+  "population_drawn": {
+    "dry_mass_kg": {
+      "min_drawn": 6750.255944811445,
+      "max_drawn": 6948.987494349021,
+      "distinct": 600
+    },
+    "gravity_scale": {
+      "min_drawn": 0.9980057799175668,
+      "max_drawn": 1.0019995129640005,
+      "distinct": 600
+    },
+    "init_altitude_m": {
+      "min_drawn": 11651.656912556591,
+      "max_drawn": 11949.532828284457,
+      "distinct": 600
+    },
+    "init_crossrange_speed_mps": {
+      "min_drawn": -2.983405771584849,
+      "max_drawn": 2.9987126466613,
+      "distinct": 600
+    },
+    "init_downrange_offset_m": {
+      "min_drawn": -1494.5821561292362,
+      "max_drawn": 1494.0835248273452,
+      "distinct": 600
+    },
+    "init_downrange_speed_mps": {
+      "min_drawn": 784.0744036112897,
+      "max_drawn": 813.9779490252029,
+      "distinct": 600
+    },
+    "init_pitch_deg": {
+      "min_drawn": -79.99233851170827,
+      "max_drawn": -70.00505999679807,
+      "distinct": 600
+    },
+    "init_vertical_speed_mps": {
+      "min_drawn": -31.99301680513449,
+      "max_drawn": -18.005992273963948,
+      "distinct": 600
+    },
+    "isp_s": {
+      "min_drawn": 308.0005404548662,
+      "max_drawn": 313.9866989425671,
+      "distinct": 600
+    },
+    "propellant_kg": {
+      "min_drawn": 3800.5957914662276,
+      "max_drawn": 4199.781854472002,
+      "distinct": 600
+    },
+    "rcs_propellant_kg": {
+      "min_drawn": 180.01546629284135,
+      "max_drawn": 319.0693259533824,
+      "distinct": 600
+    },
+    "throttle_response_hz": {
+      "min_drawn": 2.008470059452608,
+      "max_drawn": 4.999582261576524,
+      "distinct": 600
+    },
+    "thrust_scale": {
+      "min_drawn": 0.9800424748525154,
+      "max_drawn": 1.0199985104163685,
+      "distinct": 600
+    }
+  },
+  "record": {
+    "plan_sha256": "67e36bb859e80aac5f6dc061c098c8382f3325420b53a363f8b46aa0fddbea7f",
+    "results_sha256": "0c9634dba3439da5b812e727ccc5e046b69b35f71f53edf0d64f9d7ac2a9ef88",
+    "plan_rows": 600,
+    "runs_in_record": 600,
+    "pass": 535,
+    "fail": 65,
+    "unaccounted": 0,
+    "unaccounted_reasons": {},
+    "reflown_rows": [],
+    "as_first_run": null,
+    "result_rows_not_in_plan": 0,
+    "problems": []
+  },
+  "units": {
+    "count": 600,
+    "pass": 535,
+    "fail_or_unaccounted": 65
+  },
+  "fixed_size_reading": {
+    "condition": "the plan fixed the size before the first run, and this is the only look",
+    "observed_rate": 0.8916666666666667,
+    "lower_bound": 0.8685073617248782,
+    "upper_bound": 0.9119022096429119
+  },
+  "anytime_valid_reading": {
+    "condition": "valid at every look, in plan order, however long the campaign runs",
+    "observed_rate": 0.8916666666666667,
+    "lower_bound": 0.8494843969231434,
+    "upper_bound": 0.9313934822841781
+  },
+  "ladder": [
+    {
+      "claim": 0.8,
+      "smallest_clean_campaign": 14,
+      "sequential_verdict": "certified",
+      "sequential_units_at_decision": 171,
+      "fixed_size_verdict": "certified",
+      "failures_allowed_at_this_size": 103,
+      "clean_units_still_needed": null
+    },
+    {
+      "claim": 0.9,
+      "smallest_clean_campaign": 29,
+      "sequential_verdict": "inconclusive",
+      "sequential_units_at_decision": 600,
+      "fixed_size_verdict": "inconclusive",
+      "failures_allowed_at_this_size": 47,
+      "clean_units_still_needed": 192
+    },
+    {
+      "claim": 0.95,
+      "smallest_clean_campaign": 59,
+      "sequential_verdict": "refuted",
+      "sequential_units_at_decision": 42,
+      "fixed_size_verdict": "refuted",
+      "failures_allowed_at_this_size": 20,
+      "clean_units_still_needed": null
+    },
+    {
+      "claim": 0.99,
+      "smallest_clean_campaign": 299,
+      "sequential_verdict": "refuted",
+      "sequential_units_at_decision": 7,
+      "fixed_size_verdict": "refuted",
+      "failures_allowed_at_this_size": 1,
+      "clean_units_still_needed": null
+    }
+  ],
+  "margins": [],
+  "gate": null
+}
