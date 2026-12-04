@@ -79,11 +79,12 @@ flew with two altitude errors. At radar lock-on its computer put it 2,200 ft (67
 higher than it was; once the crew enabled the radar's updates, that was gone within
 about 30 seconds, nearly six minutes before touchdown. Near the ground the radar's
 readings scattered by at least 0.58 m RMS, a little more than its specified accuracy.
-Neither error put that landing at risk as flown, and replayed through the example's
-guidance they fail none of 384 flights. What the record cannot show is how much of the
-error lasted, and here that decides a landing. At one size, 0.5 m, on the same 48
-descents, an error drawn anew every two seconds fails none of 192 flights, one with a
-correlation time of 20 s fails 12, and one held for the whole descent fails 22.
+Neither error put that landing at risk as flown. Replayed through the example's
+guidance they fail none of 192 flights, and noise of the specified size fails none of
+192 more. What the record cannot show is how much of the error lasted, and here that
+decides a landing. At one size, 0.5 m, on the same 48 descents, an error drawn anew
+every two seconds fails none of 192 flights, one with a correlation time of 20 s fails
+12, and one held for the whole descent fails 22.
 ([6](#6-the-altitude-error-apollo-11-flew-with))
 
 **So how many runs before you can trust a landing rate?** 299 clean runs for 99%,
@@ -778,9 +779,9 @@ in the fifth column however many of its draws fail.
 
 At one size, how long the error lasts decides how many flights fail: none with a new
 error every 2 s, 12 of 192 with a correlation time of 20 s, 22 with the error held. The
-rise comes between 6 and 60 s, where the forecast's claim put it. The forecast had 956
-of the 960 outcomes, with its speeds within 0.019 m/s RMS of the flown ones at every τ
-(0.057 at worst), and the four it missed were forecast within 0.011 m/s of the limit.
+rise comes between 6 and 60 s, where the forecast's claim put it. The forecast missed 4
+of the 960 outcomes, each of them forecast within 0.011 m/s of the limit, and its
+speeds are within 0.019 m/s RMS of the flown ones at every τ (0.057 at worst).
 All 51 failures were too fast horizontally, and on no other limit. No run went
 unaccounted: every one exchanged with its flight software, and none timed out. Each also
 reports the noise it applied, and its seed, size, persistence and error at the last
