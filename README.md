@@ -833,7 +833,7 @@ failure: 5 runs of `radar_replay`, 9 of `spec_noise`, and one of a re-flight
 (`results/radar_replay/port_conflict.txt` has the log lines and the port's owner).
 Nothing in the runner's summary sets them apart from real failures. In the results
 they stand out by `udp_exchanges = 0`, and by touchdowns at 148 to 347 s at 21 to 438
-m/s, which no flown descent comes near.
+m/s horizontally, which no flown descent comes near.
 
 `mccert.campaign` did not catch them at first. Its rules covered runs whose exchanges
 time out, not runs that never exchange at all. So, plainly: I added a rule after seeing
