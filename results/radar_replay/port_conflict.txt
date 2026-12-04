@@ -1,0 +1,31 @@
+Why 14 runs of radar_replay and spec_noise never exchanged with their flight software
+(README section 6, "What went wrong in the rig").
+
+The campaigns were flown with command = 10012 (out/<label>/campaign.resolved.json,
+"ports": {"command": 10012, ...}), so worker 0's guidance socket was UDP 10012.
+
+First line of the bind warning in each run's logs/sim.log (colour codes removed), how
+many times the run logged it, and the run's guidance-exchange counts from result.json:
+
+  radar_replay run_0000000 (worker 0)
+    sim 2026-12-03 17:57:24.391  WARN elodin::world_builder: post_step error OSError: [Errno 98] Address already in use
+    1315 times; udp_exchanges 0, udp_timeouts 0
+  radar_replay run_0000022 (worker 0)
+    sim 2026-12-03 17:57:58.966  WARN elodin::world_builder: post_step error OSError: [Errno 98] Address already in use
+    1329 times; udp_exchanges 0, udp_timeouts 0
+  spec_noise run_0000023 (worker 0)
+    sim 2026-12-03 18:01:17.362  WARN elodin::world_builder: post_step error OSError: [Errno 98] Address already in use
+    1508 times; udp_exchanges 0, udp_timeouts 0
+
+One warning per guidance step: run_0000000 crashed at t = 164.4 s, and 164.4 s at 8 Hz
+is 1315 steps.
+
+Who held the port, on the Windows side (WSL 2 with mirrored networking shares ports with
+Windows), read on 3 December 2026 with PowerShell's Get-NetUDPEndpoint -LocalPort 10012:
+
+  LocalAddress 127.0.0.1  LocalPort 10012  OwningProcess 14048 (nvcontainer)
+  CreationTime 26 November 2026 21:46:47
+
+The socket predates every campaign in this repository that used the port. On the same
+day, in WSL, `ss -uan` listed no socket on :10012, and a Python socket binding
+127.0.0.1:10012 failed with [Errno 98] Address already in use.

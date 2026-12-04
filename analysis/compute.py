@@ -1160,6 +1160,196 @@ def fourteenth() -> dict:
     }  # fmt: skip
 
 
+def landing_radar_record() -> dict:
+    """What Apollo 11's landing-radar record pins about the altitude error (analysis/landing_radar.py)."""
+    import landing_radar  # noqa: E402
+
+    return landing_radar.summary()
+
+
+def _first_run(name: str) -> dict:
+    """How the record stood before any re-flight, and why rows were re-flown."""
+    first = campaign.load(RESULTS / name, repairs=False)
+    reasons: dict[str, int] = {}
+    for why in first.reason:
+        if why:
+            key = why.split(" = ")[0]
+            reasons[key] = reasons.get(key, 0) + 1
+    with (RESULTS / name / "results.csv").open(newline="") as handle:
+        silent = [row for row in csv.DictReader(handle) if row.get("udp_exchanges") and float(row["udp_exchanges"]) == 0.0]
+    return {"pass": first.passes, "fail": first.failures, "unaccounted": first.unaccounted, "why_unaccounted": reasons,
+            "runs_with_no_exchange": {"runs": len(silent), "scored_pass_by_the_runner": sum(row["passed"] == "true" for row in silent),
+                                      "workers": sorted({int(row["worker_id"]) for row in silent})}}  # fmt: skip
+
+
+def _against_error_free(record: campaign.Campaign, rows: np.ndarray) -> dict:
+    """The same descents in results/replay_w12_a, flown with no altimeter error."""
+    base = load("replay_w12_a")
+    flight = np.array([int(x) for x in record.meta["flight"]])[rows]
+    out = {}
+    for metric, key in (("horizontal_speed_mps", "speed_change_mps"), ("t_touchdown_s", "touchdown_shift_s"),
+                        ("fuel_remaining_kg", "propellant_change_kg"), ("t_throttle_down_s", "throttle_down_shift_s")):
+        out[key] = summary(record.metrics[metric][rows] - base.metrics[metric][flight])
+    # the sim's altitude against the example's reference, RMS over the whole descent (traj_rmse)
+    out["altitude_rms_from_reference_m"] = {"with_the_error": summary(record.metrics["traj_rmse_m"][rows]),
+                                            "without": summary(base.metrics["traj_rmse_m"][flight])}
+    # when guidance first commands the engine below its fixed throttle point
+    first, before = record.metrics["t_throttle_down_s"][rows], base.metrics["t_throttle_down_s"][flight]
+    out["first_throttle_down"] = {"earlier_by_over_5_s": int((first < before - 5.0).sum()),
+                                  "later_by_over_5_s": int((first > before + 5.0).sum()),
+                                  "now_in_the_first_second": int(((first < 1.0) & (before >= 1.0)).sum())}
+    return out  # fmt: skip
+
+
+def _replay_level(record: campaign.Campaign, rows: np.ndarray, forecast: dict) -> dict:
+    ok, valid = record.outcomes(), record.valid()
+    speed = record.metrics["horizontal_speed_mps"][rows]
+    guess = np.array(forecast["per_flight_horizontal_speed_mps"])
+    miss = speed - guess
+    return {
+        "runs": int(rows.size), "pass": int((ok[rows] & valid[rows]).sum()), "fail": int((~ok[rows] & valid[rows]).sum()),
+        "unaccounted": int((~valid[rows]).sum()),
+        "forecast_fail": forecast["predicted_failures"],
+        "rows_whose_outcome_was_forecast": int(((guess <= LIMIT_HS) == ok[rows]).sum()),
+        "horizontal_speed": summary(speed), "forecast_horizontal_speed": summary(guess),
+        "speed_error": {"rms": float(np.sqrt(np.mean(miss**2))), "largest": float(np.max(np.abs(miss)))},
+        "fastest_touchdown_mps": float(speed.max()),
+        "rows_within_0_05_mps_of_the_limit": int((np.abs(speed - LIMIT_HS) < 0.05).sum()),
+        "forecast_touchdown_shift_s": forecast["touchdown_shift_s"],
+        **_against_error_free(record, rows),
+    }  # fmt: skip
+
+
+def altimeter_replays() -> dict:
+    """Apollo 11's own altitude errors, and a radar at its specification, flown through the example."""
+    out = {}
+    for name in ("radar_replay", "lockon_replay"):
+        record, forecast = load(name), _prediction(name)
+        profile = np.array(record.meta["altimeter_profile"])
+        levels = {}
+        for told in forecast["levels"]:
+            rows = np.flatnonzero(profile == told["altimeter_profile"])
+            levels[told["altimeter_profile"]] = {"error_m": told["error_m"], **_replay_level(record, rows, told)}
+        out[name] = {"runs": record.planned, "pass": record.passes, "fail": record.failures,
+                     "unaccounted": record.unaccounted, "first_run": _first_run(name),
+                     "reflown_rows": len([entry for entry in record.repairs if entry["used"]]), "levels": levels}  # fmt: skip
+    record, forecast = load("spec_noise"), _prediction("spec_noise")
+    rows = np.arange(record.planned)
+    fails = record.failures + record.unaccounted
+    out["spec_noise"] = {
+        "runs": record.planned, "pass": record.passes, "fail": record.failures, "unaccounted": record.unaccounted,
+        "first_run": _first_run("spec_noise"), "reflown_rows": len([entry for entry in record.repairs if entry["used"]]),
+        "descents": len(set(record.meta["flight"])), "noise_draws_per_descent": len(set(record.meta["draw"])),
+        "sigma_m": forecast["sigma_m"],
+        # the 192 rows are 48 descents x 4 noise draws, so this treats them as if independent
+        "failure_rate_upper_bound_95": 1.0 - binomial.lower_bound(record.passes, record.planned, ALPHA) if fails == 0 else None,
+        # ... and this counts a descent, with its four draws, as one unit
+        "failure_rate_upper_bound_95_by_descent": (
+            1.0 - binomial.lower_bound(len(set(record.meta["flight"])), len(set(record.meta["flight"])), ALPHA)
+            if fails == 0 else None),
+        **_replay_level(record, rows, forecast),
+    }  # fmt: skip
+    if have("fourteenth"):
+        constant = load("fourteenth")
+        out["constant_error_of_the_same_size"] = {
+            "campaign": "fourteenth", "error_sd_m": 0.5, "runs": constant.planned, "fail": constant.failures,
+            "failure_share": constant.failures / constant.planned,
+            "failure_rate_at_least_95": 1.0 - binomial.upper_bound(constant.passes, constant.planned, ALPHA),
+        }  # fmt: skip
+    return out
+
+
+def _markov_series(seed: int, every_s: float, tau_s: float) -> np.ndarray:
+    """apollo/main.py's noise for one row, in standard deviations."""
+    z = np.random.default_rng(seed).standard_normal(4096)
+    rho = 0.0 if tau_s <= 0.0 else math.exp(-every_s / tau_s)
+    for k in range(1, z.size):
+        z[k] = rho * z[k - 1] + math.sqrt(1.0 - rho * rho) * z[k]
+    return z
+
+
+def persistence() -> dict:
+    """One size of altimeter error at five durations, on the same descents and noise (campaigns/persistence)."""
+    record, forecast = load("persistence"), _prediction("persistence")
+    base = load("replay_w12_a")
+    tau = np.array([float(x) for x in record.meta["altimeter_noise_tau_s"]])
+    flight = np.array([int(x) for x in record.meta["flight"]])
+    draw = np.array([int(x) for x in record.meta["draw"]])
+    ok, valid = record.outcomes(), record.valid()
+    speed, t_td = record.metrics["horizontal_speed_mps"], record.metrics["t_touchdown_s"]
+    # What each run applied (its result.json, kept by scripts/collect_result_fields.py),
+    # against its plan row: the seed, the standard deviation, the persistence per reading,
+    # and the error at the last exchange, in the noise window at touchdown or the one before.
+    def result_fields(directory: Path) -> dict[str, dict[str, str]]:
+        with (directory / "result_fields.csv").open(newline="") as handle:
+            return {row["run_id"]: row for row in csv.DictReader(handle)}
+
+    fields = result_fields(RESULTS / "persistence")
+    for entry in record.repairs:
+        if entry["used"]:  # the row's result is the re-flight's
+            fields[entry["run_id"]] = result_fields(RESULTS / "persistence" / entry["source"])[entry["run_id"]]
+    sd = np.array([float(x) for x in record.meta["altimeter_noise_sd_m"]])
+    every = np.array([float(x) for x in record.meta["altimeter_noise_every_s"]])
+    seeds = np.array([int(x) for x in record.meta["altimeter_noise_seed"]])
+    off, mismatched = [], 0
+    for i in np.flatnonzero(valid):
+        row = fields[record.run_ids[i]]
+        series = _markov_series(int(seeds[i]), float(every[i]), float(tau[i])) * sd[i]
+        rho = 0.0 if tau[i] <= 0.0 else math.exp(-every[i] / tau[i])
+        mismatched += (float(row["altimeter_noise_seed"]) != seeds[i] or float(row["altimeter_noise_sd"]) != sd[i]
+                       or abs(float(row["altimeter_noise_rho"]) - rho) > 1e-12)  # fmt: skip
+        windows = {int((t_td[i] - 0.125) // every[i]), int(t_td[i] // every[i])}
+        off.append(min(abs(series[w] - float(row["altimeter_error_last"])) for w in windows))
+    constant = tau == np.inf
+    unit = {(int(f), int(d)): bool(o) for f, d, o, c in zip(flight, draw, ok & valid, constant) if c}
+    levels = []
+    for told in forecast["levels"]:
+        rows = np.flatnonzero(tau == float(told["altimeter_noise_tau_s"]))
+        guess = np.array(told["per_flight_horizontal_speed_mps"])
+        miss = speed[rows] - guess
+        passes = int((ok[rows] & valid[rows]).sum())
+        failed = rows[~ok[rows] & valid[rows]]
+        here = [bool(ok[i] and valid[i]) for i in rows]
+        then = [unit[(int(flight[i]), int(draw[i]))] for i in rows]
+        levels.append({
+            "altimeter_noise_tau_s": told["altimeter_noise_tau_s"], "per_reading_persistence": told["per_reading_persistence"],
+            "runs": int(rows.size), "pass": passes, "fail": int(failed.size), "unaccounted": int((~valid[rows]).sum()),
+            "forecast_fail": told["predicted_failures"],
+            "rows_whose_outcome_was_forecast": int(((guess <= LIMIT_HS) == ok[rows]).sum()),
+            "speed_error": {"rms": float(np.sqrt(np.mean(miss**2))), "largest": float(np.max(np.abs(miss)))},
+            "failure_rate_95": {"at_least": 1.0 - binomial.upper_bound(passes, int(rows.size), ALPHA),
+                                "at_most": 1.0 - binomial.lower_bound(passes, int(rows.size), ALPHA)},
+            "descents_with_a_failure": len(set(flight[failed].tolist())),
+            "fail_here_but_land_with_the_constant": sum((not h) and t for h, t in zip(here, then)),
+            "land_here_but_fail_with_the_constant": sum(h and (not t) for h, t in zip(here, then)),
+            "horizontal_speed": summary(speed[rows]), "fastest_touchdown_mps": float(speed[rows].max()),
+            "touchdown_shift_s": summary(t_td[rows] - base.metrics["t_touchdown_s"][flight[rows]]),
+        })  # fmt: skip
+    descents = len(set(flight.tolist()))
+    failed = valid & ~ok
+    return {
+        "runs": record.planned, "pass": record.passes, "fail": record.failures, "unaccounted": record.unaccounted,
+        "first_run": _first_run("persistence"), "reflown_rows": len([entry for entry in record.repairs if entry["used"]]),
+        "descents": descents, "noise_draws_per_descent": len(set(draw.tolist())),
+        "error_sd_m": float(sd[0]), "reading_every_s": float(every[0]),
+        "rows_whose_outcome_was_forecast": sum(level["rows_whose_outcome_was_forecast"] for level in levels),
+        "failures_too_fast_horizontally": int((speed[failed] > LIMIT_HS).sum()),
+        "failures_on_any_other_limit": int(((record.metrics["touchdown_speed_mps"][failed] > 3.0)
+                                            | (record.metrics["upright_dot"][failed] < 0.94)
+                                            | (record.metrics["fuel_remaining_kg"][failed] <= 0.0)
+                                            | (t_td[failed] < 0.0)).sum()),
+        "runs_whose_noise_settings_differ_from_the_plan": mismatched,
+        "largest_difference_between_planned_and_applied_error_m": float(max(off)) if off else None,
+        # with no failure at a level, the descent as the unit (its draws together)
+        "failure_rate_upper_bound_95_by_descent_when_none_fails": 1.0 - binomial.lower_bound(descents, descents, ALPHA),
+        "forecast_constant_level_from_the_flown_sweep": forecast["constant_level_from_the_flown_sweep"]["predicted_failures"],
+        "model_check_on_the_flown_constant_sweep": forecast["model_check_on_the_flown_constant_sweep"]["outcomes_given_back"],
+        "levels": levels,
+        "workers": json.loads((RESULTS / "persistence" / "summary.json").read_text())["workers"],
+        "wall_minutes": json.loads((RESULTS / "persistence" / "summary.json").read_text())["wall_ms"] / 60000.0,
+    }  # fmt: skip
+
+
 # --------------------------------------------------------------------------------------
 SECTIONS = [
     ("planning", planning, ()),
@@ -1183,6 +1373,9 @@ SECTIONS = [
     ("altimeter_damped", altimeter_damped, ("altimeter_damped",)),
     ("rate_and_gain", rate_and_gain, ("cliff", "cliff_24hz")),
     ("fourteenth", fourteenth, ("fourteenth",)),
+    ("landing_radar", landing_radar_record, ()),
+    ("altimeter_replays", altimeter_replays, ("radar_replay", "spec_noise", "lockon_replay", "replay_w12_a")),
+    ("persistence", persistence, ("persistence", "replay_w12_a")),
     ("inventory", inventory, ()),
 ]
 

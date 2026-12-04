@@ -68,6 +68,22 @@ def test_every_way_a_run_can_be_unaccounted(tmp_path):
     assert np.isnan(record.metrics["horizontal_speed_mps"][5])
 
 
+def test_a_run_that_never_reached_its_flight_software_is_unaccounted(tmp_path):
+    """A sim whose guidance socket could not be opened flies open loop and crashes; the
+    runner and the scorer call that a valid failure. Its zero exchanges say otherwise."""
+    directory = tmp_path / "c"
+    directory.mkdir()
+    (directory / "plan.csv").write_text("\n".join([PLAN_HEADER, *plan_rows(3)]) + "\n")
+    header = "run_id,status,passed,valid,scored_valid,horizontal_speed_mps,udp_timeouts,udp_exchanges"
+    rows = ["run_0000000,ok,true,true,true,0.7,0.0,3729.0",
+            "run_0000001,ok,false,true,true,146.9,0.0,0.0",  # no guidance: a crash at 164 s
+            "run_0000002,ok,false,true,true,1.2,0.0,3729.0"]  # fmt: skip
+    (directory / "results.csv").write_text("\n".join([header, *rows]) + "\n")
+    record = K.load(directory)
+    assert record.state == [K.PASS, K.UNACCOUNTED, K.FAIL]
+    assert record.reason[1] == "udp_exchanges = 0.0"
+
+
 def test_a_record_with_no_results_is_all_unaccounted(tmp_path):
     record = K.load(write_record(tmp_path / "c", plan_rows(3), None))
     assert record.unaccounted == 3 and record.results_sha256 == ""

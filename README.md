@@ -12,8 +12,10 @@ which asks the same question of robot-policy evaluations. It contains:
 - `mccert/`, a small library that reads an `elodin monte-carlo` campaign and writes a
   certificate: the landing rate the record supports at a stated confidence, with every
   planned run accounted for;
-- the plans, settings and records of 29 campaigns, 9,750 simulated descents in all
+- the plans, settings and records of 33 campaigns, 11,111 simulated descents in all
   (`campaigns/`, `results/`);
+- `analysis/landing_radar.py`, which reads Apollo 11's landing-radar record for the
+  altitude error the lunar module flew with;
 - `analysis/compute.py`, which recomputes every number in this file from those records.
 
 Built on Elodin 0.21.1: the released command-line tool and Python package, and the
@@ -30,10 +32,11 @@ horizontally, within about 20° of upright, with propellant left.
 **Does the nominal descent match Apollo 11?** It reproduces what its reference
 trajectory was built from: touchdown 465.7 s after lock-on against 467 s, altitude
 within 229 m RMS on a descent from 11.8 km. That shows the guidance tracks its
-reference; it is not an independent check. Of the quantities the reference was not
-built from, propellant left (303 kg against 317) and throttle-down (103 s against 98)
-are close; pitch (11° RMS apart) and the crew's eight forward-speed callouts (missed
-by factors of 0.15 to 3.3) are not. Those callouts all come after Armstrong took over
+reference; it is not an independent check, and the altitude the reference was fitted
+to is in fact the landing radar's slant range ([6](#the-examples-altitude-file)). Of
+the quantities the reference was not built from, propellant left (303 kg against 317)
+and throttle-down (103 s against 98) are close; pitch (11° RMS apart) and the crew's
+eight forward-speed callouts (missed by factors of 0.15 to 3.3) are not. Those callouts all come after Armstrong took over
 by hand, so no automatic guidance should match them. ([1](#1-does-the-nominal-descent-match-apollo-11))
 
 **How many runs?** For "P(soft landing) ≥ p at 95% confidence" with no failure in the
@@ -71,13 +74,27 @@ is read, that record puts P(soft landing) between 86.9% and 91.2% and refutes th
 claim after 7 runs. The design, the criterion and the method are the same. The population
 is not. ([5](#a-fourteenth-input))
 
+**Is one metre realistic?** Apollo 11's record answers half of that. The lunar module
+flew with two altitude errors. At radar lock-on its computer put it 2,200 ft (670 m)
+higher than it was; once the crew enabled the radar's updates, that was gone within
+about 30 seconds, nearly six minutes before touchdown. Near the ground the radar's
+readings scattered by at least 0.58 m RMS, a little more than its specified accuracy.
+Neither error put that landing at risk as flown, and replayed through the example's
+guidance they fail none of 384 flights. What the record cannot show is how much of the
+error lasted, and here that decides a landing. At one size, 0.5 m, on the same 48
+descents, an error drawn anew every two seconds fails none of 192 flights, one with a
+correlation time of 20 s fails 12, and one held for the whole descent fails 22.
+([6](#6-the-altitude-error-apollo-11-flew-with))
+
 **So how many runs before you can trust a landing rate?** 299 clean runs for 99%,
 2,218 for three sigma, provided they are independent draws for one fixed design and
 every planned run is counted. Whether to trust the rate is a second question, and more
 runs do not answer it: 3,400 runs certified 99.9% over a population that leaves out an
 input of which one metre fails every descent tested. What showed that here was not a
 larger campaign. It was a paired sweep of one input the spec does not have, 48
-descents at 21 values, 15 minutes of flying against the certificate's 55.
+descents at 21 values, 15 minutes of flying against the certificate's 55. Grounding
+that input in Apollo 11's record then changed what has to be modelled: less how large
+the error is than how long it lasts.
 
 ## 1. Does the nominal descent match Apollo 11?
 
@@ -106,9 +123,10 @@ Times are seconds after the example's start at GET 102:37:53.
 | Horizontal speed at touchdown | 0.72 m/s | 0.64 m/s sideways, none forward |
 
 So the answer has two halves. The descent is Apollo 11's in altitude against time,
-because the guidance tracks a reference fitted to Apollo 11's altitude against time; a
-close match there shows the tracker works, and is not independent evidence about the
-plant. Where the record was not used, agreement is mixed: propellant and throttle-down
+because the guidance tracks a reference fitted to Apollo 11's altitude against time
+(more exactly, to the landing radar's slant range, which the example takes for
+altitude: section 6); a close match there shows the tracker works, and is not
+independent evidence about the plant. Where the record was not used, agreement is mixed: propellant and throttle-down
 are close, attitude and forward speed are not. The nominal run reproduces selected
 quantities of the record. It does not validate the simulated trajectory against the
 flight.
@@ -487,7 +505,7 @@ What the table says about the lander:
 
 ![How wrong can the altimeter be?](figures/altitude_en.jpg)
 
-A design that lands slower depends on the instant too. In the A/B of section 6 the design
+A design that lands slower depends on the instant too. In the A/B of section 7 the design
 with attitude gain 0.050 touches down at a median of 0.03 m/s, the default at 0.72.
 `altimeter_damped` flies 12 of the errors on it, the same 48 descents at each. I had
 no trace of this design, so before the flights I wrote only an expectation: it lands at
@@ -571,9 +589,11 @@ happens over the population it is given.
   the sweep; at 0.038 all 20 land, the fastest at 0.993 m/s. Across the 3,400 dispersed
   runs the touchdown speed spans 0.61 to 0.86 m/s; one percent of attitude gain moves
   it by about 0.04.
-- *The harness.* A timed-out exchange changed the flight in 2 of the 9,117 descents
-  flown on 12 workers and in 2 of 48 on 24 (section 4). All four still met the
-  criterion, and the runner scored them as passes.
+- *The harness.* A timed-out exchange changed the flight in 4 of the 10,461 descents
+  flown on 12 workers and in 2 of 48 on 24 (sections 4 and 6). All six still met the
+  criterion, and the runner scored them as passes. Fifteen more, 14 plan rows and one
+  re-flight, never exchanged with their flight software at all: they flew with no
+  guidance, crashed, and were scored as failures (section 6).
 - *The guidance rate.* The exchange with the flight software runs at 8 Hz as shipped
   (about 3,725 exchanges a run). The example's documentation describes 24 Hz, which
   the same code reaches when telemetry is set to 120 Hz. Flown that way on the same 48
@@ -587,9 +607,247 @@ A dispersion spec earns its landing rate by containing what can fail the design.
 one varies thirteen inputs, and no sampled combination of them failed it. The rate over
 them answers the question the spec asks. What the 3,400 runs had to say beyond it was
 the margins of section 4, the timed-out run, and the traces, and the traces pointed at
-an input the spec does not have. One metre of it fails every descent tested.
+an input the spec does not have. One metre of it fails every descent tested. The next
+section asks Apollo 11's record how large that input was, and how long it lasted.
 
-## 6. Tools
+## 6. The altitude error Apollo 11 flew with
+
+The metre of section 5 is a number I picked. This section asks Apollo 11's records what
+altitude error the lunar module actually flew with, whether it put that landing at
+risk, and what the example does with it. The record is the landing radar's range every
+two seconds, from TRW's tables of the descent telemetry, which the example ships. The
+Mission Report and NASA TN D-6846 give the events. The flight program Apollo 11 flew,
+Luminary 099, gives the arithmetic; Apollo 11's own pad load (the LM Data Book's erasable
+load for Luminary 99) gives its constants; and a TRW report quotes the radar's specified
+accuracy. `analysis/landing_radar.py` says where each number comes from.
+
+### What the record shows
+
+The computer did not take the radar's range as its altitude. A reading is a slant range
+along a beam 20.4° off the antenna's axis, which on Apollo 11 the radar had already
+corrected for Doppler (its pad load sets RADSKAL and SKALSKAL to zero, and LUMINARY Memo
+85 says what that means). The program turned the range into an altitude with the LM's
+attitude, then moved its own altitude 0.35 × (1 − h / 50,000 ft) of the way toward it at
+every reading (`SERVICER.agc`; the weights are in Apollo 11's pad load and are Apollo
+10's). Done the same way with the gimbal angles in the telemetry, the reading at high
+gate gives 7,099 ft, where the Mission Report has 7,129. That is not an independent
+check: the signs of the gimbal rotations, which the program's comments do not give,
+were chosen to make it match. Apollo 11's calibrated antenna angles are within 0.2° of
+the nominal ones and move no altitude below by more than 0.1 ft.
+
+Two errors stand out, and they are different in kind.
+
+- **At lock-on: 670 m, removed within a minute.** When the radar locked on, at 37,000
+  ft, the computer's altitude was 2,200 ft (670 m) higher than the radar's, "indicating
+  that the LM was actually low" (TN D-6846, which puts it down to terrain; the Mission
+  Report says about 2,800 ft, agreeing with an error already suspected from the Doppler
+  residuals). The crew enabled updates at 102:38:45, 54 s after lock-on, and both
+  sources say the difference converged within 30 seconds, to about 100 ft (TN D-6846).
+  Replayed along the example's reference, the program's weighting is slower than that:
+  it leaves 588 m after the first update and 54 m 30 s later, comes within 100 ft after
+  38 s, is under 1 m from t = 122 s and gone from t = 180 s.
+- **Near the ground: at least half a metre.** From P66 (102:43:22) to touchdown
+  (102:45:39.9) the record has 52 fresh readings and 6 that repeat the one before; the
+  Mission Report lists two radar dropouts in that time, of 10 s and 4 s, and the record
+  has gaps of 18 s and 10 s around them. Every rate the crew called in this phase is a
+  rate down (ALSJ), so I take the truth to be some descent that never climbs. The
+  closest such descent passes through 41 of the 52 readings and leaves them 0.58 m RMS
+  off it. Any other leaves more, so the radar's error over this phase was at least 0.58
+  m RMS, at least 1.11 times the specified standard deviation (three standard
+  deviations are 1.4% of the range plus 5 ft). Two readings 4 s apart, 10.7 and 6.7 s
+  before touchdown, climb by 16.6 ft, so one of them is off by at least 2.5 m whatever
+  the truth was; the beam then met the ground within 3 m of the point below the LM, too
+  close for the ground to account for 5 m. Through the program's weighting the readings
+  leave its altitude 0.19 m RMS off that same descent, between −1.03 and +0.49 m.
+- **What the record cannot show: an error that lasts.** A constant offset moves every
+  reading alike and leaves no scatter, so the 0.58 m is a floor on the part that changes
+  and says nothing about the part that holds. To see that part, a reading has to be
+  compared with a height known some other way, and the only one is at touchdown. The
+  Mission Report times the landing, 102:45:39.9, from the body-rate transients of the
+  footpads touching (section 5.4). The last reading, 0.68 s before, puts the antenna 9.0
+  ft above the ground at that instant; less the antenna's height above the footpad
+  soles, that is the radar's offset at touchdown. That height is in none of the
+  documents I found. The specification gives one accuracy, with no split into what is
+  constant and what is not. And the beam meets the ground away from the point under the
+  LM: 13.8 m away at the first reading below 40 m, and between 1 and 31 m over the
+  final phase. Ground that is higher or lower there than under the LM is an error
+  that lasts as long as the beam stays on it, and the ground at the site was not flat
+  (the LM came to rest tilted 4.5°, Mission Report section 11.1.3). In the PEARL flight
+  tests at White Sands in 1968, a helicopter pass over Little Burro Peak gave slant-range
+  errors of up to about 180 ft at ranges near 2,000 ft, through much of a 50-second
+  pass, against a three-sigma specification of 31 to 50 ft (TRW Task E-34E, Table 3).
+
+### Did it put Apollo 11's landing at risk?
+
+Not as flown, by either error. The lock-on difference was the kind the procedures were
+built for. It was in the safe direction: with the LM lower than the computer thought,
+TN D-6846 says, updating brings "no excessive rates", and it calls the difference small.
+What the mission rules guarded was that updating begin at all: without it they called
+for an abort at a computed altitude of 10,000 ft, whatever the difference, because
+"the descent cannot be safely completed" on the computer's navigation alone. Updating
+began at 31,600 ft and the difference converged within 30 seconds, nearly six minutes
+before touchdown.
+
+The errors near the ground had no path through the computer's throttle loop. From P66
+the computer throttled to hold a rate of descent set with the commander's switch, 1
+ft/s a click, and the commander steered by hand; its altitude was not in that loop
+(`LUNAR_LANDING_GUIDANCE_EQUATIONS.agc`). They reached the landing only through the
+crew, in the altitudes and rates Aldrin called out. The engine was shut down after the
+contact light, which comes on when a 67-inch probe below a footpad touches the surface,
+not at a computed altitude.
+
+### What the example does with it
+
+The example's guidance keeps altitude in its loop to the end. Once the altitude it is
+told is under 40 m, a test it makes afresh at every exchange, it nulls the horizontal
+speed but goes on bringing that altitude to its reference, a mode its source calls "P66
+semantics". So it is exposed where Apollo 11 was not, and section 5 found it exposed to
+a constant offset. Three campaigns feed it Apollo 11's errors and the specification's,
+on the 48 descents of the replay plan (`radar_replay`, `lockon_replay`, `spec_noise`).
+Before each was flown I wrote down what every descent would do (`scripts/predict.py`,
+`campaigns/*/prediction.json`), by the mechanism of section 5: the error moves the
+vertical path, and touchdown samples the swing at another instant.
+
+| altitude error fed to guidance | from | flights | fail: forecast | flown | change in touchdown speed, m/s | change in touchdown time, s |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| Apollo 11's readings, each held until the next | P66 | 48 | 0 | 0 | +0.011 to +0.014 | −0.075 to −0.050 |
+| the same, as the program's weighting carried them | P66 | 48 | 0 | 0 | −0.021 to +0.005 | −0.025 to 0 |
+| 670 m at lock-on, removed on Apollo 11's schedule | lock-on | 48 | 0 | 0 | −0.044 to +0.072 | −0.250 to +0.200 |
+| the same, with updates begun only at 10,000 ft | lock-on | 48 | 0 | 0 | −0.332 to +0.072 | −1.750 to +0.175 |
+| a new error of the specified size every 2 s | P66 | 192 | 0 | 0 | −0.238 to +0.230 | −0.675 to +0.650 |
+
+The changes are against the same descents flown with no error (`replay_w12_a`). The
+last row is 4 draws of the noise on each descent.
+
+Every outcome came out as forecast: 384 flights, no failure forecast and none flown. The
+two replays of the record barely move a descent, and the forecast speeds are within
+0.004 and 0.007 m/s (RMS) of the flown ones. The noise moves the touchdown speed by up to
+a quarter of a metre per second, through the 40 m switch: noise near 40 m moves when,
+and how steadily, the nulling begins. It brings two flights within 0.05 m/s of the limit
+(the fastest at 0.981 m/s), and its forecast is within 0.018 m/s RMS, 0.057 at worst.
+
+The lock-on error does something else. In the example it starts at lock-on: told it is
+670 m higher than it is, the guidance descends faster to bring the told altitude down
+to its reference, which puts the lander low, then holds back as the radar removes the
+error. On Apollo 11 the LM was already low when the radar locked on; only the removal
+here is Apollo 11's. Over the descent the altitude is 332 m RMS from the reference,
+against 177 m with no error (medians of the 48), and in 7 of the 48 (5 more than with
+no error) the guidance takes the engine off its fixed throttle point within the first
+second. By P66 the error has been gone for minutes, and the touchdown speed moves by at
+most 0.072 m/s. With updates begun at 10,000 ft, the correction ends 55 s before P66,
+the altitude is 499 m RMS from the reference, and touchdown moves by up to 1.75 s and
+its speed by up to 0.33 m/s. The forecast had those speeds poorly (0.087 m/s RMS, 0.26
+at worst). It had named its weakest assumption, that the vertical command is met, but
+had not predicted the miss: until the throttle-down the engine is held at its fixed
+throttle point, and the command is not met. Not one of the 96 failed, and none was
+forecast to.
+
+### Size, or how long it lasts
+
+The specified standard deviation near the ground is 0.49 m at touchdown, 0.52 m at 10 m
+and 0.66 m at 40 m, and the radar's scatter was at least 1.11 times it. The 0.5 m I
+picked for the fourteenth input is that size. Two campaigns had flown an error of about
+that size, with opposite results:
+
+| campaign | altitude error | flights | fail | failure rate, 95% confidence |
+| --- | --- | ---: | ---: | --- |
+| `spec_noise` | new every 2 s from P66, the specified size | 192 | 0 | at most 6.1% with the 48 descents as the units (1.55% if the 192 flights were independent) |
+| `fourteenth` | constant, standard deviation 0.5 m | 600 | 65 | at least 8.8% |
+
+The two differ in more than how long the error lasts: in when it starts, in its size
+near 40 m, and in their descents (48 against 600 fresh draws). `persistence` changes how
+long it lasts and nothing else. It flies the 48 descents of the replay plan, each with
+four draws of an error of standard deviation 0.5 m, applied from lock-on and redrawn
+every 2 s as a first-order Gauss–Markov process: each value keeps exp(−2 s / τ) of the
+one before, and fresh noise tops it up to the same size. The correlation time τ is 0 (a new
+error every 2 s), 6, 20 or 60 s, or the whole descent (the first draw held). The same
+random numbers drive every τ, so each descent and draw meets one sequence of noise,
+smoothed more or less. That is 960 flights, and before they flew I wrote down what each
+would do, with the model of the replays.
+
+| correlation time τ | kept per reading | fail: forecast | flown | descents with a failure | fastest touchdown, m/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0, a new error every 2 s | 0 | 0 | 0 | 0 | 0.98 |
+| 6 s | 0.72 | 3 | 1 | 1 | 1.03 |
+| 20 s | 0.90 | 12 | 12 | 11 | 1.15 |
+| 60 s | 0.97 | 16 | 16 | 12 | 1.22 |
+| the whole descent, the first draw held | 1 | 22 | 22 | 19 | 1.21 |
+
+Each row is 192 flights, the 48 descents with four draws each; a descent counts once
+in the fifth column however many of its draws fail.
+
+At one size, how long the error lasts decides how many flights fail: none with a new
+error every 2 s, 12 of 192 with a correlation time of 20 s, 22 with the error held. The
+rise comes between 6 and 60 s, where the forecast's claim put it. The forecast had 956
+of the 960 outcomes, with its speeds within 0.019 m/s RMS of the flown ones at every τ
+(0.057 at worst), and the four it missed were forecast within 0.011 m/s of the limit.
+All 51 failures were too fast horizontally, and on no other limit. No run went
+unaccounted: every one exchanged with its flight software, and none timed out. Each also
+reports the noise it applied, and its seed, size, persistence and error at the last
+exchange are the ones its plan row gives (`scripts/collect_result_fields.py`). With the
+error held, the outcomes are the ones section 5's flown sweep gives with no model at
+all, each descent's speeds at the swept errors either side of its draw joined by a
+straight line: 192 of 192, within 0.0012 m/s RMS. And no flight that fails at 6, 20 or
+60 s fails when the same draw is held. At those correlation times the error in the last
+minutes is all but independent of the first draw, which is the one held.
+
+The guidance follows its reference altitude with a slow time constant of 22.5 s, set by
+its gains (0.04 per second on the altitude, 0.45 per second on the rate). An error that
+changes every few seconds is averaged away, except through the 40 m switch; one that
+holds for a minute or more is followed, and moves the touchdown by about 2.2 s a metre,
+as a constant does.
+
+So the record grounds the size of the radar's error near the ground, at least the
+0.5 m I picked, and it cannot say how much of that error lasted. `persistence` shows
+that for this design the duration, not the size, sets the landing rate. What would
+settle the lasting part is what the record does not have: the antenna's height above
+the footpad soles, which turns the last reading into the radar's offset at touchdown;
+the radar's bias, stated apart from its noise; and the ground under the beam. A sensing
+model for this example needs three parts with three time scales: a large error at
+acquisition that the filter removes (Apollo 11's: 670 m, gone within a minute), noise
+at every reading (the specification's size), and an error that lasts, with a stated
+correlation time. Of the three as flown here, only the last failed a descent.
+
+### The example's altitude file
+
+The record says one more thing, about the example itself. Its file of Apollo 11's
+altitude (`apollo11_altitude_raw.csv`), to which its reference trajectory is fitted,
+holds the radar's slant range: 215 of its 216 values equal the range in the telemetry at
+the same time stamp, to a hundredth of a foot, and the other differs from it by 300 ft,
+in one digit (at t = 304 s). Slant range is longer than altitude, by 0.3 to 10.5%
+between P66 and touchdown; at high gate the reference is 7,214 ft where the Mission Report has 7,129.
+So where section 1 says altitude, it means the reference's, which is the radar's range
+smoothed. The comparisons there are with the reference and stand as such.
+
+### What went wrong in the rig
+
+These campaigns ran while an interactive session of the example held its default ports,
+so they were flown on shifted ones. The first choice put worker 0's guidance socket on
+UDP port 10012, which a Windows program (NVIDIA's `nvcontainer`) had held on 127.0.0.1
+for a week. WSL's mirrored networking shares ports with Windows, and neither `ss` in
+WSL nor the runner's port check lists Windows' sockets. Each of that worker's runs
+logged `OSError: [Errno 98] Address already in use` as a warning at every guidance
+step, flew the whole descent with no flight software, crashed, and was scored as a
+failure: 5 runs of `radar_replay`, 9 of `spec_noise`, and one of a re-flight
+(`results/radar_replay/port_conflict.txt` has the log lines and the port's owner).
+Nothing in the runner's summary sets them apart from real failures. In the results
+they stand out by `udp_exchanges = 0`, and by touchdowns at 148 to 347 s at 21 to 438
+m/s, which no flown descent comes near.
+
+`mccert.campaign` did not catch them at first. Its rules covered runs whose exchanges
+time out, not runs that never exchange at all. So, plainly: I added a rule after seeing
+these failures, and it turned 14 recorded failures into unaccounted rows, which were
+flown again and landed. The rule is that a run with no guidance exchange is
+unaccounted. It reads a count the run logs, `udp_exchanges = 0`, not the run's outcome,
+and like every unaccounted run such a row counts as a failure when certifying and as a
+pass when refuting, so it cannot help either verdict. The 14 rows, and the two of
+`radar_replay` that had one exchange time out each (both among the first twelve to
+start), were flown again from their plan rows (`repairs/`), and all 16 landed.
+`lockon_replay` and `persistence` were flown from the start on ports checked free on
+both sides. Without the rule, the two campaigns would have read as 5 and 9 failures of
+the flight software.
+
+## 7. Tools
 
 Everything here works on any `elodin monte-carlo` campaign whose `results.csv` has a
 `passed` column; nothing but `hooks/score.py` is specific to the lander.
@@ -635,13 +893,15 @@ For the first two, pairing makes the speed comparison about 10 times as efficien
 two independent samples of the same size.
 
 **Fail-closed accounting.** `mccert.campaign.load` joins `results.csv` to the plan.
-A row that is missing, errored, timed out, or flew with a timed-out guidance exchange
-is unaccounted. It is never dropped: it counts as a failure when certifying and as a
-pass when refuting, so no bookkeeping gap can help either verdict.
+A row that is missing, errored, timed out, flew with a timed-out guidance exchange, or
+never exchanged with its flight software at all is unaccounted. It is never dropped: it
+counts as a failure when certifying and as a pass when refuting, so no bookkeeping gap
+can help either verdict.
 
-## 7. Notes for Elodin
+## 8. Notes for Elodin
 
-Found along the way, in case they are useful. None has been filed anywhere.
+Found along the way, in case they are useful. Note 1 has a pull request,
+[elodin-sys/elodin#1030](https://github.com/elodin-sys/elodin/pull/1030).
 
 1. **`hooks/report.py` drops failed runs from its denominator.** On the stock
    campaign, 23 landings in 30 runs, it prints `runs completed: 23/30`,
@@ -675,46 +935,84 @@ Found along the way, in case they are useful. None has been filed anywhere.
    flight software is told, so no campaign over it can show this. A per-run value in
    a plan's `meta.*` column reaches the sim through the run context, which is how
    `apollo/main.py` here applies the offset; a spec could draw sensing errors the
-   same way.
+   same way. The comment calls the terminal mode "P66 semantics", but Apollo's P66
+   held a rate of descent and left altitude out of the loop; the example keeps
+   tracking its reference altitude with the altitude it is told, which is how an
+   offset reaches the touchdown. Apollo 11's own radar errors, replayed, fail no
+   descent. What this design is exposed to is an error that lasts: at a standard
+   deviation of 0.5 m, noise drawn anew every 2 s fails none of 192 flights, noise with
+   a correlation time of 20 s fails 12, and an error held for the whole descent 22
+   (section 6).
+9. **The altitude file is the landing radar's slant range.**
+   `data/apollo11_altitude_raw.csv`, described as a digitized true-altitude chart,
+   equals the radar range in `apollo11_lem_raw.csv` in 215 of its 216 values (the
+   other, at t = 304 s, is 300 ft off it in one digit). Slant range is longer than altitude, by up to
+   10.5% near the ground. Its first value, 43,753 ft, is the radar's first range, not
+   the computer's altitude before an update as `reference.py` reads it (updates began
+   54 s later), and its last, 0.52, comes after touchdown and is a velocity from the
+   source table (section 6).
+10. **A run that cannot open its guidance socket flies without guidance and is scored.**
+    `SitlBridge` binds its command port inside `post_step`. If the bind fails, the error
+    is logged as a warning at every guidance step, the lander flies the descent on its
+    initial commands, and the result is scored like any other: a crash, so a failure.
+    Under WSL's mirrored networking a port held by a Windows program passes the
+    runner's port check and fails the bind (section 6). Binding before the run starts,
+    or failing a run that never exchanged, would make it an invalid run instead.
 
-## 8. Limits
+## 9. Limits
 
 - **The population is the example's.** Independent uniform boxes, no sensor errors, a
   flat moon, one reference trajectory. No failure was found in it at the default gains
   (section 5); a rate over it says little about a landing.
-- **The altimeter error is one constant.** No noise, no drift, no dependence on range,
-  no terrain, and no error in the velocity the software is told. It shows the design
-  is sensitive to what it is told. It does not say how large such errors are on a
-  real lander, and the landing rate of section 5's last campaign is for a distribution
-  I chose.
+- **The altimeter errors are simple.** A constant offset, Apollo 11's errors replayed
+  over a flat moon, or normal noise of one size whose correlation time runs from none
+  to the whole descent; no error that scales with altitude, no terrain under the beam,
+  and no error in the velocity the software is told. The record gives the lock-on
+  error, and near the ground a floor under the scatter, the least that any descent
+  which never climbs allows. It says nothing of an offset that lasts, which is what
+  this design is exposed to (section 6), and the landing rate of `fourteenth` is for a
+  distribution I chose.
+- **The radar reading is a reconstruction.** The signs of the gimbal rotations are set
+  so that the projection matches the documented altitude at high gate, so that match is
+  not a check. The weights and the Doppler setting are Apollo 11's own; the replay
+  profiles use the nominal antenna angles, and Apollo 11's calibrated ones would move
+  them by under half a millimetre. The replays take the closest descent that never
+  climbs as the truth, which gives the smallest errors any such truth allows, and rest
+  on the crew's callouts for the LM never climbing.
 - **The verdict is the example's.** Landed, vertical speed ≤ 3 m/s, horizontal ≤ 1 m/s,
   tilt within about 20°, propellant left. It is not the LM's landing-gear envelope.
 - **Rare events are out of reach.** 3,400 clean runs bound the failure rate at 0.09%.
   Claims at 10⁻⁵ need importance sampling or subset simulation and a population worth
   sampling, not more of the same runs.
 - **The order of events rests on my word.** The plans, the claim files, the re-flight
-  rule and the four forecasts were written before the campaigns they govern ran, and
-  the files say so, but this repository had no commit history while they ran. The
-  altimeter campaigns and the 24 Hz sweep were designed late, after every earlier
-  record had been read and after an outside review of a draft of this file.
-  `fourteenth` was designed last, after the altimeter campaigns had been flown and
-  read and after a second review. Each tests its own forecast and nothing else. The
-  seeds are in `scripts/make_plans.py`; `--check` shows each plan is the one its seed
-  gives.
+  rule and the eight forecasts were written before the campaigns they govern ran, and
+  the files say so, but this repository had no commit history while the first
+  campaigns ran. The altimeter campaigns and the 24 Hz sweep were designed late, after
+  every earlier record had been read and after an outside review of a draft of this
+  file. `fourteenth` was designed after the altimeter campaigns had been flown and read
+  and after a second review. `radar_replay` and `spec_noise` were designed after all of
+  that had been published, and `lockon_replay` after those two had been flown.
+  `persistence` was designed after two outside reviews of section 6 had read all three.
+  The rule that a run with no guidance exchange is unaccounted was added after
+  `radar_replay` and `spec_noise` had been flown (section 6). Each campaign tests its
+  own forecast and nothing else. The seeds are in `scripts/make_plans.py`; `--check` shows each plan is
+  the one its seed gives.
 - **The Apollo record** was transcribed from public sources through an automated
-  reader and not checked against the audio.
-- **One machine.** Everything ran in WSL 2 on one 24-thread laptop. The timeout rates
-  in section 5 are that machine's.
+  reader and not checked against the audio. The landing-radar values are a public
+  transcription (jumpjack/Apollo11LEMdata) of TRW's tables, as the example ships them.
+- **One machine.** Everything ran in WSL 2, with mirrored networking, on one 24-thread
+  laptop. The timeout rates in sections 4 to 6 are that machine's.
 
-## 9. Reproduce
+## 10. Reproduce
 
 Linux or macOS with Elodin 0.21.1 and a Rust toolchain on `PATH`; Python 3.11+ with
 `numpy`, `scipy` and `pytest`.
 
 ```sh
-python -m pytest tests -q                     # 111 tests of the statistics and the accounting
+python -m pytest tests -q                     # 140 tests of the statistics and the accounting
 python scripts/make_plans.py --check          # every plan regenerates from its seed
 python analysis/compute.py --check            # every number here recomputes from results/
+python analysis/landing_radar.py              # the Apollo 11 landing-radar numbers
 
 scripts/run_campaign.sh certify again 12      # fly the plan into results/again (55 minutes)
 python scripts/repair.py again                # re-fly rows with no valid result, if any
@@ -722,25 +1020,32 @@ python -m mccert certify results/again --claim campaigns/certify/claim.toml
 ```
 
 `scripts/run_campaign.sh` never overwrites a record, so a re-run needs a new label. Two campaigns must not run at
-once on one machine: they share UDP ports. The figures are drawn by the pages in
+once on one machine: they share UDP ports. `results.csv` keeps the fields
+`hooks/score.py` lists; `persistence` also needs the altimeter error each run applied,
+which `python scripts/collect_result_fields.py persistence altimeter_noise_seed
+altimeter_noise_sd altimeter_noise_rho altimeter_error_last altimeter_error_max` copies
+from the runs' `result.json` after the flight. The figures are drawn by the pages in
 `figures/` from `analysis/figure_data.py`.
 
-## 10. Layout and licence
+## 11. Layout and licence
 
 ```
 mccert/        binomial bounds and planning, the anytime-valid test, clusters, Latin
                hypercubes, paired comparison, fail-closed accounting, the certificate
 hooks/         score.py (post_run), certify.py (post_campaign gate)
 campaigns/     population, designs, claim files, one fixed plan per campaign, the
-               forecasts written before four of them
-scripts/       make_plans, run_campaign, run_sequential, repair, corner_search, predict
+               forecasts written before eight of them
+scripts/       make_plans, run_campaign, run_sequential, repair, corner_search, predict,
+               collect_result_fields
 results/       the record of every campaign: plan, results, certificate
-analysis/      compute.py (numbers.json), the Apollo 11 record, figure data
+analysis/      compute.py (numbers.json), the Apollo 11 record, the landing-radar
+               reading (landing_radar.py), figure data
 figures/       the four pages that draw the figures, and their exports in English and
                Chinese (*_en.jpg, *_zh.jpg)
-apollo/        Elodin's apollo-lander example; main.py instrumented, the rest unchanged
+apollo/        Elodin's apollo-lander example; main.py instrumented, the rest unchanged;
+               data/altimeter_apollo11_*.csv, the replayed errors
 third_party/   roboeval (the paper's code, four files), Elodin's licence
-tests/         111 tests
+tests/         140 tests
 ```
 
 The code written for this repository is MIT-licensed. `apollo/` is Elodin's, under

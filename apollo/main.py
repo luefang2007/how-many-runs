@@ -21,13 +21,24 @@ unless a plan asks for the fourth:
    unset in every campaign except the ones that test the documented guidance rate.
 4. An altimeter error. A plan column `meta.altimeter_bias_m` adds a constant to the
    altitude sent to the flight software (what it is told minus what is true, in
-   metres). The plant, the contact test and the scoring keep the true altitude. The
-   value applied is written to the result so the record can be checked against the
-   plan. Without the column the exchange is exactly upstream's.
+   metres). `meta.altimeter_profile` names a file in `data/` with rows `t_s,error_m`
+   whose error is added from each row's time until the next row's (zero before the
+   first): `analysis/landing_radar.py` writes four such files from Apollo 11's
+   landing-radar record (the errors near the ground and the error at lock-on). `meta.altimeter_noise_seed`, with `_from_s` and `_every_s`,
+   adds a fresh normal error every `_every_s` seconds from `_from_s` on, its standard
+   deviation the LM landing radar's specified range accuracy at the true altitude
+   (`spec_sigma_m`). `meta.altimeter_noise_sd_m` fixes the standard deviation instead,
+   and `meta.altimeter_noise_tau_s` makes each draw last: the error is then a
+   first-order Gauss-Markov process sampled every `_every_s` seconds, with that
+   correlation time (0 draws it fresh each time; `inf` keeps the first draw for the
+   whole descent). The plant, the contact test and the scoring keep the true
+   altitude. What was applied is written to the result so the record can be checked
+   against the plan. Without these columns the exchange is exactly upstream's.
 """
 
 from __future__ import annotations
 
+import bisect
 import csv
 import json
 import math
@@ -66,6 +77,17 @@ TRACE_ENV = "APOLLO_TRACE_CSV"
 TRACE_EVERY_ENV = "APOLLO_TRACE_EVERY"
 TELEMETRY_ENV = "APOLLO_TELEMETRY_HZ"
 ALTIMETER_BIAS_META = "altimeter_bias_m"
+ALTIMETER_PROFILE_META = "altimeter_profile"
+ALTIMETER_NOISE_META = "altimeter_noise_seed"
+ALTIMETER_NOISE_FROM_META = "altimeter_noise_from_s"
+ALTIMETER_NOISE_EVERY_META = "altimeter_noise_every_s"
+ALTIMETER_NOISE_SD_META = "altimeter_noise_sd_m"
+ALTIMETER_NOISE_TAU_META = "altimeter_noise_tau_s"
+# The LM landing radar's specified range accuracy, 3 sigma = 1.4% of range + 5 ft from
+# 10 to 2,000 ft of range (+ 15 ft above), from the LM master end-item specification
+# (GAEC LSP-470-2D, as tabulated in TRW Task E-34E). Near touchdown the range beam is
+# 20.38 degrees off the vertical (Luminary 099, HBEAMANT), so altitude is 0.937 x range.
+RANGE_BEAM_COS = 0.9374
 
 
 def _interactive() -> bool:
@@ -189,24 +211,107 @@ def _trace_target() -> str | None:
     return template.replace("{run_id}", run_id)
 
 
-def _altimeter_bias() -> float:
-    """What the flight software is told about its altitude, minus the truth (added).
+def _run_meta() -> dict:
+    """The plan row's meta columns, read through the run context (added).
 
-    Read from the plan row's `meta.altimeter_bias_m` through the run context. A plan
-    without the column gives 0.0. An unreadable context is an error, not a zero: a
-    run that was planned with a bias must not fly without one.
+    Outside a campaign there are none. An unreadable context is an error, not an empty
+    row: a run that was planned with an altimeter error must not fly without one.
     """
     context_path = os.environ.get("ELODIN_MONTE_CARLO_CONTEXT")
     if not context_path:
-        return 0.0
-    meta = json.loads(Path(context_path).read_text()).get("meta") or {}
+        return {}
+    return json.loads(Path(context_path).read_text()).get("meta") or {}
+
+
+def _altimeter_bias(meta: dict) -> float:
+    """What the flight software is told about its altitude, minus the truth (added)."""
     value = meta.get(ALTIMETER_BIAS_META, "")
     return 0.0 if value in ("", None) else float(value)
 
 
+def _altimeter_profile(meta: dict) -> tuple[list[float], list[float]] | None:
+    """The error profile a plan row names: (t_s, error_m) rows from data/<name>.csv (added)."""
+    name = str(meta.get(ALTIMETER_PROFILE_META, "") or "")
+    if not name:
+        return None
+    if not name.replace("_", "").isalnum():
+        raise ValueError(f"meta.{ALTIMETER_PROFILE_META} must name a file in data/: {name!r}")
+    times: list[float] = []
+    errors: list[float] = []
+    with (Path(__file__).with_name("data") / f"{name}.csv").open(newline="") as handle:
+        for row in csv.DictReader(line for line in handle if not line.startswith("#")):
+            times.append(float(row["t_s"]))
+            errors.append(float(row["error_m"]))
+    if not times or times != sorted(times):
+        raise ValueError(f"altimeter profile {name!r} is empty or out of time order")
+    return times, errors
+
+
+def spec_sigma_m(true_altitude_m: float) -> float:
+    """One sigma of the altitude error the radar specification allows here (added)."""
+    slant_ft = max(true_altitude_m, 0.0) / 0.3048 / RANGE_BEAM_COS
+    three_sigma_ft = 0.014 * slant_ft + (5.0 if slant_ft <= 2000.0 else 15.0)
+    return RANGE_BEAM_COS * three_sigma_ft / 3.0 * 0.3048
+
+
+def _altimeter_noise(meta: dict) -> dict | None:
+    """Seeded normal draws for a new error every `every_s` seconds (added)."""
+    seed = meta.get(ALTIMETER_NOISE_META, "")
+    if seed in ("", None):
+        return None
+    every_s = float(meta[ALTIMETER_NOISE_EVERY_META])
+    z = np.random.default_rng(int(seed)).standard_normal(4096)
+    sd = meta.get(ALTIMETER_NOISE_SD_META, "")
+    tau = meta.get(ALTIMETER_NOISE_TAU_META, "")
+    rho = 0.0
+    if tau not in ("", None):
+        # First-order Gauss-Markov: each draw keeps rho of the one before, and the
+        # standard deviation stays that of a single draw.
+        tau_s = float(tau)
+        rho = 0.0 if tau_s <= 0.0 else math.exp(-every_s / tau_s)
+        z = z.copy()
+        for k in range(1, z.size):
+            z[k] = rho * z[k - 1] + math.sqrt(1.0 - rho * rho) * z[k]
+    return {
+        "seed": int(seed),
+        "from_s": float(meta[ALTIMETER_NOISE_FROM_META]),
+        "every_s": every_s,
+        "z": z,
+        "sd_m": None if sd in ("", None) else float(sd),
+        "rho": rho,
+    }
+
+
+run_meta = _run_meta()
 trace_path = _trace_target()
 trace_every = max(1, int(os.environ.get(TRACE_EVERY_ENV, "1")))
-altimeter_bias_m = _altimeter_bias()
+altimeter_bias_m = _altimeter_bias(run_meta)
+altimeter_profile = _altimeter_profile(run_meta)
+altimeter_noise = _altimeter_noise(run_meta)
+altimeter_on = bool(altimeter_bias_m) or altimeter_profile is not None or altimeter_noise is not None
+noise_window = -1
+noise_value = 0.0
+altimeter_error_last = 0.0
+altimeter_error_max = 0.0
+
+
+def _altimeter_error(t_s: float, true_altitude_m: float) -> float:
+    """Told minus true altitude at this exchange: bias, profile and noise added (added)."""
+    global noise_window, noise_value
+    error = altimeter_bias_m
+    if altimeter_profile is not None:
+        times, errors = altimeter_profile
+        row = bisect.bisect_right(times, t_s + 1e-9) - 1
+        if row >= 0:
+            error += errors[row]
+    if altimeter_noise is not None and t_s >= altimeter_noise["from_s"] - 1e-9:
+        window = int((t_s - altimeter_noise["from_s"] + 1e-9) // altimeter_noise["every_s"])
+        if window != noise_window:
+            noise_window = window
+            sd = altimeter_noise["sd_m"]
+            noise_value = float(altimeter_noise["z"][window]) * (spec_sigma_m(true_altitude_m) if sd is None else sd)
+        error += noise_value
+    return error
 trace_file = None
 trace_writer = None
 TRACE_COLUMNS = [
@@ -297,6 +402,7 @@ def _trace_row(tick: int, t_s: float, values: dict[str, float]) -> None:
 def post_step(tick: int, ctx: el.StepContext) -> None:
     global altitude_error_sum, bridge, error_samples, last_attitude, last_rate_setpoint
     global last_throttle, pitch_error_sum, result_emitted
+    global altimeter_error_last, altimeter_error_max
     global t_throttle_down, t_touchdown, td_x, td_y, post_step_calls, trace_file
 
     read_names = [
@@ -343,11 +449,16 @@ def post_step(tick: int, ctx: el.StepContext) -> None:
         td_y = float(world_pos[5])
 
     if tick % guidance_period_ticks == 0 and not landed:
+        told_altitude = altitude
+        if altimeter_on:
+            # The flight software's altitude: the truth unless the plan adds an error.
+            altimeter_error_last = _altimeter_error(t_s, altitude)
+            altimeter_error_max = max(altimeter_error_max, abs(altimeter_error_last))
+            told_altitude = altitude + altimeter_error_last
         state = {
             "tick": float(tick),
             "time_s": t_s,
-            # The flight software's altitude: the truth unless the plan adds an error.
-            "altitude": altitude + altimeter_bias_m if altimeter_bias_m else altitude,
+            "altitude": told_altitude,
             "vertical_speed": vertical_speed,
             "world_pos": [float(x) for x in world_pos[4:7]],
             "world_vel": [float(x) for x in world_vel[3:6]],
@@ -439,6 +550,13 @@ def post_step(tick: int, ctx: el.StepContext) -> None:
             "post_step_calls": float(post_step_calls),
             "tick_stride": float(first_ticks[1] - first_ticks[0]) if len(first_ticks) > 1 else 0.0,
             "altimeter_bias": altimeter_bias_m,
+            "altimeter_profile_rows": float(len(altimeter_profile[0])) if altimeter_profile else 0.0,
+            "altimeter_noise_seed": float(altimeter_noise["seed"]) if altimeter_noise else -1.0,
+            # -1.0: no noise, or (sd) the specified standard deviation at the true altitude
+            "altimeter_noise_sd": -1.0 if not altimeter_noise or altimeter_noise["sd_m"] is None else altimeter_noise["sd_m"],
+            "altimeter_noise_rho": altimeter_noise["rho"] if altimeter_noise else -1.0,
+            "altimeter_error_last": altimeter_error_last,
+            "altimeter_error_max": altimeter_error_max,
         }
         if os.environ.get("ELODIN_MONTE_CARLO_CONTEXT"):
             el.monte_carlo.result(

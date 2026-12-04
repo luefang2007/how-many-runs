@@ -1,4 +1,4 @@
-"""Write down what four campaigns should show, before they run.
+"""Write down what eight campaigns should show, before they run.
 
     python scripts/predict.py            # write any prediction that is missing
     python scripts/predict.py --show     # print them
@@ -24,6 +24,9 @@ fourteenth        600 fresh descents, each with an altimeter error drawn from a 
                   touchdown speed of each row is a plane in the 13 dispersed inputs
                   (fitted to results/dev, which has no error) plus the amount the same
                   error moved the 48 descents of the sweep.
+
+The other four (radar_replay, spec_noise, lockon_replay, persistence) feed guidance an
+error that changes with time, and share the model described below.
 """
 
 from __future__ import annotations
@@ -300,8 +303,363 @@ def fourteenth() -> dict:
     }  # fmt: skip
 
 
+# --------------------------------------------------------------------------------------
+# An altimeter error that changes with time (radar_replay, spec_noise, lockon_replay,
+# persistence).
+#
+# A constant error moves the true descent and leaves the told one where it was, so the
+# horizontal swing, which starts when the told altitude first falls below 40 m, keeps
+# its timing and only the touchdown moves along it. An error that changes with time
+# does both: the altitude loop passes its slow part into the true descent, and its fast
+# part stays in the told altitude, where it can move the 40 m switch. The forecast
+# follows both through a model of the vertical loop as apollo/controller/src/main.rs
+# writes it (rate command from the told altitude, clamped to 0.5 m/s of descent or
+# more; vertical acceleration from the rate error, clamped to 0.8 m/s^2), run as a
+# deviation from each descent's error-free trace at the guidance rate (8 Hz). The
+# horizontal speed at touchdown is then read off the error-free trace after the same
+# time below 40 m (told), or off the swing fitted to its last 40 s past its end.
+
+EXCHANGE_S = 0.125  # guidance exchanges at 8 Hz: tick % 15 == 0 at 120 Hz
+TRACK_GAIN, VERTICAL_GAIN = 0.04, 0.45  # the default design (campaigns/designs.toml)
+RATE_TRACK_AUTHORITY, MIN_DESCENT, MAX_DESCENT, FB_AUTHORITY = 12.0, 0.5, 120.0, 0.8
+NULL_ALTITUDE_M = 40.0  # TERMINAL_NULL_ALT_M
+P66_S = 329.0
+RANGE_BEAM_COS = 0.9374
+
+
+def spec_sigma_m(altitude_m: float) -> float:
+    """apollo/main.py spec_sigma_m: the radar specification's sigma at this true altitude."""
+    slant_ft = max(altitude_m, 0.0) / 0.3048 / RANGE_BEAM_COS
+    return RANGE_BEAM_COS * (0.014 * slant_ft + (5.0 if slant_ft <= 2000.0 else 15.0)) / 3.0 * 0.3048
+
+
+def _descents(start_s: float = 300.0) -> dict:
+    """Error-free trajectory of each replay descent on the exchange grid from `start_s`,
+    and its swing."""
+    sys.path.insert(0, str(ROOT / "apollo"))
+    from reference import build_reference  # noqa: E402
+
+    reference = build_reference()
+    fine = _traces(RESULTS / "terminal" / "traces.csv")
+    coarse = _traces(RESULTS / "terminal" / "descent_1hz.csv")
+    baseline = campaign.load(RESULTS / "replay_w12_a")
+    if sorted(fine) != baseline.run_ids:
+        raise ValueError("results/terminal does not hold the 48 replay descents")
+    out = {}
+    for index, run_id in enumerate(baseline.run_ids):
+        trace = fine[run_id]
+        early = coarse[run_id][coarse[run_id][:, 0] < trace[0, 0]]
+        joined = np.vstack([early, trace])
+        grid = np.arange(start_s, trace[-1, 0], EXCHANGE_S)
+        out[run_id] = {
+            "flight": index, "trace": trace, "fit": _swing(trace)[0], "grid": grid,
+            "h0": np.interp(grid, joined[:, 0], joined[:, 1]),
+            "v0": np.interp(grid, joined[:, 0], joined[:, 2]),
+            "ref_alt": np.array([reference.altitude(t) for t in grid]),
+            "ref_rate": np.array([reference.descent_rate(t) for t in grid]),
+            "t_touchdown": float(baseline.metrics["t_touchdown_s"][index]),
+            "speed": float(baseline.metrics["horizontal_speed_mps"][index]),
+        }  # fmt: skip
+    return out
+
+
+def _rate_command(ref_rate, ref_alt, told):
+    track = np.clip(TRACK_GAIN * (ref_alt - told), -RATE_TRACK_AUTHORITY, RATE_TRACK_AUTHORITY)
+    return np.clip(ref_rate + track, -MAX_DESCENT, -MIN_DESCENT)
+
+
+def _fly(descent: dict, error) -> dict:
+    """Touchdown and the horizontal speed there, with `error(t, true_altitude)` added to
+    the altitude the flight software is told."""
+    grid, h0, v0 = descent["grid"], descent["h0"], descent["v0"]
+    last_rate = float(descent["trace"][-5:, 2].mean())
+    dh = dv = below = 0.0
+    h_prev, null_prev, t_touch = None, False, None
+    lowest, at_p66 = 0.0, None  # the true descent's largest dip below the error-free one
+    for i in range(len(grid) + 4000):
+        if i < len(grid):
+            t, h_free, v_free, ref_alt, ref_rate = grid[i], h0[i], v0[i], descent["ref_alt"][i], descent["ref_rate"][i]
+        else:  # past the error-free touchdown: it would have gone on at its last rate
+            t = grid[-1] + (i - len(grid) + 1) * EXCHANGE_S
+            h_free, v_free = h0[-1] + last_rate * (t - grid[-1]), last_rate
+            ref_alt, ref_rate = descent["ref_alt"][-1], descent["ref_rate"][-1]
+        h = h_free + dh
+        if h_prev is not None:
+            step = EXCHANGE_S
+            if h <= CONTACT_HEIGHT_M:  # contact inside the last step
+                step *= (h_prev - CONTACT_HEIGHT_M) / (h_prev - h)
+                t_touch = t - EXCHANGE_S + step
+            below += step if null_prev else 0.0  # each exchange's mode holds until the next
+            if t_touch is not None:
+                break
+        told = h + error(t, h)
+        null_prev = told < NULL_ALTITUDE_M
+        a_free = np.clip(VERTICAL_GAIN * (_rate_command(ref_rate, ref_alt, h_free) - v_free), -FB_AUTHORITY, FB_AUTHORITY)
+        a = np.clip(VERTICAL_GAIN * (_rate_command(ref_rate, ref_alt, told) - (v_free + dv)), -FB_AUTHORITY, FB_AUTHORITY)
+        dh += dv * EXCHANGE_S + 0.5 * (a - a_free) * EXCHANGE_S**2
+        dv += (a - a_free) * EXCHANGE_S
+        h_prev = h
+        lowest = min(lowest, dh)
+        if at_p66 is None and t >= P66_S:
+            at_p66 = dh
+    # The swing has run for `below` seconds at touchdown; the error-free descent's swing
+    # started at its first exchange below 40 m.
+    when = float(grid[int(np.argmax(h0 < NULL_ALTITUDE_M))]) + below
+    trace = descent["trace"]
+    if when <= trace[-1, 0]:
+        speed = float(np.interp(when, trace[:, 0], trace[:, 3]))
+        upright = float(np.cos(np.radians(abs(np.interp(when, trace[:, 0], trace[:, 5])))))
+    else:
+        p, wait = descent["fit"], when - trace[-1, 0]
+        speed = abs(p[0] * np.exp(-p[1] * wait) * np.cos(p[2] * wait + p[3]) + p[4])
+        upright = float(np.cos(np.radians(abs(trace[-1, 5]))))
+    return {"t": float(t_touch), "speed": float(speed), "upright": upright,
+            "swing_shift_s": float(when - descent["t_touchdown"]), "touchdown_shift_s": float(t_touch - descent["t_touchdown"]),
+            "deepest_dip_m": float(lowest), "dip_at_p66_m": float(at_p66 if at_p66 is not None else 0.0)}  # fmt: skip
+
+
+def _check_model(descents: dict) -> dict:
+    """With no error the model must give back each descent's own touchdown and speed."""
+    flown = [_fly(d, lambda t, h: 0.0) for d in descents.values()]
+    return {"touchdown_time_error_s": _spread([f["t"] - d["t_touchdown"] for f, d in zip(flown, descents.values())]),
+            "speed_error_mps": _spread([f["speed"] - d["speed"] for f, d in zip(flown, descents.values())])}  # fmt: skip
+
+
+def _profile(name: str):
+    rows = [line.split(",") for line in (ROOT / "apollo" / "data" / f"{name}.csv").read_text().splitlines()
+            if line and not line.startswith(("#", "t_s"))]  # fmt: skip
+    times = np.array([float(a) for a, _ in rows])
+    errors = np.array([float(b) for _, b in rows])
+
+    def error(t: float, h: float) -> float:
+        row = int(np.searchsorted(times, t + 1e-9, side="right")) - 1
+        return float(errors[row]) if row >= 0 else 0.0
+
+    return error, times, errors
+
+
+def _noise(seed: int, from_s: float, every_s: float, sd_m: float | None = None, tau_s: float | None = None):
+    """apollo/main.py's noise: the specified sigma at the true altitude unless `sd_m`
+    is given, and with `tau_s` a first-order Gauss-Markov process instead of new draws."""
+    z = np.random.default_rng(seed).standard_normal(4096)
+    if tau_s is not None:
+        rho = 0.0 if tau_s <= 0.0 else float(np.exp(-every_s / tau_s))
+        z = z.copy()
+        for k in range(1, z.size):
+            z[k] = rho * z[k - 1] + np.sqrt(1.0 - rho * rho) * z[k]
+    state = {"window": -1, "value": 0.0}
+
+    def error(t: float, h: float) -> float:
+        if t < from_s - 1e-9:
+            return 0.0
+        window = int((t - from_s + 1e-9) // every_s)
+        if window != state["window"]:
+            state["window"], state["value"] = window, float(z[window]) * (spec_sigma_m(h) if sd_m is None else sd_m)
+        return state["value"]
+
+    return error
+
+
+def _outcomes(flown: list[dict]) -> dict:
+    speeds = np.array([f["speed"] for f in flown])
+    fails = [f["speed"] > SPEED_LIMIT or f["upright"] < UPRIGHT_MIN for f in flown]
+    return {"flights": len(flown), "predicted_failures": int(sum(fails)),
+            "predicted_horizontal_speed_mps": _spread(speeds),
+            "touchdown_shift_s": _spread([f["touchdown_shift_s"] for f in flown]),
+            "swing_shift_s": _spread([f["swing_shift_s"] for f in flown]),
+            "per_flight_horizontal_speed_mps": [round(float(v), 4) for v in speeds],
+            "per_flight_fails": [bool(x) for x in fails]}  # fmt: skip
+
+
+def radar_replay() -> dict:
+    descents = _descents()
+    levels = []
+    for name in make_plans.REGISTRY["radar_replay"]["levels"]:
+        error, times, errors = _profile(name)
+        flown = [_fly(d, error) for d in descents.values()]
+        levels.append({"altimeter_profile": name, "rows": len(times),
+                       "error_m": {"rms": float(np.sqrt(np.mean(errors**2))), "min": float(errors.min()), "max": float(errors.max())},
+                       **_outcomes(flown)})  # fmt: skip
+    return {
+        "campaign": "radar_replay",
+        "claim": "Apollo 11's own radar errors near the ground, as the record pins them, do not fail the "
+                 "example: they are too brief for its altitude loop (time constant about 22 s) to move the "
+                 "touchdown far, and they come after the 40 m switch, so the swing keeps its timing.",
+        "sign": "error = altitude the flight software is told minus the true altitude",
+        "method": "deviation from each descent's error-free trace (results/terminal), see scripts/predict.py",
+        "from": {"traces_sha256": plans.sha256(RESULTS / "terminal" / "traces.csv"),
+                 "profiles": {name: plans.sha256(ROOT / "apollo" / "data" / f"{name}.csv")
+                              for name in make_plans.REGISTRY["radar_replay"]["levels"]}},
+        "model_check_with_no_error": _check_model(descents),
+        "weakest_points": [
+            "The vertical model leaves out the throttle's lag and the attitude's effect on vertical thrust.",
+            "If the told altitude crosses 40 m more than once, the time spent above it is treated as a "
+            "delay of the swing.",
+        ],
+        "levels": levels,
+    }  # fmt: skip
+
+
+def spec_noise() -> dict:
+    descents = _descents()
+    entry = make_plans.REGISTRY["spec_noise"]
+    plan = plans.read_plan(CAMPAIGNS / "spec_noise" / "plan.csv")
+    by_flight = list(descents.values())
+    flown = []
+    for row in plan:
+        descent = by_flight[int(row["meta.flight"])]
+        error = _noise(int(row["meta.altimeter_noise_seed"]), float(row["meta.altimeter_noise_from_s"]),
+                       float(row["meta.altimeter_noise_every_s"]))  # fmt: skip
+        flown.append(_fly(descent, error))
+    out = _outcomes(flown)
+    sigma = {f"at_{h}_m": spec_sigma_m(h) for h in (2.4, 10.0, 40.0, 100.0)}
+    return {
+        "campaign": "spec_noise",
+        "claim": "A radar that meets its specification with errors that are fresh every reading fails the "
+                 "example far less often than the same size held constant (fourteenth): the altitude loop "
+                 "averages fresh errors away. What it does not average is the moment the told altitude "
+                 "first falls below 40 m.",
+        "sigma_m": sigma,
+        "fixed": entry["fixed"],
+        "from": {"traces_sha256": plans.sha256(RESULTS / "terminal" / "traces.csv"),
+                 "plan_sha256": plans.sha256(CAMPAIGNS / "spec_noise" / "plan.csv")},
+        "model_check_with_no_error": _check_model(descents),
+        "weakest_points": [
+            "Fresh noise makes the told altitude cross 40 m several times; each stretch above it is "
+            "treated as a delay of the swing, which ignores how the swing restarts.",
+            "Rows forecast within 0.05 m/s of the limit can go either way.",
+        ],
+        "rows_within_0.05_mps_of_the_limit": int(sum(abs(f["speed"] - SPEED_LIMIT) < 0.05 for f in flown)),
+        **out,
+    }  # fmt: skip
+
+
+def lockon_replay() -> dict:
+    descents = _descents(start_s=0.0)
+    levels = []
+    for name in make_plans.REGISTRY["lockon_replay"]["levels"]:
+        error, times, errors = _profile(name)
+        flown = [_fly(d, error) for d in descents.values()]
+        levels.append({"altimeter_profile": name, "rows": len(times),
+                       "error_m": {"first": float(errors[0]), "zero_from_s": float(times[-1])},
+                       "deepest_dip_m": _spread([f["deepest_dip_m"] for f in flown]),
+                       "dip_at_p66_m": _spread([f["dip_at_p66_m"] for f in flown]),
+                       **_outcomes(flown)})  # fmt: skip
+    return {
+        "campaign": "lockon_replay",
+        "claim": "The largest altitude error Apollo 11 flew with, 670 m at lock-on, does not fail the "
+                 "example: the guidance dives to make the told altitude match its reference, the radar "
+                 "removes the error minutes before the ground, and the dive has decayed long before "
+                 "the 40 m switch. As flown and as late as the mission rules allowed, every descent "
+                 "lands within a few hundredths of a m/s of its error-free speed.",
+        "sign": "error = altitude the flight software is told minus the true altitude",
+        "method": "deviation from each descent's error-free trace (results/terminal, the 1 Hz record "
+                  "before 380 s), from t = 0, see scripts/predict.py",
+        "from": {"traces_sha256": plans.sha256(RESULTS / "terminal" / "traces.csv"),
+                 "descent_1hz_sha256": plans.sha256(RESULTS / "terminal" / "descent_1hz.csv"),
+                 "profiles": {name: plans.sha256(ROOT / "apollo" / "data" / f"{name}.csv")
+                              for name in make_plans.REGISTRY["lockon_replay"]["levels"]}},
+        "model_check_with_no_error": _check_model(descents),
+        "weakest_points": [
+            "Until the throttle-down the engine is held at its fixed throttle point and guidance "
+            "can only turn the thrust; the model assumes the vertical command is met, and leaves out "
+            "what the dive does to the horizontal channel and to the time of the throttle-down.",
+            "Propellant is not forecast.",
+        ],
+        "levels": levels,
+    }  # fmt: skip
+
+
+def _constant_sweep_check(descents: dict) -> dict:
+    """The model run on the constant errors of results/altimeter, which has been flown:
+    how many of its 1,008 outcomes it gives back, and how close its speeds come."""
+    sweep = campaign.load(RESULTS / "altimeter")
+    bias = np.array([float(x) for x in sweep.meta["altimeter_bias_m"]])
+    flight = np.array([int(x) for x in sweep.meta["flight"]])
+    ok, speed = sweep.outcomes(), sweep.metrics["horizontal_speed_mps"]
+    by_flight = list(descents.values())
+    agree, levels = 0, []
+    for level in sorted(set(bias.tolist())):
+        rows = np.flatnonzero(bias == level)
+        flown = [_fly(by_flight[flight[r]], lambda t, h, b=level: b) for r in rows]
+        fails = np.array([f["speed"] > SPEED_LIMIT or f["upright"] < UPRIGHT_MIN for f in flown])
+        miss = np.array([f["speed"] for f in flown]) - speed[rows]
+        agree += int((fails == ~ok[rows]).sum())
+        levels.append({"altimeter_bias_m": level, "flown_failures": int((~ok[rows]).sum()), "model_failures": int(fails.sum()),
+                       "speed_error_rms_mps": float(np.sqrt(np.mean(miss**2)))})  # fmt: skip
+    return {"flights": int(bias.size), "outcomes_given_back": agree, "levels": levels}
+
+
+def persistence() -> dict:
+    descents = _descents(start_s=0.0)
+    entry = make_plans.REGISTRY["persistence"]
+    plan = plans.read_plan(CAMPAIGNS / "persistence" / "plan.csv")
+    by_flight = list(descents.values())
+    rows_by_level: dict[float, list[dict]] = defaultdict(list)
+    for row in plan:
+        tau = float(row["meta.altimeter_noise_tau_s"])
+        error = _noise(int(row["meta.altimeter_noise_seed"]), float(row["meta.altimeter_noise_from_s"]),
+                       float(row["meta.altimeter_noise_every_s"]), sd_m=float(row["meta.altimeter_noise_sd_m"]),
+                       tau_s=tau)  # fmt: skip
+        rows_by_level[tau].append(_fly(by_flight[int(row["meta.flight"])], error))
+    # A second forecast for the constant level that uses no model: each row's constant
+    # error is its first draw, and the flown sweep (results/altimeter) gives the same
+    # descent's touchdown speed at the errors on either side of it.
+    sweep = campaign.load(RESULTS / "altimeter")
+    bias = np.array([float(x) for x in sweep.meta["altimeter_bias_m"]])
+    flight = np.array([int(x) for x in sweep.meta["flight"]])
+    levels_m = np.array(sorted(set(bias.tolist())))
+    by_descent = [np.array([sweep.metrics["horizontal_speed_mps"][(bias == b) & (flight == f)][0] for b in levels_m])
+                  for f in range(len(by_flight))]  # fmt: skip
+    interpolated = []
+    for row in plan:
+        if np.isinf(float(row["meta.altimeter_noise_tau_s"])):
+            b = float(np.random.default_rng(int(row["meta.altimeter_noise_seed"])).standard_normal(4096)[0]) * 0.5
+            interpolated.append(float(np.interp(b, levels_m, by_descent[int(row["meta.flight"])])))
+    interpolated = np.array(interpolated)
+    levels = []
+    for tau in entry["levels"]:
+        flown = rows_by_level[float(tau)]
+        levels.append({"altimeter_noise_tau_s": tau if np.isfinite(tau) else "inf",
+                       "per_reading_persistence": 0.0 if tau == 0 else float(np.exp(-2.0 / tau)),
+                       **_outcomes(flown)})  # fmt: skip
+    return {
+        "campaign": "persistence",
+        "claim": "At one size of error (standard deviation 0.5 m), how often the design fails depends on how "
+                 "long the error lasts. New at every 2-s reading, the altitude loop (slowest time constant "
+                 "about 22 s, from its gains 0.04 and 0.45) averages it, and no or almost no descent fails; "
+                 "lasting a minute or more, it moves the touchdown like a constant and fails about as often as "
+                 "fourteenth's constant error on these descents (the altimeter sweep gives a landing rate of "
+                 "91.5% for it). The change comes between 6 and 60 s.",
+        "sign": "error = altitude the flight software is told minus the true altitude",
+        "method": "deviation from each descent's error-free trace (results/terminal, the 1 Hz record before "
+                  "380 s), from t = 0, see scripts/predict.py; the same model as radar_replay, spec_noise and "
+                  "lockon_replay",
+        "fixed": entry["fixed"],
+        "from": {"traces_sha256": plans.sha256(RESULTS / "terminal" / "traces.csv"),
+                 "descent_1hz_sha256": plans.sha256(RESULTS / "terminal" / "descent_1hz.csv"),
+                 "plan_sha256": plans.sha256(CAMPAIGNS / "persistence" / "plan.csv")},
+        "model_check_with_no_error": _check_model(descents),
+        "model_check_on_the_flown_constant_sweep": _constant_sweep_check(descents),
+        "constant_level_from_the_flown_sweep": {
+            "what": "each row's constant error, with the same descent's flown touchdown speeds at the sweep's "
+                    "errors on either side of it joined by a straight line; no model",
+            "predicted_failures": int((interpolated > SPEED_LIMIT).sum()),
+            "per_flight_horizontal_speed_mps": [round(float(v), 4) for v in interpolated],
+        },
+        "weakest_points": [
+            "An error that lasts makes the told altitude cross 40 m once, early or late; a fast one can make "
+            "it cross several times, and each stretch above 40 m is treated as a delay of the swing.",
+            "Rows forecast within 0.05 m/s of the limit can go either way; at the constant level the model "
+            "gave back 1,004 of the sweep's 1,008 outcomes, and the four it missed were at +0.75 and +8 m.",
+        ],
+        "levels": levels,
+    }  # fmt: skip
+
+
 PREDICTIONS = {"altimeter": altimeter, "altimeter_damped": altimeter_damped, "cliff_24hz": cliff_24hz,
-               "fourteenth": fourteenth}  # fmt: skip
+               "fourteenth": fourteenth, "radar_replay": radar_replay, "spec_noise": spec_noise,
+               "lockon_replay": lockon_replay, "persistence": persistence}  # fmt: skip
 
 
 def main() -> int:

@@ -5246,6 +5246,931 @@
   "workers": 12,
   "wall_minutes": 11.30726667
  },
+ "landing_radar": {
+  "lock_on": {
+   "altitude_ft": 37000.0,
+   "delta_h_ft": -2200.0,
+   "delta_h_ft_mission_report": 2800.0,
+   "delta_h_m": -670.56,
+   "converged_within_s": 30.0,
+   "converged_to_ft": 100.0,
+   "no_radar_abort_altitude_ft": 10000.0,
+   "replay": {
+    "as_flown": {
+     "first_update_s": 52.0,
+     "error_after_first_update_m": 587.7287,
+     "error_30_s_after_first_update_m": 54.3474,
+     "within_100_ft_s_after_first_update": 38.0,
+     "under_1_m_from_s": 122.0,
+     "zero_from_s": 180.0,
+     "rows": 66
+    },
+    "late": {
+     "first_update_s": 200.0,
+     "error_after_first_update_m": 481.7502,
+     "error_30_s_after_first_update_m": 2.4929,
+     "within_100_ft_s_after_first_update": 18.0,
+     "under_1_m_from_s": 236.0,
+     "zero_from_s": 274.0,
+     "rows": 39
+    }
+   }
+  },
+  "pad_load_apollo11": {
+   "lrwh": 0.35,
+   "lrhmax_ft": 50000.0,
+   "delqfix_ft": 200.0,
+   "radskal_and_skalskal": 0.0,
+   "antenna_angles": {
+    "nominal_deg": {
+     "1": [
+      6.0,
+      24.0
+     ],
+     "2": [
+      6.0,
+      0.0
+     ]
+    },
+    "apollo11_deg": {
+     "1": [
+      5.881383333,
+      23.95033333
+     ],
+     "2": [
+      5.8205,
+      0.049
+     ]
+    },
+    "high_gate_altitude_ft": {
+     "nominal": 7098.709719,
+     "apollo11": 7098.542604
+    },
+    "largest_final_phase_altitude_change_ft": 0.08205759012,
+    "largest_replay_profile_change_m": 0.0003816970087,
+    "residual_rms_m": {
+     "nominal": 0.5781364264,
+     "apollo11": 0.5780948045
+    }
+   }
+  },
+  "record": {
+   "readings": 216,
+   "quantization": {
+    "1.079_ft": {
+     "readings": 88,
+     "whole_counts": 88,
+     "largest_distance_ft": 0.02
+    },
+    "5.395_ft": {
+     "readings": 127,
+     "whole_counts": 119,
+     "largest_distance_ft": 1.93
+    }
+   },
+   "first_slant_ft": 43753.45,
+   "first_get_s": 369473.1641,
+   "last_value": 0.52,
+   "last_value_s_after_touchdown": 0.487125
+  },
+  "example_altitude_file": {
+   "values": 216,
+   "equal_to_radar_range": 215,
+   "differ": [
+    {
+     "t_s": 304.22,
+     "file_ft": 890.21,
+     "radar_ft": 590.21,
+     "radar_is_whole_counts": true
+    }
+   ],
+   "reference_at_high_gate_ft": 7214.113379,
+   "documented_at_high_gate_ft": 7129.0
+  },
+  "beam": {
+   "angle_from_antenna_boresight_deg": 20.38000004,
+   "upright_factor": 0.9374036067,
+   "high_gate_check": {
+    "reading_get_s_minus_p64": -0.835875,
+    "slant_ft": 7250.88,
+    "factor": 0.979013543,
+    "altitude_ft": 7098.709719,
+    "documented_ft": 7129.0,
+    "relative_error": -0.004248882201
+   }
+  },
+  "final_phase": {
+   "from_get": "102:43:22",
+   "to_get": "102:45:39.9",
+   "duration_s": 137.9,
+   "fresh_readings": 52,
+   "repeated_readings": 6,
+   "gaps_over_4_5_s": [
+    {
+     "from_s_before_touchdown": 90.684875,
+     "to_s_before_touchdown": 72.684875,
+     "seconds": 18.0
+    },
+    {
+     "from_s_before_touchdown": 42.684875,
+     "to_s_before_touchdown": 32.684875,
+     "seconds": 10.0
+    }
+   ],
+   "factor": {
+    "min": 0.9050087239,
+    "max": 0.9966521458
+   },
+   "first_altitude_ft": 392.8422526,
+   "readings_on_the_fit": 41,
+   "beam_at_first_reading_below_40_m": {
+    "s_before_touchdown": 64.684875,
+    "altitude_m": 37.30745585,
+    "off_vertical_deg": 20.36440023,
+    "reach_m": 13.84813818
+   },
+   "beam_reach_m": {
+    "min": 1.082840913,
+    "max": 30.88491121
+   },
+   "residual_rms_m": 0.5781364264,
+   "residual_lowest_m": -2.947022683,
+   "residual_lowest_s_before_touchdown": 10.684875,
+   "residual_highest_m": 2.112726894,
+   "residual_highest_s_before_touchdown": 6.684875,
+   "residual_over_spec_sigma_rms": 1.112370399,
+   "spec_sigma_altitude_m": {
+    "at_2.4_m": 0.4874010322,
+    "at_10.0_m": 0.5228676989,
+    "at_40.0_m": 0.6628676989,
+    "at_120.0_m": 1.036201032
+   },
+   "least_error": {
+    "min_descent_0.0_ftps": {
+     "error_at_least_m": 2.529874788,
+     "readings": [
+      {
+       "s_before_touchdown": 10.684875,
+       "altitude_ft": 11.20171824
+      },
+      {
+       "s_before_touchdown": 6.684875,
+       "altitude_ft": 27.80194651
+      }
+     ]
+    },
+    "min_descent_0.5_ftps": {
+     "error_at_least_m": 2.834674788,
+     "readings": [
+      {
+       "s_before_touchdown": 10.684875,
+       "altitude_ft": 11.20171824
+      },
+      {
+       "s_before_touchdown": 6.684875,
+       "altitude_ft": 27.80194651
+      }
+     ]
+    }
+   },
+   "computer_error_rms_m": 0.189491431,
+   "computer_error_lowest_m": -1.02885208,
+   "computer_error_highest_m": 0.4938820255
+  },
+  "touchdown": {
+   "last_reading_s_before": 0.684875,
+   "last_reading_slant_ft": 10.79,
+   "last_reading_altitude_ft": 10.18837262,
+   "antenna_above_ground_at_contact_ft": 9.02408512,
+   "probe_length_ft": 5.583333333,
+   "landing_time_marks": "the footpads touching (MR section 5.4, from the body-rate transients)",
+   "doppler_term_in_program": 0.0,
+   "note": "minus the antenna's true height above the ground at the Mission Report's landing time, when the footpads touched, this is the radar's offset then; that height is the antenna's height above the footpad soles, which is not in the documents found. The radar compensated its own range for Doppler (PAD11, MEMO85), so the program added nothing to it"
+  }
+ },
+ "altimeter_replays": {
+  "radar_replay": {
+   "runs": 96,
+   "pass": 96,
+   "fail": 0,
+   "unaccounted": 0,
+   "first_run": {
+    "pass": 89,
+    "fail": 0,
+    "unaccounted": 7,
+    "why_unaccounted": {
+     "udp_exchanges": 5,
+     "udp_timeouts": 2
+    },
+    "runs_with_no_exchange": {
+     "runs": 5,
+     "scored_pass_by_the_runner": 0,
+     "workers": [
+      0
+     ]
+    }
+   },
+   "reflown_rows": 7,
+   "levels": {
+    "altimeter_apollo11_radar": {
+     "error_m": {
+      "rms": 0.5781366567,
+      "min": -2.947,
+      "max": 2.1127
+     },
+     "runs": 48,
+     "pass": 48,
+     "fail": 0,
+     "unaccounted": 0,
+     "forecast_fail": 0,
+     "rows_whose_outcome_was_forecast": 48,
+     "horizontal_speed": {
+      "min": 0.6590800734,
+      "median": 0.7250439762,
+      "max": 0.8318721494,
+      "mean": 0.7289442637,
+      "sd": 0.04307645336
+     },
+     "forecast_horizontal_speed": {
+      "min": 0.6621,
+      "median": 0.72845,
+      "max": 0.8331,
+      "mean": 0.73244375,
+      "sd": 0.0430643502
+     },
+     "speed_error": {
+      "rms": 0.003902861672,
+      "largest": 0.007181823386
+     },
+     "fastest_touchdown_mps": 0.8318721494,
+     "rows_within_0_05_mps_of_the_limit": 0,
+     "forecast_touchdown_shift_s": {
+      "min": -0.09742318071,
+      "median": -0.08732635073,
+      "max": -0.07168285183
+     },
+     "speed_change_mps": {
+      "min": 0.01122315159,
+      "median": 0.01264012975,
+      "max": 0.01418920061,
+      "mean": 0.0127627471,
+      "sd": 0.0009365715273
+     },
+     "touchdown_shift_s": {
+      "min": -0.075,
+      "median": -0.075,
+      "max": -0.05,
+      "mean": -0.06614583333,
+      "sd": 0.01208302763
+     },
+     "propellant_change_kg": {
+      "min": 0.2153344652,
+      "median": 0.2498069685,
+      "max": 0.2601873231,
+      "mean": 0.240687086,
+      "sd": 0.01702750624
+     },
+     "throttle_down_shift_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "altitude_rms_from_reference_m": {
+      "with_the_error": {
+       "min": 124.7264099,
+       "median": 176.7626673,
+       "max": 522.7411437,
+       "mean": 224.0439208,
+       "sd": 104.02105
+      },
+      "without": {
+       "min": 124.7163804,
+       "median": 176.7484393,
+       "max": 522.6990424,
+       "mean": 224.0280951,
+       "sd": 104.0135247
+      }
+     },
+     "first_throttle_down": {
+      "earlier_by_over_5_s": 0,
+      "later_by_over_5_s": 0,
+      "now_in_the_first_second": 0
+     }
+    },
+    "altimeter_apollo11_computer": {
+     "error_m": {
+      "rms": 0.1895001284,
+      "min": -1.0289,
+      "max": 0.4939
+     },
+     "runs": 48,
+     "pass": 48,
+     "fail": 0,
+     "unaccounted": 0,
+     "forecast_fail": 0,
+     "rows_whose_outcome_was_forecast": 48,
+     "horizontal_speed": {
+      "min": 0.6505412263,
+      "median": 0.7155151251,
+      "max": 0.8222863339,
+      "mean": 0.7190653551,
+      "sd": 0.04344792089
+     },
+     "forecast_horizontal_speed": {
+      "min": 0.6511,
+      "median": 0.71995,
+      "max": 0.8257,
+      "mean": 0.7234125,
+      "sd": 0.04409816721
+     },
+     "speed_error": {
+      "rms": 0.006763787434,
+      "largest": 0.02814730729
+     },
+     "fastest_touchdown_mps": 0.8222863339,
+     "rows_within_0_05_mps_of_the_limit": 0,
+     "forecast_touchdown_shift_s": {
+      "min": -0.04606944077,
+      "median": -0.03749713571,
+      "max": -0.0220205386
+     },
+     "speed_change_mps": {
+      "min": -0.02082629775,
+      "median": 0.00375626364,
+      "max": 0.005365883374,
+      "mean": 0.002883838525,
+      "sd": 0.00487612818
+     },
+     "touchdown_shift_s": {
+      "min": -0.025,
+      "median": -0.025,
+      "max": 0.0,
+      "mean": -0.02135416667,
+      "sd": 0.008916848941
+     },
+     "propellant_change_kg": {
+      "min": 0.05835558426,
+      "median": 0.06196483616,
+      "max": 0.1199621247,
+      "mean": 0.06943695205,
+      "sd": 0.01531383425
+     },
+     "throttle_down_shift_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "sd": 0.0
+     },
+     "altitude_rms_from_reference_m": {
+      "with_the_error": {
+       "min": 124.7197264,
+       "median": 176.7531835,
+       "max": 522.7130756,
+       "mean": 224.0332281,
+       "sd": 104.0160063
+      },
+      "without": {
+       "min": 124.7163804,
+       "median": 176.7484393,
+       "max": 522.6990424,
+       "mean": 224.0280951,
+       "sd": 104.0135247
+      }
+     },
+     "first_throttle_down": {
+      "earlier_by_over_5_s": 0,
+      "later_by_over_5_s": 0,
+      "now_in_the_first_second": 0
+     }
+    }
+   }
+  },
+  "lockon_replay": {
+   "runs": 96,
+   "pass": 96,
+   "fail": 0,
+   "unaccounted": 0,
+   "first_run": {
+    "pass": 96,
+    "fail": 0,
+    "unaccounted": 0,
+    "why_unaccounted": {},
+    "runs_with_no_exchange": {
+     "runs": 0,
+     "scored_pass_by_the_runner": 0,
+     "workers": []
+    }
+   },
+   "reflown_rows": 0,
+   "levels": {
+    "altimeter_apollo11_lockon": {
+     "error_m": {
+      "first": 670.56,
+      "zero_from_s": 180.0
+     },
+     "runs": 48,
+     "pass": 48,
+     "fail": 0,
+     "unaccounted": 0,
+     "forecast_fail": 0,
+     "rows_whose_outcome_was_forecast": 48,
+     "horizontal_speed": {
+      "min": 0.6400415554,
+      "median": 0.7272579608,
+      "max": 0.7969510193,
+      "mean": 0.724804273,
+      "sd": 0.0408331255
+     },
+     "forecast_horizontal_speed": {
+      "min": 0.6428,
+      "median": 0.71535,
+      "max": 0.8214,
+      "mean": 0.72005,
+      "sd": 0.04483261541
+     },
+     "speed_error": {
+      "rms": 0.02472644221,
+      "largest": 0.06944302175
+     },
+     "fastest_touchdown_mps": 0.7969510193,
+     "rows_within_0_05_mps_of_the_limit": 0,
+     "forecast_touchdown_shift_s": {
+      "min": -0.02517704262,
+      "median": -0.01380360661,
+      "max": 0.0009549404551
+     },
+     "speed_change_mps": {
+      "min": -0.04432421041,
+      "median": 0.01098734847,
+      "max": 0.07185476541,
+      "mean": 0.008622756378,
+      "sd": 0.02395666002
+     },
+     "touchdown_shift_s": {
+      "min": -0.25,
+      "median": -0.05,
+      "max": 0.2,
+      "mean": -0.02916666667,
+      "sd": 0.1016268379
+     },
+     "propellant_change_kg": {
+      "min": -17.29953535,
+      "median": -5.725675052,
+      "max": 6.571095727,
+      "mean": -6.255808485,
+      "sd": 5.553279467
+     },
+     "throttle_down_shift_s": {
+      "min": -77.0,
+      "median": -0.125,
+      "max": 12.125,
+      "mean": -8.3984375,
+      "sd": 21.56607327
+     },
+     "altitude_rms_from_reference_m": {
+      "with_the_error": {
+       "min": 126.4371153,
+       "median": 331.7096054,
+       "max": 673.9666246,
+       "mean": 327.1048628,
+       "sd": 136.8189348
+      },
+      "without": {
+       "min": 124.7163804,
+       "median": 176.7484393,
+       "max": 522.6990424,
+       "mean": 224.0280951,
+       "sd": 104.0135247
+      }
+     },
+     "first_throttle_down": {
+      "earlier_by_over_5_s": 9,
+      "later_by_over_5_s": 4,
+      "now_in_the_first_second": 5
+     }
+    },
+    "altimeter_apollo11_lockon_late": {
+     "error_m": {
+      "first": 670.56,
+      "zero_from_s": 274.0
+     },
+     "runs": 48,
+     "pass": 48,
+     "fail": 0,
+     "unaccounted": 0,
+     "forecast_fail": 0,
+     "rows_whose_outcome_was_forecast": 48,
+     "horizontal_speed": {
+      "min": 0.4269062355,
+      "median": 0.6815108676,
+      "max": 0.7724303656,
+      "mean": 0.6586595519,
+      "sd": 0.08753829291
+     },
+     "forecast_horizontal_speed": {
+      "min": 0.5692,
+      "median": 0.6887,
+      "max": 0.7889,
+      "mean": 0.6902625,
+      "sd": 0.04893078753
+     },
+     "speed_error": {
+      "rms": 0.08703306963,
+      "largest": 0.2646937645
+     },
+     "fastest_touchdown_mps": 0.7724303656,
+     "rows_within_0_05_mps_of_the_limit": 0,
+     "forecast_touchdown_shift_s": {
+      "min": -0.4931732312,
+      "median": -0.1040131758,
+      "max": 0.01341208536
+     },
+     "speed_change_mps": {
+      "min": -0.3316003881,
+      "median": -0.03056311811,
+      "max": 0.07239498158,
+      "mean": -0.05752196469,
+      "sd": 0.08245279553
+     },
+     "touchdown_shift_s": {
+      "min": -1.75,
+      "median": -0.3125,
+      "max": 0.175,
+      "mean": -0.4161458333,
+      "sd": 0.4446636783
+     },
+     "propellant_change_kg": {
+      "min": -11.40018768,
+      "median": 0.1190051799,
+      "max": 10.35880961,
+      "mean": 0.2193619813,
+      "sd": 4.792393654
+     },
+     "throttle_down_shift_s": {
+      "min": -77.0,
+      "median": -0.1875,
+      "max": 12.125,
+      "mean": -10.28645833,
+      "sd": 22.07952199
+     },
+     "altitude_rms_from_reference_m": {
+      "with_the_error": {
+       "min": 339.7664738,
+       "median": 498.9736628,
+       "max": 796.0183743,
+       "mean": 506.2514169,
+       "sd": 104.6727525
+      },
+      "without": {
+       "min": 124.7163804,
+       "median": 176.7484393,
+       "max": 522.6990424,
+       "mean": 224.0280951,
+       "sd": 104.0135247
+      }
+     },
+     "first_throttle_down": {
+      "earlier_by_over_5_s": 11,
+      "later_by_over_5_s": 3,
+      "now_in_the_first_second": 5
+     }
+    }
+   }
+  },
+  "spec_noise": {
+   "runs": 192,
+   "pass": 192,
+   "fail": 0,
+   "unaccounted": 0,
+   "first_run": {
+    "pass": 183,
+    "fail": 0,
+    "unaccounted": 9,
+    "why_unaccounted": {
+     "udp_exchanges": 9
+    },
+    "runs_with_no_exchange": {
+     "runs": 9,
+     "scored_pass_by_the_runner": 0,
+     "workers": [
+      0
+     ]
+    }
+   },
+   "reflown_rows": 9,
+   "descents": 48,
+   "noise_draws_per_descent": 4,
+   "sigma_m": {
+    "at_2.4_m": 0.4873992,
+    "at_10.0_m": 0.5228658667,
+    "at_40.0_m": 0.6628658667,
+    "at_100.0_m": 0.9428658667
+   },
+   "failure_rate_upper_bound_95": 0.01548167962,
+   "failure_rate_upper_bound_95_by_descent": 0.06050340935,
+   "forecast_fail": 0,
+   "rows_whose_outcome_was_forecast": 192,
+   "horizontal_speed": {
+    "min": 0.4877579417,
+    "median": 0.7238596545,
+    "max": 0.9809023875,
+    "mean": 0.7294347263,
+    "sd": 0.109084519
+   },
+   "forecast_horizontal_speed": {
+    "min": 0.4494,
+    "median": 0.72475,
+    "max": 0.9891,
+    "mean": 0.7259598958,
+    "sd": 0.1095655638
+   },
+   "speed_error": {
+    "rms": 0.01810488361,
+    "largest": 0.05663432463
+   },
+   "fastest_touchdown_mps": 0.9809023875,
+   "rows_within_0_05_mps_of_the_limit": 2,
+   "forecast_touchdown_shift_s": {
+    "min": -0.6945434817,
+    "median": -0.05268793978,
+    "max": 0.7040373883
+   },
+   "speed_change_mps": {
+    "min": -0.2383123155,
+    "median": 0.01546250203,
+    "max": 0.2298231064,
+    "mean": 0.01325320977,
+    "sd": 0.09961021542
+   },
+   "touchdown_shift_s": {
+    "min": -0.675,
+    "median": -0.05,
+    "max": 0.65,
+    "mean": -0.048828125,
+    "sd": 0.2559026865
+   },
+   "propellant_change_kg": {
+    "min": -2.533798116,
+    "median": 0.1506238859,
+    "max": 2.677663595,
+    "mean": 0.1825687247,
+    "sd": 1.012914788
+   },
+   "throttle_down_shift_s": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "sd": 0.0
+   },
+   "altitude_rms_from_reference_m": {
+    "with_the_error": {
+     "min": 124.656648,
+     "median": 176.7576562,
+     "max": 523.0364622,
+     "mean": 224.0384696,
+     "sd": 103.1917077
+    },
+    "without": {
+     "min": 124.7163804,
+     "median": 176.7484393,
+     "max": 522.6990424,
+     "mean": 224.0280951,
+     "sd": 103.1934316
+    }
+   },
+   "first_throttle_down": {
+    "earlier_by_over_5_s": 0,
+    "later_by_over_5_s": 0,
+    "now_in_the_first_second": 0
+   }
+  },
+  "constant_error_of_the_same_size": {
+   "campaign": "fourteenth",
+   "error_sd_m": 0.5,
+   "runs": 600,
+   "fail": 65,
+   "failure_share": 0.1083333333,
+   "failure_rate_at_least_95": 0.08809779036
+  }
+ },
+ "persistence": {
+  "runs": 960,
+  "pass": 909,
+  "fail": 51,
+  "unaccounted": 0,
+  "first_run": {
+   "pass": 909,
+   "fail": 51,
+   "unaccounted": 0,
+   "why_unaccounted": {},
+   "runs_with_no_exchange": {
+    "runs": 0,
+    "scored_pass_by_the_runner": 0,
+    "workers": []
+   }
+  },
+  "reflown_rows": 0,
+  "descents": 48,
+  "noise_draws_per_descent": 4,
+  "error_sd_m": 0.5,
+  "reading_every_s": 2.0,
+  "rows_whose_outcome_was_forecast": 956,
+  "failures_too_fast_horizontally": 51,
+  "failures_on_any_other_limit": 0,
+  "runs_whose_noise_settings_differ_from_the_plan": 0,
+  "largest_difference_between_planned_and_applied_error_m": 0.0,
+  "failure_rate_upper_bound_95_by_descent_when_none_fails": 0.06050340935,
+  "forecast_constant_level_from_the_flown_sweep": 22,
+  "model_check_on_the_flown_constant_sweep": 1004,
+  "levels": [
+   {
+    "altimeter_noise_tau_s": 0.0,
+    "per_reading_persistence": 0.0,
+    "runs": 192,
+    "pass": 192,
+    "fail": 0,
+    "unaccounted": 0,
+    "forecast_fail": 0,
+    "rows_whose_outcome_was_forecast": 192,
+    "speed_error": {
+     "rms": 0.01667844594,
+     "largest": 0.04166608895
+    },
+    "failure_rate_95": {
+     "at_least": 0.0,
+     "at_most": 0.01548167962
+    },
+    "descents_with_a_failure": 0,
+    "fail_here_but_land_with_the_constant": 0,
+    "land_here_but_fail_with_the_constant": 22,
+    "horizontal_speed": {
+     "min": 0.4646970022,
+     "median": 0.7196379165,
+     "max": 0.9798646297,
+     "mean": 0.7222654728,
+     "sd": 0.1003443672
+    },
+    "fastest_touchdown_mps": 0.9798646297,
+    "touchdown_shift_s": {
+     "min": -0.575,
+     "median": -0.025,
+     "max": 0.45,
+     "mean": -0.03294270833,
+     "sd": 0.2092715159
+    }
+   },
+   {
+    "altimeter_noise_tau_s": 6.0,
+    "per_reading_persistence": 0.7165313106,
+    "runs": 192,
+    "pass": 191,
+    "fail": 1,
+    "unaccounted": 0,
+    "forecast_fail": 3,
+    "rows_whose_outcome_was_forecast": 190,
+    "speed_error": {
+     "rms": 0.01786351156,
+     "largest": 0.05283809523
+    },
+    "failure_rate_95": {
+     "at_least": 0.0002671168929,
+     "at_most": 0.02446803967
+    },
+    "descents_with_a_failure": 1,
+    "fail_here_but_land_with_the_constant": 1,
+    "land_here_but_fail_with_the_constant": 22,
+    "horizontal_speed": {
+     "min": 0.2950172725,
+     "median": 0.7239226741,
+     "max": 1.029619308,
+     "mean": 0.7158677088,
+     "sd": 0.1361299319
+    },
+    "fastest_touchdown_mps": 1.029619308,
+    "touchdown_shift_s": {
+     "min": -1.125,
+     "median": -0.05,
+     "max": 1.075,
+     "mean": -0.034765625,
+     "sd": 0.4777363424
+    }
+   },
+   {
+    "altimeter_noise_tau_s": 20.0,
+    "per_reading_persistence": 0.904837418,
+    "runs": 192,
+    "pass": 180,
+    "fail": 12,
+    "unaccounted": 0,
+    "forecast_fail": 12,
+    "rows_whose_outcome_was_forecast": 192,
+    "speed_error": {
+     "rms": 0.01889383898,
+     "largest": 0.05670528534
+    },
+    "failure_rate_95": {
+     "at_least": 0.03645578029,
+     "at_most": 0.09929771751
+    },
+    "descents_with_a_failure": 11,
+    "fail_here_but_land_with_the_constant": 12,
+    "land_here_but_fail_with_the_constant": 22,
+    "horizontal_speed": {
+     "min": 0.2399200751,
+     "median": 0.7386701359,
+     "max": 1.152188424,
+     "mean": 0.7147609871,
+     "sd": 0.1840530211
+    },
+    "fastest_touchdown_mps": 1.152188424,
+    "touchdown_shift_s": {
+     "min": -2.2,
+     "median": -0.025,
+     "max": 1.825,
+     "mean": -0.037109375,
+     "sd": 0.7576614638
+    }
+   },
+   {
+    "altimeter_noise_tau_s": 60.0,
+    "per_reading_persistence": 0.9672161005,
+    "runs": 192,
+    "pass": 176,
+    "fail": 16,
+    "unaccounted": 0,
+    "forecast_fail": 16,
+    "rows_whose_outcome_was_forecast": 190,
+    "speed_error": {
+     "rms": 0.01787293271,
+     "largest": 0.05522519146
+    },
+    "failure_rate_95": {
+     "at_least": 0.05296805792,
+     "at_most": 0.1238183241
+    },
+    "descents_with_a_failure": 12,
+    "fail_here_but_land_with_the_constant": 16,
+    "land_here_but_fail_with_the_constant": 22,
+    "horizontal_speed": {
+     "min": 0.2229312034,
+     "median": 0.721686123,
+     "max": 1.222375517,
+     "mean": 0.7180388679,
+     "sd": 0.2056801549
+    },
+    "fastest_touchdown_mps": 1.222375517,
+    "touchdown_shift_s": {
+     "min": -2.675,
+     "median": -0.025,
+     "max": 2.275,
+     "mean": -0.05598958333,
+     "sd": 0.9263785878
+    }
+   },
+   {
+    "altimeter_noise_tau_s": "inf",
+    "per_reading_persistence": 1.0,
+    "runs": 192,
+    "pass": 170,
+    "fail": 22,
+    "unaccounted": 0,
+    "forecast_fail": 22,
+    "rows_whose_outcome_was_forecast": 192,
+    "speed_error": {
+     "rms": 0.008916663247,
+     "largest": 0.04529314877
+    },
+    "failure_rate_95": {
+     "at_least": 0.0788587757,
+     "at_most": 0.1595621886
+    },
+    "descents_with_a_failure": 19,
+    "fail_here_but_land_with_the_constant": 0,
+    "land_here_but_fail_with_the_constant": 0,
+    "horizontal_speed": {
+     "min": 0.08739314877,
+     "median": 0.7156808815,
+     "max": 1.211692594,
+     "mean": 0.7083261975,
+     "sd": 0.2259688014
+    },
+    "fastest_touchdown_mps": 1.211692594,
+    "touchdown_shift_s": {
+     "min": -3.15,
+     "median": 0.0875,
+     "max": 2.975,
+     "mean": -0.01536458333,
+     "sd": 1.138603729
+    }
+   }
+  ],
+  "workers": 12,
+  "wall_minutes": 32.70046667
+ },
  "inventory": {
   "records": [
    {
@@ -5546,6 +6471,17 @@
     "plan_sha256": "7dc2850dd2594ae4"
    },
    {
+    "record": "lockon_replay",
+    "runs": 96,
+    "rows_with_a_result": 96,
+    "pass": 96,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "9999f7345339080b"
+   },
+   {
     "record": "nominal",
     "runs": 1,
     "rows_with_a_result": 1,
@@ -5555,6 +6491,50 @@
     "runs_with_a_timed_out_exchange": 0,
     "workers": 1,
     "plan_sha256": "5c5997ee5c2bacac"
+   },
+   {
+    "record": "persistence",
+    "runs": 960,
+    "rows_with_a_result": 960,
+    "pass": 909,
+    "fail": 51,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "3378e5aa1ec890c9"
+   },
+   {
+    "record": "radar_replay/repairs/01",
+    "runs": 2,
+    "rows_with_a_result": 2,
+    "pass": 1,
+    "fail": 0,
+    "unaccounted": 1,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 2,
+    "plan_sha256": "e1cebe50f38c0702"
+   },
+   {
+    "record": "radar_replay/repairs/02",
+    "runs": 6,
+    "rows_with_a_result": 6,
+    "pass": 6,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 2,
+    "plan_sha256": "6cb2f1accce6e18d"
+   },
+   {
+    "record": "radar_replay",
+    "runs": 96,
+    "rows_with_a_result": 96,
+    "pass": 89,
+    "fail": 0,
+    "unaccounted": 7,
+    "runs_with_a_timed_out_exchange": 2,
+    "workers": 12,
+    "plan_sha256": "f18fc8abda06af52"
    },
    {
     "record": "replay_24hz",
@@ -5612,6 +6592,28 @@
     "plan_sha256": "c0c9645e4fa3b48e"
    },
    {
+    "record": "spec_noise/repairs/01",
+    "runs": 9,
+    "rows_with_a_result": 9,
+    "pass": 9,
+    "fail": 0,
+    "unaccounted": 0,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 2,
+    "plan_sha256": "a485297273fe68b2"
+   },
+   {
+    "record": "spec_noise",
+    "runs": 192,
+    "rows_with_a_result": 192,
+    "pass": 183,
+    "fail": 0,
+    "unaccounted": 9,
+    "runs_with_a_timed_out_exchange": 0,
+    "workers": 12,
+    "plan_sha256": "63806929bb1880f6"
+   },
+   {
     "record": "stock",
     "runs": 30,
     "rows_with_a_result": 30,
@@ -5656,9 +6658,9 @@
     "plan_sha256": "f62dd842373337a5"
    }
   ],
-  "campaigns": 29,
-  "descents_flown": 9750,
-  "flown_at_12_workers": 9117,
-  "timed_out_at_12_workers": 2
+  "campaigns": 33,
+  "descents_flown": 11111,
+  "flown_at_12_workers": 10461,
+  "timed_out_at_12_workers": 4
  }
 }

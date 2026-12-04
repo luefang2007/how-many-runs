@@ -8,7 +8,9 @@ denominator. Every planned row ends in exactly one of three states:
     fail          a valid run that did not
     unaccounted   no row, a row the runner or the scorer marked invalid, or a run in
                   which the test rig itself misbehaved (here: a guidance exchange that
-                  timed out, after which the sim silently reuses a stale command)
+                  timed out, after which the sim silently reuses a stale command, or a
+                  run that never exchanged with its flight software at all and flew
+                  with no guidance)
 
 An unaccounted run is never dropped. For a lower bound on the pass rate it counts as
 a failure; for a refutation it counts as a pass. Re-running the same plan row and
@@ -43,6 +45,10 @@ _BOOKKEEPING = {
 
 #: A run is unaccounted if any of these columns is present and not zero.
 RIG_FAULT_COLUMNS = ("udp_timeouts",)
+#: ... or if any of these is present and zero. A sim that cannot open its guidance
+#: socket logs the error, flies on with no flight software, and is scored like any
+#: other flight; its count of exchanges is the only trace in the result row.
+RIG_LIVENESS_COLUMNS = ("udp_exchanges",)
 
 
 def sha256(path: str | Path) -> str:
@@ -136,6 +142,9 @@ def classify(row: dict[str, str] | None) -> tuple[str, str]:
         return UNACCOUNTED, "marked invalid"
     for column in RIG_FAULT_COLUMNS:
         if column in row and _number(row[column]) != 0.0:
+            return UNACCOUNTED, f"{column} = {row[column]}"
+    for column in RIG_LIVENESS_COLUMNS:
+        if column in row and _number(row[column]) == 0.0:
             return UNACCOUNTED, f"{column} = {row[column]}"
     return (PASS, "") if _true(row.get("passed")) else (FAIL, "")
 

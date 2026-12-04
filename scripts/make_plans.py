@@ -144,6 +144,52 @@ REGISTRY: dict[str, dict] = {
         "scheme": "iid", "seed": 2026120209, "design": "stock", "n": 600,
         "also": {"altimeter_bias_m": {"normal_sd": 0.5}},
     },  # fmt: skip
+    # Declared on 3 December 2026, after the campaigns above, to ground the altimeter
+    # error in Apollo 11's own landing-radar record (analysis/landing_radar.py). Both fly
+    # the 48 descents of the replay plan (same seed, same draws), so results/terminal
+    # holds their traces without an error, and both start at P66 (t = 329 s).
+    #
+    # The record's own errors, replayed: the radar's readings minus the closest
+    # descent that never climbs, as the radar gave them and as the flight program's
+    # weighting carried them (apollo/data/altimeter_apollo11_*.csv).
+    "radar_replay": {
+        "scheme": "crossed", "seed": 2026120201, "design": "stock", "n": 48,
+        "variable": "altimeter_profile", "carried_in": "meta",
+        "levels": ["altimeter_apollo11_radar", "altimeter_apollo11_computer"],
+    },  # fmt: skip
+    # A radar that meets its specification reading by reading: every 2 s from P66 on, a
+    # fresh normal error with the specified standard deviation at the true altitude.
+    # The other extreme from fourteenth's constant error. Four noise draws per descent;
+    # the noise seeds are drawn after the descents, so the descents are the replay's.
+    "spec_noise": {
+        "scheme": "noise", "seed": 2026120201, "design": "stock", "n": 48, "draws": 4,
+        "fixed": {"altimeter_noise_from_s": 329.0, "altimeter_noise_every_s": 2.0},
+    },  # fmt: skip
+    # Declared later the same day, after radar_replay and spec_noise had been flown:
+    # the largest altitude error Apollo 11 flew with. At lock-on the flight program's
+    # altitude was 2,200 ft too high; the radar removed it from 102:38:45 on. Flown as
+    # it happened, and as late as the mission rules allowed (updates begun at 10,000 ft).
+    "lockon_replay": {
+        "scheme": "crossed", "seed": 2026120201, "design": "stock", "n": 48,
+        "variable": "altimeter_profile", "carried_in": "meta",
+        "levels": ["altimeter_apollo11_lockon", "altimeter_apollo11_lockon_late"],
+    },  # fmt: skip
+    # Declared on 3 December 2026, after the campaigns above had been flown and read and
+    # after two outside reviews asked whether spec_noise's 0 of 192 and fourteenth's 65
+    # of 600 differ because of how long the error lasts or because the two campaigns
+    # differ in other ways (descents, size of the error, when it starts). One law for
+    # the error: normal with a standard deviation of 0.5 m, a new reading every 2 s from
+    # the start, on the 48 descents of the replay plan, 4 draws each. Only how long a
+    # reading's error lasts changes: each draw is a first-order Gauss-Markov process with
+    # correlation time 0 (new at every reading), 6, 20 or 60 s, or infinite (one constant
+    # for the whole descent, fourteenth's law). A descent's four noise sequences are the
+    # same at every level and come from a seed of their own.
+    "persistence": {
+        "scheme": "noise", "seed": 2026120201, "noise_seed": 2026120301, "design": "stock",
+        "n": 48, "draws": 4, "variable": "altimeter_noise_tau_s",
+        "levels": [0.0, 6.0, 20.0, 60.0, float("inf")],
+        "fixed": {"altimeter_noise_from_s": 0.0, "altimeter_noise_every_s": 2.0, "altimeter_noise_sd_m": 0.5},
+    },  # fmt: skip
 }
 
 
@@ -187,8 +233,29 @@ def build(name: str, target: Path) -> str:
                 design.append(dict(base) if in_meta else {**base, entry["variable"]: float(level)})
                 row = {"level": level_index, "flight": flight_index}
                 if in_meta:
-                    row[entry["variable"]] = repr(float(level))
+                    row[entry["variable"]] = level if isinstance(level, str) else repr(float(level))
                 meta.append(row)
+    elif entry["scheme"] == "noise":
+        # The crossed scheme's descents, each flown `draws` times with its own seed for
+        # the harness's noise (apollo/main.py). The seeds come after the descents in the
+        # same stream, or from `noise_seed`. With `levels`, every level flies the same
+        # descents with the same seeds, and only the named setting changes.
+        base = plans.load_design(CAMPAIGNS / "designs.toml", entry["design"])
+        flights = plans.iid(population.variables(), entry["n"], rng)
+        seeder = np.random.default_rng(entry["noise_seed"]) if "noise_seed" in entry else rng
+        seeds = seeder.integers(1, 2**31 - 1, size=(entry["draws"], entry["n"]))
+        draws, design, meta = [], [], []
+        for level_index, level in enumerate(entry.get("levels", [None])):
+            for draw_index in range(entry["draws"]):
+                for flight_index, flight in enumerate(flights):
+                    draws.append(flight)
+                    design.append(dict(base))
+                    row = {"draw": draw_index, "flight": flight_index,
+                           "altimeter_noise_seed": str(int(seeds[draw_index, flight_index]))}
+                    if level is not None:
+                        row.update({"level": level_index, entry["variable"]: repr(float(level))})
+                    row.update({name: repr(float(value)) for name, value in entry["fixed"].items()})
+                    meta.append(row)  # fmt: skip
     elif entry["scheme"] == "lhs_replicates":
         # Independent hypercubes over the ranges of upstream's spec; nothing is fixed.
         spec = tomllib.loads((CAMPAIGNS / entry["spec"] / "spec.toml").read_text(encoding="utf-8"))

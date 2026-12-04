@@ -13,7 +13,9 @@ This repository contains files from other works.
      apollo/schematic.py
      apollo/rcs_geometry.py
      apollo/controller/            (the flight software, Rust)
-     apollo/data/                  (the Apollo 11 descent record used by the example)
+     apollo/data/                  (the Apollo 11 descent record used by the example;
+                                   the altimeter_apollo11_*.csv files beside it are
+                                   added, written by analysis/landing_radar.py)
      apollo/hooks/mc_metrics.py
      apollo/upstream_main.py       (examples/apollo-lander/main.py, kept for comparison)
      campaigns/stock/spec.toml     (examples/apollo-lander/spec.toml)
@@ -22,8 +24,10 @@ This repository contains files from other works.
      apollo/main.py                examples/apollo-lander/main.py with extra result
                                    fields, an optional trajectory trace, an optional
                                    telemetry-rate setting and an optional altimeter
-                                   error (a plan column; absent in every campaign but
-                                   the two that test it). The header of the file lists
+                                   error (a constant, a replayed profile, or noise
+                                   that is new at every reading or lasts, set by plan
+                                   columns that only the seven altimeter campaigns
+                                   have). The header of the file lists
                                    the changes. The plant, the flight software and the
                                    soft-landing criterion are not changed.
      campaigns/*.toml, campaigns/*/campaign.toml, campaigns/*/traced.toml
