@@ -1195,15 +1195,17 @@ can help either verdict.
 
 ## 9. Notes for Elodin
 
-Found along the way, in case they are useful. Note 1 has a pull request,
-[elodin-sys/elodin#1030](https://github.com/elodin-sys/elodin/pull/1030). Notes 2 to 10
-are filed as issues: notes 2 and 10 as
+Found along the way, in case they are useful. Notes 1 and 11 have pull requests,
+[elodin-sys/elodin#1030](https://github.com/elodin-sys/elodin/pull/1030) and
+[#1057](https://github.com/elodin-sys/elodin/pull/1057), flown as arm PR of
+[`experiments/eagle_inertia`](experiments/eagle_inertia/README.md#arm-pr-the-change-proposed-upstream).
+Notes 2 to 10 are filed as issues: notes 2 and 10 as
 [elodin-sys/elodin#1036](https://github.com/elodin-sys/elodin/issues/1036), note 3 as
 [#1037](https://github.com/elodin-sys/elodin/issues/1037), notes 4 and 5 as
 [#1038](https://github.com/elodin-sys/elodin/issues/1038), note 8 as
 [#1039](https://github.com/elodin-sys/elodin/issues/1039), and notes 6, 7 and 9 as
-[#1040](https://github.com/elodin-sys/elodin/issues/1040). Notes 11 and 12, from section
-7, are not filed; section 7 also gives note 8 its cause.
+[#1040](https://github.com/elodin-sys/elodin/issues/1040). Note 12, from section 7, is
+not filed; section 7 also gives note 8 its cause.
 
 1. **`hooks/report.py` drops failed runs from its denominator.** On the stock
    campaign, 23 landings in 30 runs, it prints `runs completed: 23/30`,

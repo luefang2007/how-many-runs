@@ -156,8 +156,9 @@ were given Unix line endings, and the long traces were gzipped. Nothing else was
 
 ## Arm PR: the change proposed upstream
 
-`sim_pr.py` is the `sim.py` of branch `fix/apollo-lander-eagle-inertia` of
-`luefang2007/elodin`, main at 40be345 plus this change: Eagle's moments of inertia per
+`sim_pr.py` is the `sim.py` of
+[elodin-sys/elodin#1057](https://github.com/elodin-sys/elodin/pull/1057) (branch
+`fix/apollo-lander-eagle-inertia` of `luefang2007/elodin`), main at 40be345 plus this change: Eagle's moments of inertia per
 kilogram at landing (Table A-I: 21,970, 18,530 and 17,059 kg·m² about the sim's x, y
 and z, at 7,327 kg), times the mass, with the gains as shipped. Arm A matched Eagle at
 the sim's nominal touchdown mass instead, 7,374 kg, so this arm's inertia is A's times
