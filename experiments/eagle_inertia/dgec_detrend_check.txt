@@ -1,0 +1,7 @@
+# 2026-12-07T20:38:20-05:00, before DGEC flew: the swing rule's ring on v_x minus each flight's median v_x from 440 s to contact (detrended), against the raw ring, on the flown arms
+A       raw {'pairs': 96, 'period_s': 34.5, 'ratio': 0.402, 'zeta': 0.279} | detrended {'pairs': 96, 'period_s': 34.5, 'ratio': 0.58, 'zeta': 0.171} | vx med 440 +0.2694
+W1.611  raw {'pairs': 144, 'period_s': 25.5, 'ratio': 0.405, 'zeta': 0.276} | detrended {'pairs': 144, 'period_s': 25.5, 'ratio': 0.456, 'zeta': 0.242} | vx med 440 -0.0620
+W2.5    raw {'pairs': 192, 'period_s': 20.8, 'ratio': 0.205, 'zeta': 0.451} | detrended {'pairs': 192, 'period_s': 20.8, 'ratio': 0.203, 'zeta': 0.453} | vx med 440 +0.0001
+D       raw {'pairs': 277, 'period_s': 12.0, 'ratio': 0.994, 'zeta': 0.002} | detrended {'pairs': 278, 'period_s': 12.0, 'ratio': 1.046, 'zeta': -0.014} | vx med 440 +0.0041
+DG      raw {'pairs': 657, 'period_s': 2.5, 'ratio': 0.817, 'zeta': 0.064} | detrended {'pairs': 760, 'period_s': 2.2, 'ratio': 0.831, 'zeta': 0.059} | vx med 440 -0.0001
+DGE     raw {'pairs': 70, 'period_s': 8.5, 'ratio': 1.292, 'zeta': -0.081} | detrended {'pairs': 394, 'period_s': 5.2, 'ratio': 0.878, 'zeta': 0.041} | vx med 440 +0.0053

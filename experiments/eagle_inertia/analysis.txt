@@ -1,0 +1,12 @@
+base +0m fail 0 h med/min/max 0.712 0.646 0.819 t_td 465.68 rcs left 223.8 timeouts 0.0
+base +1m fail 48 h med/min/max 1.095 1.055 1.183 t_td 463.47 rcs left 223.9 timeouts 0.0
+base ring: runs 48 with>=2 peaks 0 period med None zeta med None example peaks [[2.01], [2.02], [2.02]]
+A +0m fail 0 h med/min/max 0.322 0.311 0.333 t_td 463.39 rcs left 241.6 timeouts 0.0
+A +1m fail 0 h med/min/max 0.348 0.346 0.351 t_td 461.37 rcs left 241.6 timeouts 0.0
+A ring: runs 48 with>=2 peaks 0 period med None zeta med None example peaks [[0.87], [0.88], [0.88]]
+B +0m fail 0 h med/min/max 0.71 0.646 0.819 t_td 465.69 rcs left 239.8 timeouts 0.0
+B +1m fail 48 h med/min/max 1.095 1.056 1.185 t_td 463.48 rcs left 239.8 timeouts 0.0
+B ring: runs 48 with>=2 peaks 0 period med None zeta med None example peaks [[2.02], [2.03], [2.03]]
+base speed peaks (t,m/s) run0 [(427, 2.93), (444, 2.02), (460, 1.35)] | peak spacing med 16.6 | successive peak ratio med 0.68 | vx zero crossings med 3.0
+A speed peaks (t,m/s) run0 [(427, 2.16), (444, 0.87), (461, 0.35)] | peak spacing med 17.2 | successive peak ratio med 0.4 | vx zero crossings med 3.0
+B speed peaks (t,m/s) run0 [(427, 2.93), (444, 2.02), (460, 1.36)] | peak spacing med 16.6 | successive peak ratio med 0.68 | vx zero crossings med 3.0

@@ -1,0 +1,312 @@
+start Mon Dec  7 03:32:13 EST 2026
+arm base start Mon Dec  7 03:32:14 EST 2026
+scripts/run_campaign.sh: line 30: elodin: command not found
+results/ei_base/traces.csv: 0 rows
+arm base done Mon Dec  7 03:32:15 EST 2026
+arm A start Mon Dec  7 03:32:15 EST 2026
+scripts/run_campaign.sh: line 30: elodin: command not found
+results/ei_A/traces.csv: 0 rows
+arm A done Mon Dec  7 03:32:15 EST 2026
+arm B start Mon Dec  7 03:32:15 EST 2026
+scripts/run_campaign.sh: line 30: elodin: command not found
+results/ei_B/traces.csv: 0 rows
+arm B done Mon Dec  7 03:32:15 EST 2026
+all done Mon Dec  7 03:32:15 EST 2026
+--- rerun with PATH fix ---
+start Mon Dec  7 03:32:26 EST 2026
+arm base start Mon Dec  7 03:32:27 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.04s
+starting monte-carlo campaign: runs=96 workers=12 (--workers) out_dir=out/ei_base
+[ok] run_0000048 worker=0 wall_ms=16155 log=out/ei_base/runs/run_0000048/logs
+[ok] run_0000049 worker=1 wall_ms=17265 log=out/ei_base/runs/run_0000049/logs
+[ok] run_0000050 worker=4 wall_ms=17887 log=out/ei_base/runs/run_0000050/logs
+[ok] run_0000051 worker=9 wall_ms=16768 log=out/ei_base/runs/run_0000051/logs
+[ok] run_0000054 worker=2 wall_ms=17139 log=out/ei_base/runs/run_0000054/logs
+[ok] run_0000053 worker=3 wall_ms=17576 log=out/ei_base/runs/run_0000053/logs
+[ok] run_0000052 worker=6 wall_ms=19513 log=out/ei_base/runs/run_0000052/logs
+[ok] run_0000055 worker=11 wall_ms=17883 log=out/ei_base/runs/run_0000055/logs
+[ok] run_0000056 worker=5 wall_ms=17483 log=out/ei_base/runs/run_0000056/logs
+[ok] run_0000057 worker=8 wall_ms=18289 log=out/ei_base/runs/run_0000057/logs
+[ok] run_0000058 worker=7 wall_ms=18094 log=out/ei_base/runs/run_0000058/logs
+[ok] run_0000059 worker=10 wall_ms=17319 log=out/ei_base/runs/run_0000059/logs
+[ok] run_0000060 worker=0 wall_ms=16182 log=out/ei_base/runs/run_0000060/logs
+[ok] run_0000061 worker=1 wall_ms=15401 log=out/ei_base/runs/run_0000061/logs
+[ok] run_0000062 worker=4 wall_ms=15129 log=out/ei_base/runs/run_0000062/logs
+[ok] run_0000063 worker=9 wall_ms=15297 log=out/ei_base/runs/run_0000063/logs
+[ok] run_0000065 worker=3 wall_ms=14582 log=out/ei_base/runs/run_0000065/logs
+[ok] run_0000064 worker=2 wall_ms=15763 log=out/ei_base/runs/run_0000064/logs
+[ok] run_0000066 worker=6 wall_ms=16353 log=out/ei_base/runs/run_0000066/logs
+[ok] run_0000068 worker=5 wall_ms=15398 log=out/ei_base/runs/run_0000068/logs
+[ok] run_0000067 worker=11 wall_ms=16682 log=out/ei_base/runs/run_0000067/logs
+[ok] run_0000070 worker=7 wall_ms=16052 log=out/ei_base/runs/run_0000070/logs
+[ok] run_0000069 worker=8 wall_ms=17389 log=out/ei_base/runs/run_0000069/logs
+[ok] run_0000071 worker=10 wall_ms=16510 log=out/ei_base/runs/run_0000071/logs
+[ok] run_0000072 worker=0 wall_ms=17601 log=out/ei_base/runs/run_0000072/logs
+[ok] run_0000073 worker=1 wall_ms=17418 log=out/ei_base/runs/run_0000073/logs
+[ok] run_0000074 worker=4 wall_ms=18110 log=out/ei_base/runs/run_0000074/logs
+[ok] run_0000075 worker=9 wall_ms=18330 log=out/ei_base/runs/run_0000075/logs
+[ok] run_0000077 worker=2 wall_ms=18337 log=out/ei_base/runs/run_0000077/logs
+[ok] run_0000076 worker=3 wall_ms=20245 log=out/ei_base/runs/run_0000076/logs
+[ok] run_0000079 worker=5 wall_ms=17076 log=out/ei_base/runs/run_0000079/logs
+[ok] run_0000078 worker=6 wall_ms=19166 log=out/ei_base/runs/run_0000078/logs
+[ok] run_0000080 worker=11 wall_ms=20062 log=out/ei_base/runs/run_0000080/logs
+[ok] run_0000082 worker=8 wall_ms=17765 log=out/ei_base/runs/run_0000082/logs
+[ok] run_0000081 worker=7 wall_ms=21878 log=out/ei_base/runs/run_0000081/logs
+[ok] run_0000083 worker=10 wall_ms=22404 log=out/ei_base/runs/run_0000083/logs
+[ok] run_0000084 worker=0 wall_ms=19343 log=out/ei_base/runs/run_0000084/logs
+[ok] run_0000085 worker=1 wall_ms=21431 log=out/ei_base/runs/run_0000085/logs
+[ok] run_0000086 worker=4 wall_ms=23222 log=out/ei_base/runs/run_0000086/logs
+[ok] run_0000087 worker=9 wall_ms=22954 log=out/ei_base/runs/run_0000087/logs
+[ok] run_0000088 worker=2 wall_ms=22343 log=out/ei_base/runs/run_0000088/logs
+[ok] run_0000089 worker=3 wall_ms=22094 log=out/ei_base/runs/run_0000089/logs
+[ok] run_0000090 worker=5 wall_ms=21689 log=out/ei_base/runs/run_0000090/logs
+[ok] run_0000091 worker=6 wall_ms=20186 log=out/ei_base/runs/run_0000091/logs
+[ok] run_0000092 worker=11 wall_ms=19280 log=out/ei_base/runs/run_0000092/logs
+[ok] run_0000093 worker=8 wall_ms=18373 log=out/ei_base/runs/run_0000093/logs
+[ok] run_0000094 worker=7 wall_ms=14776 log=out/ei_base/runs/run_0000094/logs
+[ok] run_0000095 worker=10 wall_ms=14284 log=out/ei_base/runs/run_0000095/logs
+──── elodin monte-carlo campaign summary ────
+  runs:              48 ok / 48 failed / 0 invalid / 0 degraded / 0 skipped / 96 total
+  workers:           12
+  wall time:         183.475 s
+  avg run wall:      19.268 s
+  parallel eff.:     84.0%
+  disk allocated:    135782400 bytes
+  cpu avg/peak:      52.2% / 94.3%
+  load/ctx-switch:   peak load1=14.56 peak ctxt/s=66433
+  concurrency:       mean=10.3 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         8        1  14284.0 ms
+         9        3  17476.3 ms
+        10       25  19267.9 ms
+        11       67  19423.3 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m         96     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m         96     3.3270   390.7616  1052.9149  1111.1528
+    fuel_remaining_kg        96   137.6625   320.2415   466.2152   506.0384
+    horizontal_speed_mps     96     0.6464     0.9088     1.1430     1.1832
+    pitch_rmse_deg           96     9.5529    10.7802    11.4761    11.9089
+    post_step_calls          96 18531.0000 18584.3333 18635.0000 18640.0000
+    prop_used_kg             96  3557.5378  3664.6145  3751.0987  3762.7968
+    rcs_fuel_remaining_kg     96   155.6712   229.6887   284.3060   293.3634
+    t_throttle_down_s        96     0.0417    72.0664   116.4167   119.9167
+    t_touchdown_s            96   463.2667   464.6000   465.8667   465.9917
+    td_x_m                   96 -1111.1425  -174.0680   582.8772  1012.7589
+    td_y_m                   96    -8.8550     1.6167    12.5966    25.5025
+    tick_stride              96     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps      96     0.4317     0.4538     0.4733     0.4740
+    traj_rmse_m              96   124.7164   224.1600   433.9267   522.9059
+    udp_exchanges            96  3706.0000  3716.8750  3727.0000  3728.0000
+    udp_timeouts             96     0.0000     0.0000     0.0000     0.0000
+    upright_dot              96     0.9916     0.9942     0.9967     0.9969
+
+  per-run phase attribution (avg / p95):
+    python import    3748.4 ms    6347.9 ms
+    compile          1553.7 ms    2398.8 ms
+    loop            13257.0 ms   18657.3 ms
+    teardown         1080.3 ms    1583.0 ms
+    process exit     1075.1 ms    1571.8 ms
+
+──── elodin campaign simulation summary (96 runs) ────
+  aggregate sim wall: 1152.878 s
+  simulation cycles:  1,886,112    mean cycle: 608.9 µs  (effective 1636 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step              102 ns     127 ns     7.1 ms
+    read (db → world)     3.5 µs     7.4 µs    23.0 ms
+    tick function        97.3 µs   233.8 µs    64.7 ms
+    commit world         39.5 µs   115.2 µs    73.1 ms
+    wait_for_write         91 ns     147 ns     9.6 ms
+    post_step           464.8 µs     2.0 ms   149.4 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=48 failed=48 invalid=0 degraded=0 skipped=0
+record: results/ei_base (96 rows)
+results/ei_base/traces.csv: 86112 rows
+arm base done Mon Dec  7 03:35:49 EST 2026
+arm A start Mon Dec  7 03:35:49 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.00s
+starting monte-carlo campaign: runs=96 workers=12 (--workers) out_dir=out/ei_A
+──── elodin monte-carlo campaign summary ────
+  runs:              96 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 96 total
+  workers:           12
+  wall time:         193.376 s
+  avg run wall:      20.222 s
+  parallel eff.:     83.7%
+  disk allocated:    136155136 bytes
+  cpu avg/peak:      50.9% / 90.3%
+  load/ctx-switch:   peak load1=14.89 peak ctxt/s=61745
+  concurrency:       mean=10.3 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         8        3  16170.3 ms
+         9        2  15214.0 ms
+        10        8  17393.8 ms
+        11       83  20761.2 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m         96     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m         96     7.2007   422.9214  1119.9484  1224.5277
+    fuel_remaining_kg        96   155.9516   341.2978   485.1744   525.2245
+    horizontal_speed_mps     96     0.3112     0.3356     0.3505     0.3513
+    pitch_rmse_deg           96     8.9587     9.7376    10.2585    10.5946
+    post_step_calls          96 18450.0000 18495.8750 18540.0000 18543.0000
+    prop_used_kg             96  3529.6447  3643.5582  3728.4439  3742.9332
+    rcs_fuel_remaining_kg     96   183.0539   247.1585   306.5347   307.7089
+    t_throttle_down_s        96     0.0417    70.6706   115.9167   119.9167
+    t_touchdown_s            96   461.2417   462.3885   463.4917   463.5667
+    td_x_m                   96 -1224.5250  -204.1569   574.1903  1018.0931
+    td_y_m                   96    -7.0055     0.1240     6.8417     8.0712
+    tick_stride              96     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps      96     0.4943     0.4954     0.4964     0.4965
+    traj_rmse_m              96   121.2517   214.1118   399.0564   504.8637
+    udp_exchanges            96  3690.0000  3699.1250  3708.0000  3709.0000
+    udp_timeouts             96     0.0000     0.0000     0.0000     0.0000
+    upright_dot              96     0.9999     0.9999     1.0000     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    3854.8 ms    6593.0 ms
+    compile          1676.8 ms    4523.2 ms
+    loop            14152.7 ms   18444.7 ms
+    teardown         1294.1 ms    2695.0 ms
+    process exit     1288.5 ms    2682.2 ms
+
+──── elodin campaign simulation summary (96 runs) ────
+  aggregate sim wall: 1239.364 s
+  simulation cycles:  1,886,112    mean cycle: 654.6 µs  (effective 1522 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step              106 ns     139 ns    11.2 ms
+    read (db → world)     3.8 µs     7.5 µs    16.7 ms
+    tick function       102.3 µs   236.2 µs    84.3 ms
+    commit world         43.0 µs   117.7 µs   129.0 ms
+    wait_for_write         96 ns     154 ns     9.1 ms
+    post_step           501.4 µs     2.0 ms   228.9 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=96 failed=0 invalid=0 degraded=0 skipped=0
+record: results/ei_A (96 rows)
+results/ei_A/traces.csv: 86112 rows
+arm A done Mon Dec  7 03:39:22 EST 2026
+arm B start Mon Dec  7 03:39:22 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.00s
+starting monte-carlo campaign: runs=96 workers=12 (--workers) out_dir=out/ei_B
+[ok] run_0000048 worker=0 wall_ms=19759 log=out/ei_B/runs/run_0000048/logs
+[ok] run_0000049 worker=1 wall_ms=21200 log=out/ei_B/runs/run_0000049/logs
+[ok] run_0000050 worker=2 wall_ms=20243 log=out/ei_B/runs/run_0000050/logs
+[ok] run_0000051 worker=5 wall_ms=21137 log=out/ei_B/runs/run_0000051/logs
+[ok] run_0000053 worker=4 wall_ms=18878 log=out/ei_B/runs/run_0000053/logs
+[ok] run_0000052 worker=3 wall_ms=21461 log=out/ei_B/runs/run_0000052/logs
+[ok] run_0000055 worker=7 wall_ms=17802 log=out/ei_B/runs/run_0000055/logs
+[ok] run_0000054 worker=6 wall_ms=19171 log=out/ei_B/runs/run_0000054/logs
+[ok] run_0000056 worker=8 wall_ms=18182 log=out/ei_B/runs/run_0000056/logs
+[ok] run_0000057 worker=11 wall_ms=17225 log=out/ei_B/runs/run_0000057/logs
+[ok] run_0000058 worker=9 wall_ms=17997 log=out/ei_B/runs/run_0000058/logs
+[ok] run_0000059 worker=10 wall_ms=17160 log=out/ei_B/runs/run_0000059/logs
+[ok] run_0000060 worker=0 wall_ms=18370 log=out/ei_B/runs/run_0000060/logs
+[ok] run_0000062 worker=2 wall_ms=19975 log=out/ei_B/runs/run_0000062/logs
+[ok] run_0000061 worker=1 wall_ms=19999 log=out/ei_B/runs/run_0000061/logs
+[ok] run_0000063 worker=5 wall_ms=21935 log=out/ei_B/runs/run_0000063/logs
+[ok] run_0000064 worker=4 wall_ms=22171 log=out/ei_B/runs/run_0000064/logs
+[ok] run_0000067 worker=6 wall_ms=19004 log=out/ei_B/runs/run_0000067/logs
+[ok] run_0000065 worker=3 wall_ms=21306 log=out/ei_B/runs/run_0000065/logs
+[ok] run_0000066 worker=7 wall_ms=21800 log=out/ei_B/runs/run_0000066/logs
+[ok] run_0000069 worker=11 wall_ms=21569 log=out/ei_B/runs/run_0000069/logs
+[ok] run_0000068 worker=8 wall_ms=25302 log=out/ei_B/runs/run_0000068/logs
+[ok] run_0000070 worker=9 wall_ms=21692 log=out/ei_B/runs/run_0000070/logs
+[ok] run_0000071 worker=10 wall_ms=23058 log=out/ei_B/runs/run_0000071/logs
+[ok] run_0000072 worker=0 wall_ms=20539 log=out/ei_B/runs/run_0000072/logs
+[ok] run_0000074 worker=1 wall_ms=20850 log=out/ei_B/runs/run_0000074/logs
+[ok] run_0000073 worker=2 wall_ms=22835 log=out/ei_B/runs/run_0000073/logs
+[ok] run_0000075 worker=5 wall_ms=19106 log=out/ei_B/runs/run_0000075/logs
+[ok] run_0000077 worker=6 wall_ms=18916 log=out/ei_B/runs/run_0000077/logs
+[ok] run_0000076 worker=4 wall_ms=20327 log=out/ei_B/runs/run_0000076/logs
+[ok] run_0000078 worker=3 wall_ms=19926 log=out/ei_B/runs/run_0000078/logs
+[ok] run_0000079 worker=7 wall_ms=20377 log=out/ei_B/runs/run_0000079/logs
+[ok] run_0000080 worker=11 wall_ms=21011 log=out/ei_B/runs/run_0000080/logs
+[ok] run_0000082 worker=9 wall_ms=20125 log=out/ei_B/runs/run_0000082/logs
+[ok] run_0000081 worker=8 wall_ms=21085 log=out/ei_B/runs/run_0000081/logs
+[ok] run_0000083 worker=10 wall_ms=18973 log=out/ei_B/runs/run_0000083/logs
+[ok] run_0000084 worker=0 wall_ms=20196 log=out/ei_B/runs/run_0000084/logs
+[ok] run_0000086 worker=2 wall_ms=18907 log=out/ei_B/runs/run_0000086/logs
+[ok] run_0000085 worker=1 wall_ms=21732 log=out/ei_B/runs/run_0000085/logs
+[ok] run_0000087 worker=5 wall_ms=22816 log=out/ei_B/runs/run_0000087/logs
+[ok] run_0000088 worker=6 wall_ms=20596 log=out/ei_B/runs/run_0000088/logs
+[ok] run_0000089 worker=4 wall_ms=22012 log=out/ei_B/runs/run_0000089/logs
+[ok] run_0000090 worker=3 wall_ms=21880 log=out/ei_B/runs/run_0000090/logs
+[ok] run_0000091 worker=7 wall_ms=22165 log=out/ei_B/runs/run_0000091/logs
+[ok] run_0000092 worker=11 wall_ms=20510 log=out/ei_B/runs/run_0000092/logs
+[ok] run_0000093 worker=9 wall_ms=20020 log=out/ei_B/runs/run_0000093/logs
+[ok] run_0000094 worker=8 wall_ms=20189 log=out/ei_B/runs/run_0000094/logs
+[ok] run_0000095 worker=10 wall_ms=19788 log=out/ei_B/runs/run_0000095/logs
+──── elodin monte-carlo campaign summary ────
+  runs:              48 ok / 48 failed / 0 invalid / 0 degraded / 0 skipped / 96 total
+  workers:           12
+  wall time:         186.009 s
+  avg run wall:      19.362 s
+  parallel eff.:     83.3%
+  disk allocated:    135766016 bytes
+  cpu avg/peak:      51.4% / 82.0%
+  load/ctx-switch:   peak load1=13.52 peak ctxt/s=69521
+  concurrency:       mean=10.2 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         7        1  19788.0 ms
+         8        2  20104.5 ms
+         9        4  19208.0 ms
+        10        9  18474.3 ms
+        11       80  19445.2 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m         96     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m         96     3.0896   390.7279  1055.3138  1107.4136
+    fuel_remaining_kg        96   134.7744   317.6641   464.1836   504.1387
+    horizontal_speed_mps     96     0.6463     0.9090     1.1451     1.1854
+    pitch_rmse_deg           96     9.5551    10.7838    11.4844    11.9103
+    post_step_calls          96 18532.0000 18584.6771 18635.0000 18640.0000
+    prop_used_kg             96  3561.0352  3667.1919  3752.9504  3764.9049
+    rcs_fuel_remaining_kg     96   176.8770   245.2818   303.3830   307.2008
+    t_throttle_down_s        96     0.0417    72.0768   116.5417   119.9167
+    t_touchdown_s            96   463.2917   464.6086   465.8667   465.9917
+    td_x_m                   96 -1107.4024  -173.7240   583.3210  1014.3808
+    td_y_m                   96    -9.3259     1.7361    12.6343    28.3265
+    tick_stride              96     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps      96     0.4318     0.4537     0.4733     0.4740
+    traj_rmse_m              96   124.8151   223.8005   434.3892   519.2154
+    udp_exchanges            96  3706.0000  3716.9375  3727.0000  3728.0000
+    udp_timeouts             96     0.0000     0.0000     0.0000     0.0000
+    upright_dot              96     0.9915     0.9941     0.9966     0.9968
+
+  per-run phase attribution (avg / p95):
+    python import    3835.1 ms    6544.7 ms
+    compile          1506.8 ms    2077.0 ms
+    loop            13536.3 ms   16774.0 ms
+    teardown         1223.8 ms    2295.9 ms
+    process exit     1219.0 ms    2291.6 ms
+
+──── elodin campaign simulation summary (96 runs) ────
+  aggregate sim wall: 1180.190 s
+  simulation cycles:  1,886,112    mean cycle: 623.4 µs  (effective 1598 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               95 ns     137 ns     3.2 ms
+    read (db → world)     3.7 µs     7.5 µs    37.9 ms
+    tick function        98.5 µs   234.5 µs   124.8 ms
+    commit world         40.9 µs   116.6 µs    44.1 ms
+    wait_for_write         90 ns     149 ns     4.1 ms
+    post_step           476.4 µs     2.0 ms   131.9 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=48 failed=48 invalid=0 degraded=0 skipped=0
+record: results/ei_B (96 rows)
+results/ei_B/traces.csv: 86112 rows
+arm B done Mon Dec  7 03:42:48 EST 2026
+all done Mon Dec  7 03:42:48 EST 2026

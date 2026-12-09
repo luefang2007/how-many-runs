@@ -1,0 +1,66 @@
+start D Mon Dec  7 12:19:26 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.01s
+starting monte-carlo campaign: runs=96 workers=12 (--workers) out_dir=out/ei_D
+──── elodin monte-carlo campaign summary ────
+  runs:              96 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 96 total
+  workers:           12
+  wall time:         164.233 s
+  avg run wall:      17.617 s
+  parallel eff.:     85.8%
+  disk allocated:    135905280 bytes
+  cpu avg/peak:      53.8% / 92.6%
+  load/ctx-switch:   peak load1=11.77 peak ctxt/s=73436
+  concurrency:       mean=10.5 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         9        5  14104.6 ms
+        10        3  14481.3 ms
+        11       88  17923.1 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m         96     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m         96     1.8978   501.9800  1121.5361  1351.8495
+    fuel_remaining_kg        96   164.6322   352.4846   493.7887   531.8503
+    horizontal_speed_mps     96     0.0073     0.0517     0.0692     0.0796
+    pitch_rmse_deg           96     9.9376    10.5183    10.9438    11.0738
+    post_step_calls          96 18338.0000 18382.5104 18426.0000 18429.0000
+    prop_used_kg             96  3520.2022  3632.3714  3710.3694  3730.8158
+    rcs_fuel_remaining_kg     96   151.8188   219.2796   280.0169   280.9648
+    t_throttle_down_s        96     0.0417    69.1732   113.6667   118.5417
+    t_touchdown_s            96   458.4417   459.5544   460.6417   460.7167
+    td_x_m                   96 -1145.6070   -30.0859  1089.0272  1351.8462
+    td_y_m                   96   -10.2019     0.2633     8.1608    10.9368
+    tick_stride              96     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps      96     0.4990     0.4996     0.5000     0.5002
+    traj_rmse_m              96    85.6970   144.3285   225.8797   258.1380
+    udp_exchanges            96  3668.0000  3676.5417  3685.0000  3686.0000
+    udp_timeouts             96     0.0000     0.0000     0.0000     0.0000
+    upright_dot              96     0.9996     0.9999     1.0000     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    2979.7 ms    5675.0 ms
+    compile          1949.9 ms    4644.6 ms
+    loop            12507.7 ms   15726.6 ms
+    teardown          877.5 ms    1182.0 ms
+    process exit      874.1 ms    1177.5 ms
+
+──── elodin campaign simulation summary (96 runs) ────
+  aggregate sim wall: 1092.930 s
+  simulation cycles:  1,886,112    mean cycle: 577.6 µs  (effective 1726 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               95 ns     131 ns    15.1 ms
+    read (db → world)     3.0 µs     7.3 µs    18.0 ms
+    tick function       174.5 µs   479.8 µs    36.6 ms
+    commit world         33.3 µs   110.9 µs    29.3 ms
+    wait_for_write         82 ns     124 ns     9.6 ms
+    post_step           363.2 µs     1.7 ms    50.2 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=96 failed=0 invalid=0 degraded=0 skipped=0
+record: results/ei_D (96 rows)
+results/ei_D/traces.csv: 86112 rows
+rcs_from_380.csv written
+done D Mon Dec  7 12:22:29 EST 2026

@@ -1,0 +1,47 @@
+{
+ "written": "2026-12-07T03:30",
+ "method": "pitch attitude loop linearized at nominal touchdown mass, k_eff=k/2; phase lag at the 33 s ring frequency",
+ "loops": {
+  "baseline": {
+   "I": 48078,
+   "omega_n": 0.239,
+   "zeta": 0.91,
+   "lag_deg_at_33s": 75.9
+  },
+  "A": {
+   "I": 18530,
+   "omega_n": 0.385,
+   "zeta": 1.47,
+   "lag_deg_at_33s": 62.5
+  },
+  "B": {
+   "I": 18530,
+   "omega_n": 0.239,
+   "zeta": 0.91,
+   "lag_deg_at_33s": 75.9
+  }
+ },
+ "forecast": {
+  "baseline": {
+   "fail_0m": 0,
+   "fail_+1m": 48,
+   "ring_period_s": 33,
+   "ring_zeta": 0.12
+  },
+  "A": {
+   "fail_0m": 0,
+   "fail_+1m": 36,
+   "ring_period_s": 30,
+   "ring_zeta": 0.18,
+   "why": "less attitude lag at the ring frequency (A) -> outer loop better damped, ring shorter and smaller; +1 m still pushes most touchdowns over 1 m/s"
+  },
+  "B": {
+   "fail_0m": 0,
+   "fail_+1m": 48,
+   "ring_period_s": 33,
+   "ring_zeta": 0.12,
+   "why": "same omega_n and zeta as baseline: the attitude loop is identical in angle terms, so the flight should be identical up to RCS propellant use"
+  }
+ },
+ "falsifies": "If B differs from baseline by more than 0.02 m/s in touchdown speed, the inertia matters beyond the linear loop (saturation). If A's ring is not better damped, the ring is not set by attitude lag."
+}

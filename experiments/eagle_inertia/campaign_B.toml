@@ -1,0 +1,26 @@
+timeout = "180s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "apollo/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2260
+
+[resources.ports]
+state = 9033
+command = 9032
+
+[env]
+APOLLO_INERTIA_VARIANT = "B"
+APOLLO_TRACE_CSV = "out/ei_B/trace_{run_id}.csv"
+APOLLO_TRACE_EVERY = "5"
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "hooks/score.py"

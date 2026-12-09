@@ -11,3 +11,8 @@ __pycache__/
 # figure tooling: browser profiles and audit views
 .render-profile*/
 figures/audit/
+
+# experiments/eagle_inertia: the long traces are committed gzipped (gunzip -k them to run the scripts)
+experiments/eagle_inertia/results/*/traces.csv
+experiments/eagle_inertia/results/*/dg_traces.csv
+experiments/eagle_inertia/results/*/aim_early.csv

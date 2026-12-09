@@ -1,0 +1,18 @@
+dg_prediction.json written 2026-12-07T18:34:05 | sha256 matches
+{"arm": "DG", "runs": 96, "status": {"ok": 96}, "udp_timeouts": 0, "fail_0": 0, "h_med_0": 0.001, "h_max_0": 0.002, "fail_1": 0, "h_med_1": 0.001, "h_max_1": 0.002, "dh_med": -0.0, "dh_absmed": 0.0, "dh_range": [-0.001, 0.002], "rcs_used_med": 26.93, "rcs_used_range": [23.5, 31.6], "t_td_med": 459.25, "pitch_rmse_med": 10.582, "vtd_med": 0.499, "upright_min": 1.0, "reasons": {}, "rcs_from_380_med": 1.76, "ring_all": {"pairs": 657, "period_s": 2.5, "ratio": 0.817, "zeta": 0.064}, "ring_floor_0.02": {"pairs": 6, "period_s": 17.1, "ratio": 0.284, "zeta": 0.372}, "crossings_med": 17.0, "first_peak_med": 0.039, "late_extremum_med": 0.001}
+forecast  fail 0 0 | h med 0.0 0.0 | dh med 0.0 | ring {'pairs': 817, 'period_s': 2.1, 'ratio': 0.763, 'zeta': 0.086, 'crossings_med': 18.5, 'late_extremum_med': 0.001}
+flown     fail 0 0 | h med 0.001 0.001 | dh med -0.0 | ring {'pairs': 657, 'period_s': 2.5, 'ratio': 0.817, 'zeta': 0.064}
+per-flight rms forecast vs flown: 0 m 0.001 +1 m 0.001 | per-flight correlation 0 m 0.201
+RCS from 380 s to contact: forecast (U,V jets only) 1.67 kg | flown (P, U, V) 1.76 kg | whole descent flown 26.93 kg
+late vx extremum median (after 425 s): 0.001 | forecast 0.001
+swing rule (written before flying): no 33 s swing | flown ring {'pairs': 657, 'period_s': 2.5, 'ratio': 0.817, 'zeta': 0.064}
+sensitivity forecast (traces of W2.5): h med 0.0 0.001 | h max 0.002 0.001 | dh 0.0 | ring {'pairs': 834, 'period_s': 2.2, 'ratio': 0.766, 'zeta': 0.085, 'crossings_med': 20.0, 'late_extremum_med': 0.001}
+gimbal flown   {'gts_pass_fraction_from_380_med': 0.485, 'gts_pass_fraction_whole_med': 0.464, 'gimbal_max_from_380_deg_med': 0.77, 'gimbal_max_from_380_deg_max': 0.82, 'gimbal_q_rms_from_380_deg_med': 0.199, 'gimbal_max_whole_deg_med': 0.92, 'gimbal_max_whole_deg_max': 1.04, 'gimbal_q_at_380_deg_absmed': 0.045, 'timegmbl_from_380_med': 5.0, 'notallow_from_380_total': 0, 'notallow_whole_total': 10, 'allowgts_frac_from_380_min': 1.0, 'allowgts_frac_whole_med': 0.9997, 'runs': 96}
+gimbal forecast  GTS pass fraction 0.486 | gimbal max 0.79 deg | Q gimbal rms 0.21 deg (from 380 s, median over flights)
+reference A     h med 0.322 / 0.348, dh 0.027, ring {'pairs': 96, 'period_s': 34.5, 'ratio': 0.402, 'zeta': 0.279}, rcs 8.68 kg, pitch rmse 9.749, t_td 462.39, late extremum 0.876
+reference W2.5  h med 0.001 / 0.0, dh -0.001, ring {'pairs': 192, 'period_s': 20.8, 'ratio': 0.205, 'zeta': 0.451}, rcs 20.42 kg, pitch rmse 10.741, t_td 459.57, late extremum 0.019
+reference W4.2  h med 0.0 / 0.0, dh 0.0, ring {'pairs': 192, 'period_s': 19.2, 'ratio': 0.04, 'zeta': 0.715}, rcs 28.37 kg, pitch rmse 10.743, t_td 459.44, late extremum 0.0
+reference W6.3  h med 0.0 / 0.0, dh 0.0, ring {'pairs': 0}, rcs 35.12 kg, pitch rmse 10.977, t_td 459.5, late extremum 0.0
+reference D     h med 0.054 / 0.052, dh -0.001, ring {'pairs': 277, 'period_s': 12.0, 'ratio': 0.994, 'zeta': 0.002}, rcs 36.33 kg, pitch rmse 10.526, t_td 459.57, late extremum 0.064
+flight 7 vx    +8.44 +7.60 +3.42 +0.43 +0.04 +0.12 -0.02 -0.01 -0.00 +0.00 -0.00 -0.00 -0.00
+flight 7 tilt  3.8 16.9 27.6 9.8 1.0 0.6 0.6 0.2 0.0 0.0 0.0 0.0 0.0

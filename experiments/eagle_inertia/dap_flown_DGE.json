@@ -1,0 +1,78 @@
+{
+ "arm": "DGE",
+ "runs": 96,
+ "status": {
+  "ok": 96
+ },
+ "udp_timeouts": 0,
+ "fail_0": 0,
+ "h_med_0": 0.008,
+ "h_max_0": 0.015,
+ "fail_1": 0,
+ "h_med_1": 0.007,
+ "h_max_1": 0.014,
+ "dh_med": -0.0,
+ "dh_absmed": 0.003,
+ "dh_range": [
+  -0.01,
+  0.009
+ ],
+ "rcs_used_med": 27.61,
+ "rcs_used_range": [
+  24.3,
+  31.9
+ ],
+ "t_td_med": 459.23,
+ "pitch_rmse_med": 10.561,
+ "vtd_med": 0.499,
+ "upright_min": 1.0,
+ "reasons": {},
+ "rcs_from_380_med": 1.83,
+ "ring_all": {
+  "pairs": 70,
+  "period_s": 8.5,
+  "ratio": 1.292,
+  "zeta": -0.081
+ },
+ "ring_floor_0.02": {
+  "pairs": 0
+ },
+ "crossings_med": 2.0,
+ "first_peak_med": 0.008,
+ "late_extremum_med": 0.006,
+ "dg": {
+  "gts_pass_fraction_from_380_med": 0.484,
+  "gts_pass_fraction_whole_med": 0.461,
+  "gimbal_max_from_380_deg_med": 0.73,
+  "gimbal_max_from_380_deg_max": 0.79,
+  "gimbal_q_rms_from_380_deg_med": 0.191,
+  "gimbal_max_whole_deg_med": 0.96,
+  "gimbal_max_whole_deg_max": 1.0,
+  "gimbal_q_at_380_deg_absmed": 0.068,
+  "timegmbl_from_380_med": 7.0,
+  "notallow_from_380_total": 0,
+  "notallow_whole_total": 26,
+  "allowgts_frac_from_380_min": 1.0,
+  "allowgts_frac_whole_med": 0.9997,
+  "runs": 96
+ },
+ "est": {
+  "omegaq_err_rms_from_380_dps_med": 0.1394,
+  "omegaq_err_max_from_380_dps_med": 1.095,
+  "omegaq_err_max_from_380_dps_max": 1.398,
+  "omegar_err_rms_from_380_dps_med": 0.0419,
+  "omegap_err_rms_from_380_dps_med": 0.0055,
+  "omegaq_err_rms_whole_dps_med": 0.2147,
+  "aosq_err_rms_from_380_dps2_med": 0.0231,
+  "aosq_true_rms_from_380_dps2_med": 0.1901,
+  "aosr_err_rms_from_380_dps2_med": 0.0154,
+  "aosq_err_rms_whole_dps2_med": 0.0559,
+  "traps_qr_from_380_med": 36.5,
+  "traps_whole_med": [
+   19.0,
+   203.0,
+   128.0
+  ],
+  "runs": 96
+ }
+}

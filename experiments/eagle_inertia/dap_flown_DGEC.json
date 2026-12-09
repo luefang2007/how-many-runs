@@ -1,0 +1,113 @@
+{
+ "arm": "DGEC",
+ "runs": 96,
+ "status": {
+  "ok": 96
+ },
+ "udp_timeouts": 0,
+ "fail_0": 0,
+ "h_med_0": 0.182,
+ "h_max_0": 0.187,
+ "fail_1": 0,
+ "h_med_1": 0.181,
+ "h_max_1": 0.185,
+ "dh_med": -0.0,
+ "dh_absmed": 0.002,
+ "dh_range": [
+  -0.01,
+  0.006
+ ],
+ "rcs_used_med": 26.35,
+ "rcs_used_range": [
+  23.8,
+  31.1
+ ],
+ "t_td_med": 460.1,
+ "pitch_rmse_med": 10.158,
+ "vtd_med": 0.498,
+ "upright_min": 0.9996,
+ "reasons": {},
+ "rcs_from_380_med": 1.64,
+ "ring_all": {
+  "pairs": 0
+ },
+ "ring_floor_0.02": {
+  "pairs": 0
+ },
+ "crossings_med": 0.0,
+ "first_peak_med": 0.0,
+ "late_extremum_med": 0.0,
+ "vx_med_440_med": 0.1763,
+ "ring_detrended": {
+  "pairs": 404,
+  "period_s": 5.2,
+  "ratio": 0.891,
+  "zeta": 0.037
+ },
+ "crossings_detrended_med": 11.0,
+ "late_extremum_detrended_med": 0.0018,
+ "dg": {
+  "gts_pass_fraction_from_380_med": 0.485,
+  "gts_pass_fraction_whole_med": 0.463,
+  "gimbal_max_from_380_deg_med": 2.23,
+  "gimbal_max_from_380_deg_max": 2.29,
+  "gimbal_q_rms_from_380_deg_med": 1.573,
+  "gimbal_max_whole_deg_med": 2.49,
+  "gimbal_max_whole_deg_max": 2.54,
+  "gimbal_q_at_380_deg_absmed": 1.449,
+  "timegmbl_from_380_med": 6.0,
+  "notallow_from_380_total": 0,
+  "notallow_whole_total": 3,
+  "allowgts_frac_from_380_min": 1.0,
+  "allowgts_frac_whole_med": 0.9997,
+  "runs": 96
+ },
+ "cg": {
+  "trim_q_start_deg_med": -1.456,
+  "trim_r_start_deg_med": 0.364,
+  "trim_q_380_deg_med": -1.5161,
+  "trim_q_contact_deg_med": -1.5172,
+  "trim_r_contact_deg_med": 0.3792,
+  "gimbal_off_trim_max_from_380_deg_med": 0.71,
+  "gimbal_off_trim_max_from_380_deg_max": 0.774,
+  "gimbal_q_off_trim_rms_from_380_deg_med": 0.1885,
+  "gimbal_r_off_trim_rms_from_380_deg_med": 0.0527,
+  "gimbal_off_trim_max_whole_deg_med": 0.986,
+  "gimbal_q_off_trim_rms_whole_deg_med": 0.2657,
+  "vx_med_440_med": [
+   0.1763,
+   0.1758
+  ],
+  "vy_med_440_med": [
+   0.0457,
+   0.0447
+  ],
+  "vx_contact_med": 0.1748,
+  "vy_contact_med": 0.0451,
+  "vy_contact_range": [
+   0.0325,
+   0.0617
+  ],
+  "vy_at_380_med": 0.03,
+  "runs": 96
+ },
+ "est": {
+  "omegaq_err_rms_from_380_dps_med": 0.1296,
+  "omegaq_err_max_from_380_dps_med": 1.102,
+  "omegaq_err_max_from_380_dps_max": 1.353,
+  "omegar_err_rms_from_380_dps_med": 0.0403,
+  "omegap_err_rms_from_380_dps_med": 0.0102,
+  "omegaq_err_rms_whole_dps_med": 0.2109,
+  "aosq_err_rms_from_380_dps2_med": 0.0211,
+  "aosq_true_rms_from_380_dps2_med": 0.1867,
+  "aosr_err_rms_from_380_dps2_med": 0.0142,
+  "aosq_err_rms_whole_dps2_med": 0.0555,
+  "traps_qr_from_380_med": 36.0,
+  "traps_whole_med": [
+   26.0,
+   201.0,
+   124.0
+  ],
+  "runs": 96
+ }
+}

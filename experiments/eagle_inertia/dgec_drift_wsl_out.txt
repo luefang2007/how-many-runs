@@ -1,0 +1,14 @@
+runs paired 96
+t  30 s: DGEC - DGE  x median   +12.00 m  y   +3.13 m  vx  +0.585  vy  +0.099 m/s  alt   +26.6 m  (n 96)
+t  60 s: DGEC - DGE  x median   +36.01 m  y   +6.43 m  vx  +0.995  vy  +0.106 m/s  alt  +127.8 m  (n 96)
+t  90 s: DGEC - DGE  x median   +41.43 m  y   +8.75 m  vx  -0.403  vy  +0.111 m/s  alt  +218.8 m  (n 96)
+t 120 s: DGEC - DGE  x median   +56.69 m  y  +11.19 m  vx  +0.081  vy  +0.035 m/s  alt  +142.8 m  (n 96)
+t 180 s: DGEC - DGE  x median   +63.03 m  y  +14.33 m  vx  +0.096  vy  +0.045 m/s  alt   +13.2 m  (n 96)
+t 240 s: DGEC - DGE  x median   +68.13 m  y  +17.18 m  vx  +0.056  vy  +0.027 m/s  alt    +4.3 m  (n 96)
+t 300 s: DGEC - DGE  x median   +73.28 m  y  +18.62 m  vx  +0.084  vy  +0.021 m/s  alt    +1.9 m  (n 96)
+t 360 s: DGEC - DGE  x median   +81.49 m  y  +20.18 m  vx  +0.120  vy  +0.028 m/s  alt    +0.8 m  (n 96)
+t 400 s: DGEC - DGE  x median   +86.19 m  y  +21.44 m  vx  +0.154  vy  +0.037 m/s  alt    +0.3 m  (n 96)
+t 440 s: DGEC - DGE  x median   +96.51 m  y  +23.21 m  vx  +0.173  vy  +0.045 m/s  alt    +0.5 m  (n 96)
+contact: x median +99.78 m (range +32.9 to +185.1), y median +24.19 m (range +17.0 to +29.8)
+DGE flight 7 alt 10864 9495 7680 6447 3850 1530 276 75 43 12 | vx 700.04 581.14 476.02 387.18 246.20 115.38 47.97 12.64 8.44 0.00
+DGEC flight 7 alt 10899 9642 7854 6554 3861 1534 278 76 44 13 | vx 700.79 582.36 475.46 388.06 246.38 115.53 48.20 12.80 8.61 0.17

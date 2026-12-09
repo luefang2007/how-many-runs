@@ -1,0 +1,1438 @@
+{
+ "written": "2026-12-07T20:06:53",
+ "arm": "APOLLO_INERTIA_VARIANT=DGE: as DG (Eagle's inertia; Luminary 099 DAP with the trim gimbal, deadband 1 deg; thrust on the gimbal), with Luminary's rate derivation and AOS estimator (lm_dap.dge_tick_xp): rates from the CDU angles of an IMU aligned with the landing site, AOS from the drive feed-forward and the trap corrections; same plan (48 descents at 0 and +1 m)",
+ "method": "The Luminary 099 DAP with the trim gimbal and Luminary's rate and AOS estimator (arm DGE): measure its\nequivalent attitude bandwidth, then forecast the arm before it flies.\n\n    python -I predict_dge.py <how-many-runs root> [--db DEG]\n\nPlant and guidance as predict_dg.py (nothing fitted to a flight): Eagle at touchdown (Apollo 11 Mission Report\nTable A-I: 7327 kg; pitch (LM Y) 13,667 slug ft^2, roll (LM Z) 16,204 slug ft^2), pitch and roll as rigid-body axes;\nhover thrust T = m g at a pivot L,PVT-CG = 1.534 m below the centre of mass on a 0.2 deg/s gimbal (+-6 deg); a gimbal\nangle gives T L sin(gamma) of torque and tilts the thrust. Guidance (apollo/controller/src/main.rs), every 125 ms:\na_cmd = clamp(0.25 (target_v - v), +-0.8) - target_decel, attitude atan(a_cmd / g) within 30 deg. 120 Hz steps.\nAttitude control: lm_dap.GtsDapE, as arm DG's GtsDap except that the jet laws, GTS, TIMEGMBL and 1/ACCONT get\nLuminary's estimates instead of the truth: OMEGA from the IMU's CDU angles (2^15 counts a turn) through the trap\nfilter with the jet feed-forward (P-AXIS_RCS_AUTOPILOT.agc:144-345), AOS from the gimbal-drive feed-forward and the\ntrap corrections (:347-377). The plant's attitude is pitch then roll, body <- stable = R1(roll) R2(pitch), so the\nCDUs are exactly CDUX = 0, CDUY = pitch, CDUZ = roll (stable member = local vertical). The simulator runs\nlm_dap.dge_tick_xp, equal to GtsDapE every tick in closed loop (test_lm_dap.py section 10) and under jax.jit.\nDeadband 1.0 deg (POWERDB) on P, U, V.\n\n1. Bandwidth. Sinusoidal pitch commands, sent every 125 ms, at 0.25, 0.5, 1, 2, 3, 5 and 10 deg; omega_90 = the\n   frequency where the first harmonic's phase reaches -90 deg. Arm DG's values (true rates and AOS) are in\n   dg_prediction.json.\n2. Steps of 0.5, 1, 2, 3, 10 and 25 deg.\n3. Touchdown and swing. The guidance loop from 380 s on each of the 48 descents, from the traces of arm DG (the same\n   DAP and gimbal with true rates and AOS; state at 380 s, the 40 m switch, contact). Sensitivity, also written before\n   flying: the same from the traces of the flown arm whose omega_90 at 3 deg is nearest DGE's omega_90 at 1 deg.\n   Also recorded per flight: how far OMEGAQ and AOSQ are from the truth from 380 s to contact.",
+ "plant": {
+  "mass_kg": 7327.0,
+  "thrust_N": 11884.3,
+  "L_pvt_cg_m": 1.5344,
+  "I_Q": 18530.0,
+  "I_R": 21969.7,
+  "true_jerk_rad_s3": 0.003435,
+  "ACCDOTQ_rad_s3_word": 0.003564,
+  "AOS_feedforward_per_pass_vs_true": 1.0537,
+  "jets": {
+   "1JACCQ_rad_s2": 0.041753,
+   "1JACCR_rad_s2": 0.034706
+  },
+  "estimator": {
+   "rate_count_dps": 0.1071,
+   "trap_counts": 512,
+   "trap_angle_deg": 0.1406,
+   "LMOMEGAN": 0,
+   "LMKAOSN": 60
+  }
+ },
+ "bandwidth": {
+  "0.25 deg": {
+   "omega_90": 0.661,
+   "table": [
+    [
+     0.05,
+     0.997,
+     -3.1
+    ],
+    [
+     0.0603,
+     0.999,
+     -3.5
+    ],
+    [
+     0.0728,
+     0.998,
+     -4.8
+    ],
+    [
+     0.0879,
+     0.995,
+     -6.1
+    ],
+    [
+     0.106,
+     1.0,
+     -7.1
+    ],
+    [
+     0.128,
+     0.991,
+     -9.1
+    ],
+    [
+     0.1544,
+     0.988,
+     -10.9
+    ],
+    [
+     0.1864,
+     0.986,
+     -12.7
+    ],
+    [
+     0.2249,
+     0.955,
+     -14.0
+    ],
+    [
+     0.2714,
+     0.973,
+     -11.9
+    ],
+    [
+     0.3276,
+     1.025,
+     -16.9
+    ],
+    [
+     0.3953,
+     1.044,
+     -22.8
+    ],
+    [
+     0.4771,
+     1.047,
+     -32.0
+    ],
+    [
+     0.5757,
+     1.108,
+     -59.8
+    ],
+    [
+     0.6948,
+     0.986,
+     -101.0
+    ],
+    [
+     0.8385,
+     0.679,
+     -134.7
+    ],
+    [
+     1.0118,
+     0.533,
+     -154.0
+    ],
+    [
+     1.2211,
+     0.379,
+     -171.3
+    ],
+    [
+     1.4736,
+     0.206,
+     -178.8
+    ],
+    [
+     1.7784,
+     0.144,
+     137.6
+    ],
+    [
+     2.1461,
+     0.053,
+     151.7
+    ],
+    [
+     2.5899,
+     0.08,
+     55.0
+    ],
+    [
+     3.1255,
+     0.041,
+     -175.5
+    ],
+    [
+     3.7718,
+     0.041,
+     161.8
+    ],
+    [
+     4.5518,
+     0.067,
+     4.6
+    ],
+    [
+     5.4932,
+     0.078,
+     -158.2
+    ],
+    [
+     6.6291,
+     0.037,
+     85.1
+    ],
+    [
+     8.0,
+     0.088,
+     26.5
+    ]
+   ]
+  },
+  "0.5 deg": {
+   "omega_90": 0.55,
+   "table": [
+    [
+     0.05,
+     0.998,
+     -3.4
+    ],
+    [
+     0.0603,
+     0.999,
+     -4.2
+    ],
+    [
+     0.0728,
+     1.001,
+     -5.3
+    ],
+    [
+     0.0879,
+     0.998,
+     -6.5
+    ],
+    [
+     0.106,
+     0.985,
+     -8.3
+    ],
+    [
+     0.128,
+     0.977,
+     -7.7
+    ],
+    [
+     0.1544,
+     0.958,
+     -10.5
+    ],
+    [
+     0.1864,
+     0.957,
+     -9.0
+    ],
+    [
+     0.2249,
+     0.967,
+     -13.8
+    ],
+    [
+     0.2714,
+     1.017,
+     -16.3
+    ],
+    [
+     0.3276,
+     0.952,
+     -20.8
+    ],
+    [
+     0.3953,
+     1.062,
+     -38.9
+    ],
+    [
+     0.4771,
+     1.051,
+     -65.3
+    ],
+    [
+     0.5757,
+     0.892,
+     -98.1
+    ],
+    [
+     0.6948,
+     0.661,
+     -131.3
+    ],
+    [
+     0.8385,
+     0.458,
+     -155.1
+    ],
+    [
+     1.0118,
+     0.335,
+     -174.6
+    ],
+    [
+     1.2211,
+     0.219,
+     153.4
+    ],
+    [
+     1.4736,
+     0.137,
+     151.7
+    ],
+    [
+     1.7784,
+     0.066,
+     121.6
+    ],
+    [
+     2.1461,
+     0.103,
+     113.3
+    ],
+    [
+     2.5899,
+     0.067,
+     25.7
+    ],
+    [
+     3.1255,
+     0.057,
+     42.6
+    ],
+    [
+     3.7718,
+     0.11,
+     170.4
+    ],
+    [
+     4.5518,
+     0.099,
+     4.7
+    ],
+    [
+     5.4932,
+     0.037,
+     30.0
+    ],
+    [
+     6.6291,
+     0.036,
+     94.1
+    ],
+    [
+     8.0,
+     0.095,
+     -153.7
+    ]
+   ]
+  },
+  "1 deg": {
+   "omega_90": 0.444,
+   "table": [
+    [
+     0.05,
+     0.998,
+     -3.6
+    ],
+    [
+     0.0603,
+     0.998,
+     -4.8
+    ],
+    [
+     0.0728,
+     0.998,
+     -5.9
+    ],
+    [
+     0.0879,
+     0.993,
+     -7.2
+    ],
+    [
+     0.106,
+     0.972,
+     -6.9
+    ],
+    [
+     0.128,
+     0.976,
+     -8.5
+    ],
+    [
+     0.1544,
+     0.966,
+     -11.9
+    ],
+    [
+     0.1864,
+     0.952,
+     -14.1
+    ],
+    [
+     0.2249,
+     0.95,
+     -18.4
+    ],
+    [
+     0.2714,
+     0.953,
+     -24.4
+    ],
+    [
+     0.3276,
+     0.984,
+     -37.7
+    ],
+    [
+     0.3953,
+     0.97,
+     -68.6
+    ],
+    [
+     0.4771,
+     0.814,
+     -103.5
+    ],
+    [
+     0.5757,
+     0.605,
+     -125.8
+    ],
+    [
+     0.6948,
+     0.443,
+     -149.8
+    ],
+    [
+     0.8385,
+     0.298,
+     -167.3
+    ],
+    [
+     1.0118,
+     0.163,
+     174.4
+    ],
+    [
+     1.2211,
+     0.124,
+     162.9
+    ],
+    [
+     1.4736,
+     0.075,
+     120.5
+    ],
+    [
+     1.7784,
+     0.038,
+     119.5
+    ],
+    [
+     2.1461,
+     0.024,
+     75.2
+    ],
+    [
+     2.5899,
+     0.016,
+     75.4
+    ],
+    [
+     3.1255,
+     0.055,
+     -156.7
+    ],
+    [
+     3.7718,
+     0.047,
+     177.2
+    ],
+    [
+     4.5518,
+     0.067,
+     -175.0
+    ],
+    [
+     5.4932,
+     0.066,
+     -170.0
+    ],
+    [
+     6.6291,
+     0.042,
+     -76.3
+    ],
+    [
+     8.0,
+     0.032,
+     33.0
+    ]
+   ]
+  },
+  "2 deg": {
+   "omega_90": 0.368,
+   "table": [
+    [
+     0.05,
+     0.999,
+     -4.2
+    ],
+    [
+     0.0603,
+     0.998,
+     -4.8
+    ],
+    [
+     0.0728,
+     0.982,
+     -5.8
+    ],
+    [
+     0.0879,
+     0.982,
+     -7.1
+    ],
+    [
+     0.106,
+     0.975,
+     -10.5
+    ],
+    [
+     0.128,
+     0.964,
+     -13.6
+    ],
+    [
+     0.1544,
+     0.952,
+     -18.0
+    ],
+    [
+     0.1864,
+     0.941,
+     -22.1
+    ],
+    [
+     0.2249,
+     0.949,
+     -29.5
+    ],
+    [
+     0.2714,
+     0.955,
+     -44.3
+    ],
+    [
+     0.3276,
+     0.902,
+     -74.8
+    ],
+    [
+     0.3953,
+     0.742,
+     -99.2
+    ],
+    [
+     0.4771,
+     0.649,
+     -112.2
+    ],
+    [
+     0.5757,
+     0.465,
+     -127.9
+    ],
+    [
+     0.6948,
+     0.334,
+     -143.2
+    ],
+    [
+     0.8385,
+     0.245,
+     -152.4
+    ],
+    [
+     1.0118,
+     0.169,
+     -161.7
+    ],
+    [
+     1.2211,
+     0.114,
+     -176.3
+    ],
+    [
+     1.4736,
+     0.07,
+     174.2
+    ],
+    [
+     1.7784,
+     0.037,
+     158.4
+    ],
+    [
+     2.1461,
+     0.017,
+     143.6
+    ],
+    [
+     2.5899,
+     0.013,
+     157.1
+    ],
+    [
+     3.1255,
+     0.005,
+     145.8
+    ],
+    [
+     3.7718,
+     0.004,
+     13.0
+    ],
+    [
+     4.5518,
+     0.004,
+     85.4
+    ],
+    [
+     5.4932,
+     0.002,
+     164.5
+    ],
+    [
+     6.6291,
+     0.013,
+     -78.0
+    ],
+    [
+     8.0,
+     0.001,
+     135.6
+    ]
+   ]
+  },
+  "3 deg": {
+   "omega_90": 0.851,
+   "table": [
+    [
+     0.05,
+     0.989,
+     -4.1
+    ],
+    [
+     0.0603,
+     0.987,
+     -5.3
+    ],
+    [
+     0.0728,
+     0.989,
+     -7.8
+    ],
+    [
+     0.0879,
+     0.982,
+     -9.8
+    ],
+    [
+     0.106,
+     0.973,
+     -12.9
+    ],
+    [
+     0.128,
+     0.971,
+     -17.3
+    ],
+    [
+     0.1544,
+     0.957,
+     -21.2
+    ],
+    [
+     0.1864,
+     0.959,
+     -28.3
+    ],
+    [
+     0.2249,
+     0.95,
+     -40.8
+    ],
+    [
+     0.2714,
+     0.95,
+     -58.6
+    ],
+    [
+     0.3276,
+     0.913,
+     -63.5
+    ],
+    [
+     0.3953,
+     0.867,
+     -68.7
+    ],
+    [
+     0.4771,
+     0.809,
+     -74.9
+    ],
+    [
+     0.5757,
+     0.88,
+     -77.2
+    ],
+    [
+     0.6948,
+     0.945,
+     -81.7
+    ],
+    [
+     0.8385,
+     0.915,
+     -89.3
+    ],
+    [
+     1.0118,
+     0.914,
+     -97.4
+    ],
+    [
+     1.2211,
+     0.752,
+     -107.6
+    ],
+    [
+     1.4736,
+     0.675,
+     -123.1
+    ],
+    [
+     1.7784,
+     0.495,
+     -134.5
+    ],
+    [
+     2.1461,
+     0.377,
+     -146.3
+    ],
+    [
+     2.5899,
+     0.289,
+     -161.6
+    ],
+    [
+     3.1255,
+     0.169,
+     -161.0
+    ],
+    [
+     3.7718,
+     0.083,
+     174.6
+    ],
+    [
+     4.5518,
+     0.044,
+     178.9
+    ],
+    [
+     5.4932,
+     0.046,
+     170.6
+    ],
+    [
+     6.6291,
+     0.013,
+     -114.7
+    ],
+    [
+     8.0,
+     0.013,
+     142.7
+    ]
+   ]
+  },
+  "5 deg": {
+   "omega_90": 1.071,
+   "table": [
+    [
+     0.05,
+     0.99,
+     -5.1
+    ],
+    [
+     0.0603,
+     0.988,
+     -7.3
+    ],
+    [
+     0.0728,
+     0.982,
+     -9.0
+    ],
+    [
+     0.0879,
+     0.976,
+     -13.2
+    ],
+    [
+     0.106,
+     0.974,
+     -16.7
+    ],
+    [
+     0.128,
+     0.962,
+     -21.8
+    ],
+    [
+     0.1544,
+     0.959,
+     -29.4
+    ],
+    [
+     0.1864,
+     0.958,
+     -36.9
+    ],
+    [
+     0.2249,
+     0.943,
+     -41.3
+    ],
+    [
+     0.2714,
+     0.932,
+     -44.1
+    ],
+    [
+     0.3276,
+     0.891,
+     -47.5
+    ],
+    [
+     0.3953,
+     0.897,
+     -49.6
+    ],
+    [
+     0.4771,
+     0.949,
+     -53.5
+    ],
+    [
+     0.5757,
+     1.037,
+     -57.5
+    ],
+    [
+     0.6948,
+     0.997,
+     -65.1
+    ],
+    [
+     0.8385,
+     0.89,
+     -74.8
+    ],
+    [
+     1.0118,
+     0.842,
+     -85.3
+    ],
+    [
+     1.2211,
+     0.775,
+     -100.7
+    ],
+    [
+     1.4736,
+     0.691,
+     -121.4
+    ],
+    [
+     1.7784,
+     0.51,
+     -146.6
+    ],
+    [
+     2.1461,
+     0.399,
+     -157.7
+    ],
+    [
+     2.5899,
+     0.275,
+     -168.1
+    ],
+    [
+     3.1255,
+     0.21,
+     -163.4
+    ],
+    [
+     3.7718,
+     0.135,
+     166.3
+    ],
+    [
+     4.5518,
+     0.105,
+     175.9
+    ],
+    [
+     5.4932,
+     0.08,
+     171.0
+    ],
+    [
+     6.6291,
+     0.03,
+     157.0
+    ],
+    [
+     8.0,
+     0.037,
+     150.2
+    ]
+   ]
+  },
+  "10 deg": {
+   "omega_90": 0.896,
+   "table": [
+    [
+     0.05,
+     0.99,
+     -7.7
+    ],
+    [
+     0.0603,
+     0.986,
+     -10.2
+    ],
+    [
+     0.0728,
+     0.981,
+     -13.6
+    ],
+    [
+     0.0879,
+     0.982,
+     -17.0
+    ],
+    [
+     0.106,
+     0.986,
+     -19.5
+    ],
+    [
+     0.128,
+     0.984,
+     -21.5
+    ],
+    [
+     0.1544,
+     0.984,
+     -23.0
+    ],
+    [
+     0.1864,
+     0.971,
+     -25.0
+    ],
+    [
+     0.2249,
+     0.953,
+     -27.2
+    ],
+    [
+     0.2714,
+     0.955,
+     -29.9
+    ],
+    [
+     0.3276,
+     0.974,
+     -33.6
+    ],
+    [
+     0.3953,
+     0.98,
+     -38.4
+    ],
+    [
+     0.4771,
+     1.001,
+     -43.9
+    ],
+    [
+     0.5757,
+     0.947,
+     -52.9
+    ],
+    [
+     0.6948,
+     0.889,
+     -63.7
+    ],
+    [
+     0.8385,
+     0.877,
+     -82.8
+    ],
+    [
+     1.0118,
+     0.762,
+     -103.3
+    ],
+    [
+     1.2211,
+     0.626,
+     -119.8
+    ],
+    [
+     1.4736,
+     0.471,
+     -146.0
+    ],
+    [
+     1.7784,
+     0.344,
+     -154.0
+    ],
+    [
+     2.1461,
+     0.233,
+     -176.6
+    ],
+    [
+     2.5899,
+     0.168,
+     175.9
+    ],
+    [
+     3.1255,
+     0.113,
+     173.6
+    ],
+    [
+     3.7718,
+     0.078,
+     161.5
+    ],
+    [
+     4.5518,
+     0.047,
+     147.4
+    ],
+    [
+     5.4932,
+     0.032,
+     106.5
+    ],
+    [
+     6.6291,
+     0.048,
+     127.5
+    ],
+    [
+     8.0,
+     0.017,
+     99.6
+    ]
+   ]
+  }
+ },
+ "dg_bandwidth_omega_90": {
+  "0.25 deg": 0.755,
+  "0.5 deg": 0.6,
+  "1 deg": 0.473,
+  "2 deg": 0.377,
+  "3 deg": 0.926,
+  "5 deg": 1.072,
+  "10 deg": 0.916
+ },
+ "steps": [
+  {
+   "amp_deg": 0.5,
+   "t10_s": 1.3916666666666666,
+   "t90_s": 4.758333333333333,
+   "overshoot_deg": -0.009,
+   "final_err_deg": -0.036,
+   "last10s_err_max_deg": 0.043,
+   "jet_s": 0.0,
+   "gimbal_max_deg": 0.14,
+   "gts_passes": 200,
+   "rcs_passes": 200,
+   "traps_q": 7,
+   "omegaq_err_max_dps": 0.06,
+   "rise_s": 3.37
+  },
+  {
+   "amp_deg": 1.0,
+   "t10_s": 1.7583333333333333,
+   "t90_s": 5.633333333333333,
+   "overshoot_deg": -0.002,
+   "final_err_deg": -0.026,
+   "last10s_err_max_deg": 0.033,
+   "jet_s": 0.0,
+   "gimbal_max_deg": 0.16,
+   "gts_passes": 200,
+   "rcs_passes": 200,
+   "traps_q": 7,
+   "omegaq_err_max_dps": 0.062,
+   "rise_s": 3.87
+  },
+  {
+   "amp_deg": 2.0,
+   "t10_s": 0.225,
+   "t90_s": 1.675,
+   "overshoot_deg": 1.342,
+   "final_err_deg": 0.058,
+   "last10s_err_max_deg": 0.058,
+   "jet_s": 0.48,
+   "gimbal_max_deg": 0.38,
+   "gts_passes": 199,
+   "rcs_passes": 201,
+   "traps_q": 8,
+   "omegaq_err_max_dps": 0.877,
+   "rise_s": 1.45
+  },
+  {
+   "amp_deg": 3.0,
+   "t10_s": 0.35833333333333334,
+   "t90_s": 3.7416666666666667,
+   "overshoot_deg": 0.107,
+   "final_err_deg": 0.03,
+   "last10s_err_max_deg": 0.044,
+   "jet_s": 0.4,
+   "gimbal_max_deg": 0.3,
+   "gts_passes": 199,
+   "rcs_passes": 201,
+   "traps_q": 7,
+   "omegaq_err_max_dps": 0.877,
+   "rise_s": 3.38
+  },
+  {
+   "amp_deg": 10.0,
+   "t10_s": 0.45,
+   "t90_s": 2.058333333333333,
+   "overshoot_deg": 2.226,
+   "final_err_deg": 0.049,
+   "last10s_err_max_deg": 0.049,
+   "jet_s": 4.01,
+   "gimbal_max_deg": 0.38,
+   "gts_passes": 195,
+   "rcs_passes": 205,
+   "traps_q": 10,
+   "omegaq_err_max_dps": 0.907,
+   "rise_s": 1.61
+  },
+  {
+   "amp_deg": 25.0,
+   "t10_s": 0.7166666666666667,
+   "t90_s": 2.7416666666666667,
+   "overshoot_deg": 3.022,
+   "final_err_deg": 0.017,
+   "last10s_err_max_deg": 0.045,
+   "jet_s": 8.61,
+   "gimbal_max_deg": 0.34,
+   "gts_passes": 190,
+   "rcs_passes": 210,
+   "traps_q": 8,
+   "omegaq_err_max_dps": 0.928,
+   "rise_s": 2.02
+  }
+ ],
+ "flown_omega_90_at_3deg": {
+  "A": 0.376,
+  "W1.25": 0.295,
+  "W1.611": 0.379,
+  "W2.5": 0.583,
+  "W4.2": 0.964,
+  "W6.3": 1.419,
+  "D": 1.304,
+  "DG": 0.926
+ },
+ "traces_from": "DG",
+ "forecast": {
+  "+0 m": {
+   "fail": 0,
+   "h_median": 0.002,
+   "h_max": 0.009,
+   "rcs_kg_from_380s_median": 1.72,
+   "gts_pass_fraction_median": 0.486,
+   "gimbal_max_deg_median": 0.76,
+   "gimbal_q_rms_deg_median": 0.207,
+   "omegaq_err_max_dps_median": 0.925,
+   "omegaq_err_rms_dps_median": 0.1054,
+   "aosq_err_rms_dps2_median": 0.0184,
+   "traps_qr_median": 16.5,
+   "per_flight": [
+    0.0043,
+    0.0022,
+    0.0,
+    0.0001,
+    0.0004,
+    0.0094,
+    0.0004,
+    0.0005,
+    0.0014,
+    0.0063,
+    0.0007,
+    0.0004,
+    0.0007,
+    0.0003,
+    0.0003,
+    0.0013,
+    0.0005,
+    0.0013,
+    0.0024,
+    0.005,
+    0.0044,
+    0.0028,
+    0.0006,
+    0.002,
+    0.004,
+    0.004,
+    0.0008,
+    0.0065,
+    0.0051,
+    0.0004,
+    0.0065,
+    0.0045,
+    0.0001,
+    0.0041,
+    0.0042,
+    0.001,
+    0.0008,
+    0.0041,
+    0.0004,
+    0.0003,
+    0.005,
+    0.0008,
+    0.0037,
+    0.002,
+    0.0018,
+    0.0,
+    0.0051,
+    0.0076
+   ]
+  },
+  "+1 m": {
+   "fail": 0,
+   "h_median": 0.003,
+   "h_max": 0.007,
+   "rcs_kg_from_380s_median": 1.71,
+   "gts_pass_fraction_median": 0.485,
+   "gimbal_max_deg_median": 0.74,
+   "gimbal_q_rms_deg_median": 0.207,
+   "omegaq_err_max_dps_median": 0.931,
+   "omegaq_err_rms_dps_median": 0.1057,
+   "aosq_err_rms_dps2_median": 0.02,
+   "traps_qr_median": 18.0,
+   "per_flight": [
+    0.0018,
+    0.007,
+    0.0015,
+    0.0033,
+    0.0,
+    0.0065,
+    0.0028,
+    0.0015,
+    0.0038,
+    0.0033,
+    0.0008,
+    0.0045,
+    0.0053,
+    0.0012,
+    0.002,
+    0.006,
+    0.0033,
+    0.0001,
+    0.0039,
+    0.0055,
+    0.0013,
+    0.003,
+    0.0032,
+    0.005,
+    0.0006,
+    0.0029,
+    0.0026,
+    0.0014,
+    0.0002,
+    0.0011,
+    0.0,
+    0.0046,
+    0.0014,
+    0.0027,
+    0.0008,
+    0.0062,
+    0.003,
+    0.004,
+    0.0041,
+    0.0064,
+    0.0003,
+    0.0002,
+    0.0026,
+    0.0004,
+    0.004,
+    0.0038,
+    0.0019,
+    0.0013
+   ]
+  },
+  "dh_median": 0.001,
+  "ring": {
+   "pairs": 230,
+   "period_s": 6.2,
+   "ratio": 0.61,
+   "zeta": 0.155,
+   "crossings_med": 5.0,
+   "late_extremum_med": 0.002
+  }
+ },
+ "sensitivity_traces_from": "W1.611",
+ "sensitivity_forecast": {
+  "+0 m": {
+   "fail": 0,
+   "h_median": 0.003,
+   "h_max": 0.008,
+   "rcs_kg_from_380s_median": 1.73,
+   "gts_pass_fraction_median": 0.486,
+   "gimbal_max_deg_median": 0.76,
+   "gimbal_q_rms_deg_median": 0.202,
+   "omegaq_err_max_dps_median": 0.919,
+   "omegaq_err_rms_dps_median": 0.1031,
+   "aosq_err_rms_dps2_median": 0.0165,
+   "traps_qr_median": 17.0,
+   "per_flight": [
+    0.004,
+    0.0044,
+    0.0078,
+    0.004,
+    0.0058,
+    0.0049,
+    0.0028,
+    0.0027,
+    0.0003,
+    0.0008,
+    0.0012,
+    0.0001,
+    0.0044,
+    0.001,
+    0.0003,
+    0.0004,
+    0.005,
+    0.0036,
+    0.0022,
+    0.0008,
+    0.0009,
+    0.0,
+    0.0011,
+    0.0002,
+    0.0008,
+    0.0012,
+    0.0037,
+    0.0029,
+    0.0037,
+    0.0001,
+    0.0044,
+    0.0049,
+    0.0034,
+    0.0013,
+    0.0054,
+    0.0048,
+    0.0003,
+    0.0001,
+    0.0051,
+    0.0058,
+    0.0054,
+    0.0001,
+    0.004,
+    0.0033,
+    0.0024,
+    0.0053,
+    0.0,
+    0.0001
+   ]
+  },
+  "+1 m": {
+   "fail": 0,
+   "h_median": 0.003,
+   "h_max": 0.007,
+   "rcs_kg_from_380s_median": 1.73,
+   "gts_pass_fraction_median": 0.485,
+   "gimbal_max_deg_median": 0.76,
+   "gimbal_q_rms_deg_median": 0.204,
+   "omegaq_err_max_dps_median": 0.918,
+   "omegaq_err_rms_dps_median": 0.1046,
+   "aosq_err_rms_dps2_median": 0.019,
+   "traps_qr_median": 18.0,
+   "per_flight": [
+    0.0003,
+    0.0003,
+    0.0014,
+    0.0009,
+    0.0013,
+    0.0061,
+    0.0063,
+    0.0029,
+    0.0002,
+    0.0004,
+    0.0039,
+    0.0006,
+    0.0057,
+    0.0071,
+    0.0069,
+    0.0034,
+    0.0001,
+    0.0044,
+    0.0068,
+    0.0033,
+    0.0006,
+    0.0036,
+    0.0,
+    0.0042,
+    0.0012,
+    0.0008,
+    0.0033,
+    0.001,
+    0.0001,
+    0.006,
+    0.0039,
+    0.0052,
+    0.0001,
+    0.004,
+    0.0014,
+    0.0035,
+    0.006,
+    0.0014,
+    0.0021,
+    0.0008,
+    0.0045,
+    0.0047,
+    0.0026,
+    0.0037,
+    0.0001,
+    0.0039,
+    0.0044,
+    0.0052
+   ]
+  },
+  "dh_median": 0.0,
+  "ring": {
+   "pairs": 198,
+   "period_s": 5.4,
+   "ratio": 0.622,
+   "zeta": 0.149,
+   "crossings_med": 3.0,
+   "late_extremum_med": 0.002
+  }
+ },
+ "swing_rule": "Written before flying: the 33 s swing counts as back if the flown ring after 410 s (analyze_dap.py ring_all) has a period of 25 s or more and a peak ratio of 0.2 or more (A: 34.5 s / 0.40; x1.611: 25.5 s / 0.41; x2.5: 20.8 s / 0.21; D: 12.0 s / 0.99; DG: 2.5 s / 0.82).",
+ "weakest_points": [
+  "No centre-of-mass offset, as DG: at zero gimbal the thrust passes through the centre of mass, so the only offset acceleration the estimator has to find is the gimbal's own; on Eagle it also had to find a moving offset.",
+  "The IMU is ideal apart from the CDU quantization (no drift, no misalignment); the stable member is the simulator's world frame; M11..M32 are recomputed every pass from the CDUs.",
+  "The pad loads LMTRAP, LMOMEGAN, LMKAOSN are the values ERASABLE_ASSIGNMENTS lists for the LM alone, not Apollo 11's load. The AOS high word is the double-precision value truncated (the AGC's unnormalised words can differ by one count).",
+  "The forecast plant has pitch and roll only and starts each descent at 380 s with zero estimates and the gimbal at zero; the flown arm carries the estimator's state (and any AOS error) from ignition.",
+  "Init, the 40 m switch and contact come from DG's traces (and the sensitivity arm's), not from this arm."
+ ]
+}

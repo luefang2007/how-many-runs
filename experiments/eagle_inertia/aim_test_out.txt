@@ -1,0 +1,34 @@
+patched /tmp/aimtest/aim/src/main.rs
+already patched: /tmp/aimtest/aim/src/main.rs
+second apply exit 1
+   Compiling apollo-lander-controller v0.1.0 (/tmp/aimtest/up)
+    Finished `release` profile [optimized] target(s) in 1.23s
+    Finished `release` profile [optimized] target(s) in 0.94s
+aim selftest: 17712 cases, worst |thrust direction - desired| 8.38e-16
+Eagle's touchdown trim (gq -1.517, gr +0.379 deg): body z aimed for vertical thrust [-0.02647, -0.00661, 0.99963] (tilt 1.564 deg); unaimed, the thrust leans [+0.02647, +0.00661, 0.99963]
+aim selftest ok
+selftest exit 0
+patched /tmp/aimtest/main.py
+patched /tmp/aimtest/main.py
+main.py patched and compiles
+already patched: /tmp/aimtest/main.py
+second apply exit 1
+118:        self.last_aim = (math.nan, math.nan)
+146:        if "gimbal_q" in state:
+147:            payload += struct.pack("<2d", float(state["gimbal_q"]), float(state["gimbal_r"]))
+151:            raw, _ = self.command_sock.recvfrom(64)
+154:                self.last_aim = struct.unpack("<2d", raw[48:64])
+355:_GUIDANCE_AIM = os.environ.get("APOLLO_GUIDANCE_AIM", "") == "1"
+356:if _GUIDANCE_AIM:
+360:def _aim_vals() -> dict[str, float]:
+361:    if not _GUIDANCE_AIM:
+363:    a = bridge.last_aim if bridge is not None else (math.nan, math.nan)
+450:    if _GUIDANCE_AIM and "lander.dge_state" not in read_names:
+511:        if _GUIDANCE_AIM:
+513:            state["gimbal_q"] = float(_gim[29])
+570:                **_aim_vals(),
+bridge test: 4000 exchanges; replies differing from upstream (aim off, or aim on without gimbal, or throttle and rate with aim on): 0
+aim on: worst |filtered angle - expected| 0.00e+00 rad; worst |thrust direction - upstream body z| 1.11e-15
+bridge test ok
+Elodin Quaternion @ v vs rotate(): worst 1.78e-15; quat_from_body_z carries body z to d: worst 2.22e-16
+quaternion convention ok

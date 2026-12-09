@@ -34,9 +34,34 @@ This repository contains files from other works.
                                    adapted from examples/apollo-lander/campaign.toml
                                    (paths, timeout, hooks, trace settings).
 
+   Modified, for the experiments of README section 7 only:
+     experiments/eagle_inertia/sim.py
+                                   examples/apollo-lander/sim.py with Eagle's moments
+                                   of inertia, the attitude loop's gains scaled, a port
+                                   of Luminary 099's attitude autopilot in place of the
+                                   PD, the descent engine on a trim gimbal, and Eagle's
+                                   centre-of-gravity offset. Each change is chosen by
+                                   an environment variable and marked "EXPERIMENT
+                                   (experiments/eagle_inertia)".
+     experiments/eagle_inertia/sim_v1.py ... sim_v5_DGE.py
+                                   earlier states of that file, each as it flew the
+                                   arms its name gives.
+     experiments/eagle_inertia/campaign_*.toml
+                                   adapted from examples/apollo-lander/campaign.toml.
+     experiments/eagle_inertia/patch_main_*.py, patch_controller_aim.py
+                                   scripts that edit apollo/main.py and
+                                   apollo/controller/src/main.rs in a working copy
+                                   when an arm flies. The files in apollo/ are not
+                                   changed.
+
 2. roboeval, the replication code of
    Lue Fang (2026), "What can a handful of initial conditions certify? Estimands,
    few-cluster limits and valid schedules for robot policy evaluation", working paper,
    https://doi.org/10.5281/zenodo.23632672. MIT licence.
    Four files are copied byte for byte into third_party/roboeval/;
    third_party/roboeval/PROVENANCE.md lists them with their hashes.
+
+3. Luminary 099, the Apollo 11 lunar module's flight software, as transcribed in
+   https://github.com/chrislgarry/Apollo-11 (marked public domain there).
+   experiments/eagle_inertia/lm_dap.py translates parts of its digital autopilot into
+   Python and cites each part by file and line.

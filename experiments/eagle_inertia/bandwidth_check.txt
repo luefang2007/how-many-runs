@@ -1,0 +1,6 @@
+check ship +0 m: model med 0.536 flown med 0.712 rms 0.183 max 0.238 | fail model 0 flown 0
+check ship +1 m: model med 0.984 flown med 1.095 rms 0.115 max 0.143 | fail model 16 flown 48
+ring ship: {'period_s': np.float64(32.9), 'zeta': np.float64(0.135), 'ratio': 0.652}
+check A    +0 m: model med 0.295 flown med 0.322 rms 0.029 max 0.037 | fail model 0 flown 0
+check A    +1 m: model med 0.322 flown med 0.348 rms 0.027 max 0.032 | fail model 0 flown 0
+ring A: {'period_s': np.float64(34.5), 'zeta': np.float64(0.288), 'ratio': 0.389}

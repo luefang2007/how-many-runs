@@ -1,0 +1,22 @@
+--- after the flight: dge_extra.py ---
+A     tilt max 395-425 s 23.42 | after 425 s: max 10.04, median 3.471 | after 440 s max 4.975 deg | |vx| max after 425 s 2.158, after 440 s 0.8762 m/s
+W2.5  tilt max 395-425 s 26.64 | after 425 s: max  4.76, median 0.183 | after 440 s max 0.218 deg | |vx| max after 425 s 0.257, after 440 s 0.0314 m/s
+D     tilt max 395-425 s 29.26 | after 425 s: max  1.46, median 0.895 | after 440 s max 1.344 deg | |vx| max after 425 s 0.076, after 440 s 0.0719 m/s
+DG    tilt max 395-425 s 29.33 | after 425 s: max  1.08, median 0.013 | after 440 s max 0.022 deg | |vx| max after 425 s 0.144, after 440 s 0.0016 m/s
+DGE   tilt max 395-425 s 29.47 | after 425 s: max  1.04, median 0.051 | after 440 s max 0.083 deg | |vx| max after 425 s 0.163, after 440 s 0.0090 m/s
+DGE estimator 380-410 s       OMEGAQ error rms 0.2036 deg/s (true pitch rate rms 2.7159), max |error| any run 1.398 | AOSQ error rms 0.0140 deg/s2 (true rms 0.0976), max 0.1181
+DGE estimator 410-425 s       OMEGAQ error rms 0.1199 deg/s (true pitch rate rms 2.4984), max |error| any run 0.933 | AOSQ error rms 0.0418 deg/s2 (true rms 0.4018), max 0.1363
+DGE estimator 425-440 s       OMEGAQ error rms 0.0507 deg/s (true pitch rate rms 0.1992), max |error| any run 0.142 | AOSQ error rms 0.0157 deg/s2 (true rms 0.1033), max 0.0605
+DGE estimator 440 s-contact   OMEGAQ error rms 0.0337 deg/s (true pitch rate rms 0.0296), max |error| any run 0.087 | AOSQ error rms 0.0120 deg/s2 (true rms 0.0432), max 0.0354
+touchdown |v_h| DGE - DG, flight by flight (96 pairs): median +0.0068, range +0.0006 to +0.0137 m/s; DGE higher in 96 of 96; DGE max 0.0151, DG max 0.0018 m/s
+DG   |vx| max / tilt max, median over the 96 runs: 425-440 s 0.1449 m/s / 1.082 deg | 440-450 s 0.0016 / 0.021 | 450 s-contact 0.0013 / 0.017
+DGE  |vx| max / tilt max, median over the 96 runs: 425-440 s 0.1661 m/s / 1.044 deg | 440-450 s 0.0088 / 0.090 | 450 s-contact 0.0073 / 0.060
+DGE trap corrections from 380 s to contact, median over the 96 runs: P 2.0, Q 20.5, R 16.0 (Q+R 36.5)
+--- after the flight: late_rcs_wsl.py (WSL, full traces) ---
+DGE 96 runs; RCS kg used, median (max) over runs: 380-410 s 1.44 (1.61) | 410-425 s 0.41 (0.57) | 425-440 s 0.000 (0.004) | 440 s-contact 0.000 (0.004)
+DGE after 425 s to contact: max 0.0043 kg per run; runs with any RCS use 23 of 96
+DG 96 runs; RCS kg used, median (max) over runs: 380-410 s 1.39 (1.50) | 410-425 s 0.37 (0.52) | 425-440 s 0.000 (0.004) | 440 s-contact 0.000 (0.004)
+DG after 425 s to contact: max 0.0043 kg per run; runs with any RCS use 25 of 96
+--- after the flight: dge_jets_wsl.py (WSL, full traces) ---
+96 runs: largest |OMEGAQ error| after 380 s median 1.095, max 1.398 deg/s; jets firing within 0.25 s of it in 96 runs
+largest |OMEGAQ error| with no jet use within ~0.6 s: median 0.120, max 0.181 deg/s

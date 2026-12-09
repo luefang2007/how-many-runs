@@ -1,0 +1,53 @@
+{
+  "workers": 12,
+  "timeout": "180s",
+  "retries": 0,
+  "cache_dir": null,
+  "scratch_dir": null,
+  "rampup": "auto",
+  "build": [
+    {
+      "command": "cargo",
+      "args": [
+        "build",
+        "--release",
+        "--manifest-path",
+        "apollo/controller/Cargo.toml"
+      ],
+      "cwd": null,
+      "env": {}
+    }
+  ],
+  "env": {
+    "APOLLO_INERTIA_VARIANT": "B",
+    "APOLLO_TRACE_CSV": "out/ei_B/trace_{run_id}.csv",
+    "APOLLO_TRACE_EVERY": "5"
+  },
+  "resources": {
+    "bind_ip": "::",
+    "port_stride": 40,
+    "db_port": 2260,
+    "ports": {
+      "command": 9032,
+      "state": 9033
+    }
+  },
+  "hooks": {
+    "post_run": "hooks/score.py",
+    "post_campaign": null
+  },
+  "params_delivery": null,
+  "retention": {
+    "keep_run_db": "never",
+    "prune_on_pass": [],
+    "prune_on_fail": [],
+    "compact_run_db": true
+  },
+  "quality": {
+    "max_behind_deadline_frac": null,
+    "max_real_time_factor": null,
+    "fail_on_degraded": false
+  },
+  "continue_on_error": true,
+  "fail_on_run_errors": false
+}

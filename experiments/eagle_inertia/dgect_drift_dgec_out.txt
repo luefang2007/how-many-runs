@@ -1,0 +1,15 @@
+runs paired 96 (DGECT - DGEC; rcs = propellant used since the start)
+t  10 s: x    -1.15 m  y   -0.57 m  vx  -0.299  vy  -0.096 m/s  alt    -2.5 m  pitch  +1.35 deg  rcs  -0.07 kg  (n 96)
+t  30 s: x   -10.51 m  y   -2.63 m  vx  -0.565  vy  -0.094 m/s  alt   -24.5 m  pitch  +1.44 deg  rcs  -0.02 kg  (n 96)
+t  60 s: x   -34.20 m  y   -5.84 m  vx  -0.968  vy  -0.102 m/s  alt  -121.8 m  pitch  +1.44 deg  rcs  -0.02 kg  (n 96)
+t  90 s: x   -39.20 m  y   -7.85 m  vx  +0.347  vy  -0.116 m/s  alt  -211.8 m  pitch  +1.81 deg  rcs  +0.66 kg  (n 96)
+t 120 s: x   -52.55 m  y  -10.52 m  vx  -0.120  vy  -0.040 m/s  alt  -136.9 m  pitch  +0.89 deg  rcs  +0.75 kg  (n 96)
+t 180 s: x   -59.32 m  y  -13.97 m  vx  -0.116  vy  -0.043 m/s  alt   -12.7 m  pitch  +0.27 deg  rcs  +0.69 kg  (n 96)
+t 240 s: x   -66.60 m  y  -16.39 m  vx  -0.038  vy  -0.027 m/s  alt    -4.3 m  pitch  -0.58 deg  rcs  +0.72 kg  (n 96)
+t 300 s: x   -72.82 m  y  -18.03 m  vx  -0.071  vy  -0.024 m/s  alt    -1.9 m  pitch  +0.00 deg  rcs  +0.75 kg  (n 96)
+t 360 s: x   -79.63 m  y  -19.54 m  vx  -0.126  vy  -0.027 m/s  alt    -0.8 m  pitch  -0.11 deg  rcs  +0.94 kg  (n 96)
+t 400 s: x   -84.36 m  y  -20.93 m  vx  -0.151  vy  -0.037 m/s  alt    -0.3 m  pitch  +0.05 deg  rcs  +0.94 kg  (n 96)
+t 440 s: x   -95.36 m  y  -22.61 m  vx  -0.181  vy  -0.044 m/s  alt    -0.5 m  pitch  -0.03 deg  rcs  +1.12 kg  (n 96)
+contact: x median -99.09 m (range -179.9 to -35.2; IQR -114.0 to -83.4), y median -23.50 m (range -30.4 to -17.4); rcs used +1.12 kg
+DGEC lean not cancelled (gimbal - aim, deg; median over runs of the phase mean): 0-10 s Q -1.476 R +0.363 | 10-60 s Q -1.462 R +0.368 | 60-120 s Q -1.536 R +0.369 | 120-300 s Q -1.523 R +0.375 | 300-400 s Q -1.534 R +0.378 | 400-440 s Q -1.605 R +0.378 | 440-470 s Q -1.518 R +0.379
+DGECT lean not cancelled (gimbal - aim, deg; median over runs of the phase mean): 0-10 s Q -0.015 R -0.001 | 10-60 s Q -0.001 R +0.002 | 60-120 s Q -0.026 R +0.002 | 120-300 s Q +0.005 R +0.001 | 300-400 s Q -0.005 R +0.000 | 400-440 s Q -0.030 R -0.001 | 440-470 s Q +0.039 R +0.001

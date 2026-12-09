@@ -1,0 +1,46 @@
+{
+ "arm": "D",
+ "runs": 96,
+ "status": {
+  "ok": 96
+ },
+ "udp_timeouts": 0,
+ "fail_0": 0,
+ "h_med_0": 0.054,
+ "h_max_0": 0.075,
+ "fail_1": 0,
+ "h_med_1": 0.052,
+ "h_max_1": 0.08,
+ "dh_med": -0.001,
+ "dh_absmed": 0.01,
+ "dh_range": [
+  -0.05,
+  0.039
+ ],
+ "rcs_used_med": 36.33,
+ "rcs_used_range": [
+  31.6,
+  41.8
+ ],
+ "t_td_med": 459.57,
+ "pitch_rmse_med": 10.526,
+ "vtd_med": 0.5,
+ "upright_min": 0.9996,
+ "reasons": {},
+ "rcs_from_380_med": 3.13,
+ "ring_all": {
+  "pairs": 277,
+  "period_s": 12.0,
+  "ratio": 0.994,
+  "zeta": 0.002
+ },
+ "ring_floor_0.02": {
+  "pairs": 247,
+  "period_s": 12.0,
+  "ratio": 0.993,
+  "zeta": 0.002
+ },
+ "crossings_med": 7.0,
+ "first_peak_med": 0.028,
+ "late_extremum_med": 0.064
+}

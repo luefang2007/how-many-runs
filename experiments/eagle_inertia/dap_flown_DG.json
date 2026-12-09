@@ -1,0 +1,62 @@
+{
+ "arm": "DG",
+ "runs": 96,
+ "status": {
+  "ok": 96
+ },
+ "udp_timeouts": 0,
+ "fail_0": 0,
+ "h_med_0": 0.001,
+ "h_max_0": 0.002,
+ "fail_1": 0,
+ "h_med_1": 0.001,
+ "h_max_1": 0.002,
+ "dh_med": -0.0,
+ "dh_absmed": 0.0,
+ "dh_range": [
+  -0.001,
+  0.002
+ ],
+ "rcs_used_med": 26.93,
+ "rcs_used_range": [
+  23.5,
+  31.6
+ ],
+ "t_td_med": 459.25,
+ "pitch_rmse_med": 10.582,
+ "vtd_med": 0.499,
+ "upright_min": 1.0,
+ "reasons": {},
+ "rcs_from_380_med": 1.76,
+ "ring_all": {
+  "pairs": 657,
+  "period_s": 2.5,
+  "ratio": 0.817,
+  "zeta": 0.064
+ },
+ "ring_floor_0.02": {
+  "pairs": 6,
+  "period_s": 17.1,
+  "ratio": 0.284,
+  "zeta": 0.372
+ },
+ "crossings_med": 17.0,
+ "first_peak_med": 0.039,
+ "late_extremum_med": 0.001,
+ "dg": {
+  "gts_pass_fraction_from_380_med": 0.485,
+  "gts_pass_fraction_whole_med": 0.464,
+  "gimbal_max_from_380_deg_med": 0.77,
+  "gimbal_max_from_380_deg_max": 0.82,
+  "gimbal_q_rms_from_380_deg_med": 0.199,
+  "gimbal_max_whole_deg_med": 0.92,
+  "gimbal_max_whole_deg_max": 1.04,
+  "gimbal_q_at_380_deg_absmed": 0.045,
+  "timegmbl_from_380_med": 5.0,
+  "notallow_from_380_total": 0,
+  "notallow_whole_total": 10,
+  "allowgts_frac_from_380_min": 1.0,
+  "allowgts_frac_whole_med": 0.9997,
+  "runs": 96
+ }
+}

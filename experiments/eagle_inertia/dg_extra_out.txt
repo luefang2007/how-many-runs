@@ -1,0 +1,15 @@
+
+--- after the flight: dg_extra.py ---
+A     tilt max 395-425 s 23.42 | after 425 s: max 10.04, median  3.47 | after 440 s max  4.97 deg | |vx| max after 425 s 2.158, after 440 s 0.876 m/s
+W2.5  tilt max 395-425 s 26.64 | after 425 s: max  4.76, median  0.18 | after 440 s max  0.22 deg | |vx| max after 425 s 0.257, after 440 s 0.031 m/s
+D     tilt max 395-425 s 29.26 | after 425 s: max  1.46, median  0.89 | after 440 s max  1.34 deg | |vx| max after 425 s 0.076, after 440 s 0.072 m/s
+DG    tilt max 395-425 s 29.33 | after 425 s: max  1.08, median  0.01 | after 440 s max  0.02 deg | |vx| max after 425 s 0.144, after 440 s 0.002 m/s
+sinusoid 1.0 deg | 0.3 rad/s: phase  -38.4, max err 0.67 deg, jets 0.00 s/min | 0.38 rad/s: phase  -60.1, max err 1.00 deg, jets 0.00 s/min | 0.47 rad/s: phase  -89.4, max err 1.31 deg, jets 0.00 s/min | 0.6 rad/s: phase -126.4, max err 1.45 deg, jets 0.00 s/min
+sinusoid 1.5 deg | 0.3 rad/s: phase  -48.9, max err 1.22 deg, jets 0.00 s/min | 0.38 rad/s: phase  -78.6, max err 1.80 deg, jets 0.00 s/min | 0.47 rad/s: phase -107.8, max err 2.11 deg, jets 0.00 s/min | 0.6 rad/s: phase -132.5, max err 2.31 deg, jets 0.13 s/min
+sinusoid 2.0 deg | 0.3 rad/s: phase  -59.4, max err 1.95 deg, jets 0.00 s/min | 0.38 rad/s: phase  -91.2, max err 2.59 deg, jets 0.00 s/min | 0.47 rad/s: phase -113.0, max err 2.72 deg, jets 0.22 s/min | 0.6 rad/s: phase -130.9, max err 2.95 deg, jets 0.89 s/min
+sinusoid 2.5 deg | 0.3 rad/s: phase  -69.4, max err 2.72 deg, jets 0.00 s/min | 0.38 rad/s: phase  -76.7, max err 3.10 deg, jets 1.27 s/min | 0.47 rad/s: phase  -80.7, max err 3.11 deg, jets 2.71 s/min | 0.6 rad/s: phase  -88.3, max err 3.27 deg, jets 5.59 s/min
+--- after the flight: late_rcs_wsl.py (WSL, full traces) ---
+DG 96 runs; RCS kg used, median (max) over runs: 380-410 s 1.39 (1.50) | 410-425 s 0.37 (0.52) | 425-440 s 0.000 (0.004) | 440 s-contact 0.000 (0.004)
+DG after 425 s to contact: max 0.0043 kg per run; runs with any RCS use 25 of 96
+D 96 runs; RCS kg used, median (max) over runs: 380-410 s 1.93 (2.18) | 410-425 s 0.77 (0.87) | 425-440 s 0.223 (0.302) | 440 s-contact 0.229 (0.376)
+D after 425 s to contact: max 0.6777 kg per run; runs with any RCS use 96 of 96

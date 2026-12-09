@@ -1,0 +1,43 @@
+runs 96 statuses {'ok': 96} | soft 96 | udp timeouts 0
+1. touchdown horizontal speed: DGECT - DGE median -0.0007, range -0.0116 to +0.0130; DGECT lower in 53 of 96
+1. touchdown horizontal speed: DGECT - DGEC median -0.1742, range -0.1824 to -0.1622; DGECT lower in 96 of 96
+   DGECT median +0.0067, range +0.0006 to +0.0170 | DGE median +0.0074, range +0.0017 to +0.0151 | DGEC median +0.1810, range +0.1748 to +0.1869
+   +0 m: DGECT median 0.0063, max 0.0164
+   +1 m: DGECT median 0.0073, max 0.0170
+
+2. td_x_m                 DGECT - DGE: median -0.363, range -16.278 to +26.593 | DGECT - DGEC: median -99.103, range -179.919 to -35.238 | DGECT median +13.92, range -1150.87 to +1326.63
+2. td_y_m                 DGECT - DGE: median +0.724, range -5.674 to +6.053 | DGECT - DGEC: median -23.507, range -30.380 to -17.429 | DGECT median +0.21, range -11.97 to +14.29
+2. downrange_miss_m       DGECT - DGE: median -0.951, range -26.589 to +9.718 | DGECT - DGEC: median -43.565, range -180.124 to +144.176 | DGECT median +338.25, range +11.08 to +1326.63
+2. traj_rmse_m            DGECT - DGE: median +1.181, range -49.188 to +18.315 | DGECT - DGEC: median -42.169, range -101.375 to +30.831 | DGECT median +128.87, range +84.63 to +253.14
+2. t_touchdown_s          DGECT - DGE: median +0.025, range -0.350 to +0.450 | DGECT - DGEC: median -0.925, range -1.275 to -0.525 | DGECT median +459.22, range +457.87 to +460.57
+2. rcs_fuel_remaining_kg  DGECT - DGE: median +0.068, range -1.776 to +1.671 | DGECT - DGEC: median -1.122, range -3.969 to +2.008 | DGECT median +221.87, range +164.30 to +290.21
+2. fuel_remaining_kg      DGECT - DGE: median +0.077, range -1.792 to +2.402 | DGECT - DGEC: median -0.734, range -4.968 to +4.631 | DGECT median +350.93, range +164.19 to +531.66
+2. touchdown_speed_mps    DGECT - DGE: median +0.000, range -0.000 to +0.000 | DGECT - DGEC: median +0.001, range +0.001 to +0.001 | DGECT median +0.50, range +0.50 to +0.50
+2. pitch_rmse_deg         DGECT - DGE: median -0.084, range -0.280 to +0.039 | DGECT - DGEC: median +0.341, range -0.172 to +0.820 | DGECT median +10.48, range +9.98 to +11.04
+   td_x DGECT - DGE: IQR -3.16 to +1.88 m; |dx| <= 10 m in 89 of 96; DGEC - DGE IQR +81.63 to +112.41 m
+   +0 m: td_x DGECT - DGE median -0.63 m, td_y +0.94 m
+   +1 m: td_x DGECT - DGE median +0.27 m, td_y +0.50 m
+
+3. hover tilt (median pitch from 440 s): DGECT median +1.558, range +1.527 to +1.577 deg | DGEC median +1.567, range +1.554 to +1.588 deg | DGE median +0.037, range +0.018 to +0.073 deg
+   DGECT - DGEC paired: median -0.009, range -0.049 to +0.009 deg | pitch + trim Q at contact: median +0.041, range +0.010 to +0.059 deg | pitch + aim Q at contact: median +0.016, range -0.018 to +0.039 deg
+4. drift from 440 s: vx median +0.0002, range -0.0073 to +0.0052 | vy median +0.0025, range -0.0115 to +0.0122 | at contact vx median +0.0017, range -0.0063 to +0.0129 vy median +0.0017, range -0.0148 to +0.0167
+   lean left from 440 s (gimbal - aim mean): Q median +0.0393, range +0.0281 to +0.0577 deg, R median +0.0006, range -0.0113 to +0.0086 deg | closed form g tan(lean) / 0.25: vx median -0.0044, range -0.0065 to -0.0032 vy median +0.0001, range -0.0013 to +0.0010
+   correlation over runs, flown vx from 440 s vs the closed form: 0.322
+   wiggle about the drift (max |vx - median| from 440 s): DGECT median +0.0055, range +0.0023 to +0.0129 | DGE median +0.0043, range +0.0020 to +0.0152 | max |vx| from 440 s DGECT median +0.0070, range +0.0031 to +0.0149 DGE median +0.0093, range +0.0024 to +0.0219
+
+5. aimed with (filtered gimbal) minus the trim: from 380 s max median +0.1747, range +0.1405 to +0.2081 | whole descent max median +0.2010, range +0.1781 to +0.3160 | Q rms median +0.0646, range +0.0533 to +0.0978 | rows without an aim 96 (max per run 1 )
+   at contact: aim Q median -1.5418, range -1.5503 to -1.5331 | trim Q median -1.5172, range -1.5172 to -1.5168 | aim R median +0.3787, range +0.3733 to +0.3866 | trim R median +0.3792, range +0.3792 to +0.3793
+   gimbal minus trim from 380 s: max median +0.722, range +0.654 to +0.776 | Q rms median +0.1925, range +0.1722 to +0.2151 | whole descent max median +0.964, range +0.925 to +1.023
+6. first 10 s: RCS used median +1.839, range +0.198 to +3.943 kg | max |aim Q - trim Q| median +0.0229, range +0.0065 to +0.0659 deg
+6. first 30 s: RCS used median +3.100, range +1.236 to +6.563 kg | max |aim Q - trim Q| median +0.0346, range +0.0128 to +0.1560 deg
+6. first 120 s: RCS used median +9.755, range +7.038 to +13.495 kg | max |aim Q - trim Q| median +0.1326, range +0.0763 to +0.2226 deg
+
+7. wq_err_rms_380   DGECT 0.1406 | DGEC 0.1296 | DGE 0.1394
+7. wq_err_max_380   DGECT 1.099 | DGEC 1.102 | DGE 1.095
+7. aq_err_rms_380   DGECT 0.0234 | DGEC 0.0211 | DGE 0.0231
+7. aq_true_rms_380  DGECT 0.1918 | DGEC 0.1867 | DGE 0.1901
+7. ar_err_rms_380   DGECT 0.0138 | DGEC 0.0142 | DGE 0.0154
+7. aq_err_rms_all   DGECT 0.0552 | DGEC 0.0555 | DGE 0.0559
+   DGECT Q+R trap corrections from 380 s: median 37.0 | whole descent P, Q, R medians 27.0, 203.5, 126.0
+   DGEC Q+R trap corrections from 380 s: median 36.0 | whole descent P, Q, R medians 26.0, 201.0, 124.0
+   DGE Q+R trap corrections from 380 s: median 36.5 | whole descent P, Q, R medians 19.0, 203.0, 128.0

@@ -16,12 +16,17 @@ which asks the same question of robot-policy evaluations. It contains:
   (`campaigns/`, `results/`);
 - `analysis/landing_radar.py`, which reads Apollo 11's landing-radar record for the
   altitude error the lunar module flew with;
-- `analysis/compute.py`, which recomputes every number in this file from those records.
+- `analysis/compute.py`, which recomputes every number of sections 1 to 6 from those
+  records;
+- `experiments/eagle_inertia/`, 14 more campaigns (2,256 flights) that fly the example on
+  Eagle's moments of inertia and with a port of Luminary 099's attitude autopilot, with
+  their forecasts, scripts and records.
 
 Built on Elodin 0.21.1: the released command-line tool and Python package, and the
 example's files from commit `e4351a1`, 11 commits after the `v0.21.1` tag (nothing under
-`examples/apollo-lander/` differs between the two). The example's plant, flight
-software and soft-landing criterion are used unchanged. Below, a descent *lands* when
+`examples/apollo-lander/` differs between the two). Sections 1 to 6 use the example's
+plant, flight software and soft-landing criterion unchanged; section 7 changes the plant,
+and in one arm the guidance, in a working copy. Below, a descent *lands* when
 it meets that criterion: it touches down at no more than 3 m/s vertically and 1 m/s
 horizontally, within about 20° of upright, with propellant left.
 
@@ -87,6 +92,18 @@ every two seconds fails none of 192 flights, one with a correlation time of 20 s
 12, and one held for the whole descent fails 22.
 ([6](#6-the-altitude-error-apollo-11-flew-with))
 
+**Where does the swing come from?** From the example's attitude loop. The guidance nulls
+horizontal speed through a proportional loop (0.25 per second) that acts by tilting the
+lander, and the PD that tilts it has a natural frequency of 0.239 rad/s, set against a
+pitch inertia 2.6 times Eagle's. Two loops of one speed, one inside the other, ring
+together. Give the lander Eagle's inertia (Apollo 11 Mission Report, Table A-I) with the
+gains unchanged, and each peak of the swing is 40% of the one before instead of 68%: the
+1,008 flights of the altimeter sweep all land, where 304 fail as shipped. With a port of
+Luminary 099's attitude autopilot (on/off jets, the trim gimbal, its own rate estimates)
+the swing is gone, and one metre of error moves no touchdown by more than about 0.01 m/s,
+where as shipped it moves every one by 0.36 to 0.41 m/s. So that sensitivity is the
+example's, not Eagle's. ([7](#7-where-the-swing-comes-from))
+
 **So how many runs before you can trust a landing rate?** 299 clean runs for 99%,
 2,218 for three sigma, provided they are independent draws for one fixed design and
 every planned run is counted. Whether to trust the rate is a second question, and more
@@ -95,7 +112,8 @@ input of which one metre fails every descent tested. What showed that here was n
 larger campaign. It was a paired sweep of one input the spec does not have, 48
 descents at 21 values, 15 minutes of flying against the certificate's 55. Grounding
 that input in Apollo 11's record then changed what has to be modelled: less how large
-the error is than how long it lasts.
+the error is than how long it lasts. Asking why the error mattered at all led to the
+example's own tuning: on Eagle's inertia it hardly does.
 
 ## 1. Does the nominal descent match Apollo 11?
 
@@ -428,7 +446,8 @@ violation. What the traces show is that in these descents a soft landing is a
 touchdown that falls in the part of a swing where the speed is under the limit. The 13
 dispersions hardly move it: across the 3,400 certification runs the touchdown time
 spans 0.62 s. That is consistent with a record that has no failure and whose worst
-touchdown still uses 86% of the limit. The next campaign tests it directly.
+touchdown still uses 86% of the limit. The next campaign tests it directly; section 7
+finds where the swing comes from.
 
 ### One metre the box leaves out
 
@@ -506,7 +525,7 @@ What the table says about the lander:
 
 ![How wrong can the altimeter be?](figures/altitude_en.jpg)
 
-A design that lands slower depends on the instant too. In the A/B of section 7 the design
+A design that lands slower depends on the instant too. In the A/B of section 8 the design
 with attitude gain 0.050 touches down at a median of 0.03 m/s, the default at 0.72.
 `altimeter_damped` flies 12 of the errors on it, the same 48 descents at each. I had
 no trace of this design, so before the flights I wrote only an expectation: it lands at
@@ -848,7 +867,282 @@ start), were flown again from their plan rows (`repairs/`), and all 16 landed.
 both sides. Without the rule, the two campaigns would have read as 5 and 9 failures of
 the flight software.
 
-## 7. Tools
+## 7. Where the swing comes from
+
+Section 5 found that a soft landing here is a touchdown that falls in the right part of a
+swing. Below 40 m the horizontal velocity rings with a 33-second period, and one metre of
+altimeter error moves touchdown onto the fast part of it. This section asks where the
+swing comes from, and whether Eagle would have had it. In short, it comes from the
+example's attitude loop, which is no faster than the guidance loop it serves. On Eagle's
+moments of inertia, with the same gains, the swing dies out much faster. With a port of
+Luminary 099's attitude autopilot it is gone. Either way, one metre of altimeter error no
+longer decides a landing.
+
+That rests on 14 campaigns and 2,256 flights of the 48 descents of `replay`: 13 campaigns
+fly each descent with no altimeter error and with +1 m, one at 21 errors from −8 to +8 m.
+Each arm changes the example in a working copy; `apollo/` is not changed. Before each arm
+flew I wrote down what it would do.
+[`experiments/eagle_inertia`](experiments/eagle_inertia/README.md) has the forecasts,
+their hashes and the times they were written, with every script, log and record.
+
+![Is the 33-second swing the lunar module's?](figures/swing_en.jpg)
+
+### The example's lander is harder to turn than Eagle
+
+![Is the simulated Eagle as hard to turn?](figures/inertia_en.jpg)
+
+`sim.py` gives the lander moments of inertia of 78,000, 72,000 and 45,000 kg·m² (roll,
+pitch, yaw), described as "representative" of "a 7m tall, 4m wide vehicle", and scales
+them with mass as propellant burns. Its touchdown mass is Eagle's to within 5%. Its pitch
+inertia at touchdown is 2.57 to 2.62 times Eagle's 18,530 kg·m² (Apollo 11 Mission
+Report, Table A-I) across the 3,400 certified descents; roll is 2.35 to 2.39 times
+Eagle's, yaw 1.74 to 1.78. Attitude is held by a PD in the sim whose damping was "sized
+for ~0.85 damping ratio" against that inertia. At nominal touchdown its pitch loop has a
+natural frequency of 0.239 rad/s and a damping ratio of 0.913.
+
+Three arms separate the inertia from the gains:
+
+- `base`: the example as shipped;
+- `A`: each axis's inertia scaled to Eagle's at nominal touchdown (in pitch, from 48,078
+  to 18,530 kg·m²), the gains unchanged, which makes the pitch loop faster and
+  overdamped (0.385 rad/s, damping ratio 1.47);
+- `B`: Eagle's inertia with the gains scaled by the same factors, which leaves the loop
+  as shipped.
+
+| arm | fail of 48: no error | +1 m | median horizontal speed at touchdown, m/s: no error | +1 m | change from the 1 m, paired | swing period | each peak over the one before | RCS propellant used |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `base` | 0 | 48 | 0.712 | 1.095 | +0.385 | 33.2 s | 0.68 | 24.7 kg |
+| `A` | 0 | 0 | 0.322 | 0.348 | +0.027 | 34.5 s | 0.40 | 8.7 kg |
+| `B` | 0 | 48 | 0.710 | 1.095 | +0.387 | 33.2 s | 0.68 | 9.8 kg |
+
+The swing is measured on the 48 flights with no error, from the peaks of the downrange
+velocity after 410 s: the period is twice the median time between successive peaks, and
+the ratio is the median of each peak over the one before, half a period earlier. The
+change from the 1 m is the median, over the 48 descents, of the touchdown speed with the
+error minus the speed without it.
+
+B flies as the example does, to within 0.025 m/s, on 0.39 to 0.42 of its RCS propellant.
+What sets the swing is the gains relative to the inertia. A's swing loses 60% of its
+amplitude every half cycle instead of 32%, so moving the touchdown no longer finds a fast
+part of it: a metre of error moves A's touchdowns by 0.027 m/s (median), against 0.385 as
+shipped. Flown over the whole altimeter sweep of section 5, 21 errors from −8 to +8 m on
+the same 48 descents, A fails 0 of 1,008 flights; as shipped, 304 of the same 1,008 fail.
+A's fastest touchdown is 0.77 m/s, at +8 m.
+
+![With Eagle's inertia, does the altimeter error still matter?](figures/altitude_inertia_en.jpg)
+
+My first forecast (`prediction.json`, from the pitch loop linearized at touchdown) had B
+fly as shipped, and A fail 36 of 48 at +1 m with a shorter, better damped swing (30 s,
+damping ratio 0.18). B came out as forecast. Two of its 96 flights differ from the
+shipped ones by more than the 0.02 m/s the forecast allowed, by 0.021 and 0.025 m/s;
+each touches down one 0.025 s step away from its twin. A had the direction and not the
+size: no flight failed, and the swing came out longer and more damped (34.5 s, damping
+ratio 0.28). For the sweep (`sweep_prediction.json`) I read
+A's touchdowns off its own error-free traces, as `scripts/predict.py` does in section 5,
+and forecast no failure at any error. None failed, and each forecast touchdown speed was
+within 0.015 m/s of the flown one. Above zero that method reads touchdown off a descent
+already flown, which leaves little to get wrong. The test is the half below zero, where
+it runs a fitted swing up to 16 s past the end of the trace; there it was within 0.007
+m/s.
+
+### Two loops of one speed
+
+The guidance nulls horizontal speed with a proportional loop (`HSPEED_GAIN`, 0.25 per
+second) that acts through attitude. It asks for an acceleration, the attitude loop tilts
+the lander to give it, and the tilted thrust accelerates the lander. If the tilt came at
+once, a speed error would die away with a time constant of 4 s and never overshoot. The
+attitude loop puts a second-order lag inside the speed loop. Linearized near touchdown,
+the pair is the third-order loop
+
+```
+s³ + 2ζω s² + ω² s + 0.25 ω² = 0
+```
+
+where ω and ζ are the attitude loop's natural frequency and damping ratio. With the
+shipped loop (ω = 0.239 rad/s, ζ = 0.913) its complex pair has a period of 32.9 s and
+keeps 0.65 of its amplitude every half cycle; flown, the swing is 33.2 s and 0.68. The
+attitude loop is no faster than the loop it serves (0.239 against 0.25), and two loops of
+one speed, one inside the other, ring together.
+
+A faster attitude loop should then remove the swing. The bandwidth arms test that on
+Eagle's inertia: the PD's natural frequency stepped to 1.25, 1.611, 2.5, 4.2 and 6.3 times
+the shipped one, its damping ratio kept at 0.913, the same 96 flights each. Before they
+flew I wrote down from the model what each swing would be (`bandwidth_prediction.json`).
+
+| attitude loop, rad/s | × the speed loop | swing forecast: period, each peak over the one before | flown | median touchdown speed, m/s: no error | +1 m | change from the 1 m, paired | RCS propellant used |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 0.239, as shipped (`B`) | 0.96 | 32.9 s, 0.65 * | 33.2 s, 0.68 | 0.710 | 1.095 | +0.387 | 9.8 kg |
+| 0.299 | 1.2 | 29.0 s, 0.53 | 29.2 s, 0.54 | 0.021 | 0.243 | +0.227 | 11.1 kg |
+| 0.385 | 1.5 | 25.4 s, 0.39 | 25.5 s, 0.41 | 0.110 | 0.095 | −0.016 | 13.7 kg |
+| 0.598 | 2.4 | 20.9 s, 0.20 | 20.8 s, 0.21 | 0.001 | 0.000 | −0.001 | 20.4 kg |
+| 1.005 | 4.0 | 19.7 s, 0.03 | 19.2 s, 0.04 | 0.000 | 0.000 | 0.000 | 28.4 kg |
+| 1.507 | 6.0 | no swing | no swing | 0.000 | 0.000 | 0.000 | 35.1 kg |
+
+\* The model applied to the shipped loop after it had flown, as a check.
+
+All five swings came out as forecast, within 0.5 s and 0.02, and no flight failed. Once
+the attitude loop is 2.4 times as fast as the speed loop, a fifth of the swing is left
+after each half cycle; at 4 times, 4%; at 6 times there is no swing. The touchdown speeds
+were forecast well for the three fastest arms. At 1.25 times the model put the effect of
+a metre of error at 0.055 m/s, and it was 0.227. The model integrates the loop from 380 s
+on A's traces, a limitation the forecast itself named, and on the arms already flown it
+had shown the same bias for slow loops: as shipped it gives 16 failures at +1 m, not 48.
+
+The swing is not set by the attitude loop's lag alone. At 1.25 times, the lag 2ζ/ω is
+6.1 s, shorter than A's 7.6 s, and that arm still swings more than A (0.54 of each peak
+left against 0.40). It takes the whole third-order loop, ω and ζ together, to say how
+much a design swings. The price of a faster loop is RCS propellant, which the sim
+burns in proportion to torque: 20 to 35 kg a landing for the fastest three arms, against
+10 kg for the shipped loop on Eagle's inertia.
+
+### Luminary 099's autopilot
+
+Eagle did not fly a PD. Its attitude was held by the digital autopilot of Luminary 099,
+the lunar module's flight software: on/off jets, timed every 100 ms, and in powered
+descent a trim gimbal that tilts the descent engine at 0.2°/s. `lm_dap.py` ports the parts
+that matter here from the AGC source, each cited by file and line. They are the jet-time
+law (TJETLAW) with its mass-dependent parameters (1/ACCS, 1/ACCONT), pitch and roll on the
+skewed U and V axes, the AGC's jet timing, the trim gimbal's law (GTS), and the estimator
+that derives body rates and the offset acceleration (AOS) from the IMU's quantized angles.
+`test_lm_dap.py` checks the port against cases worked from the source, and the version the
+sim runs against a line-by-line reference, tick by tick. Three arms add it in steps, each
+on Eagle's inertia:
+
+- `D`: the jets alone, with the 1.0° deadband that P63 sets, the true body rates and no
+  trim gimbal;
+- `DG`: D with the trim gimbal, and Luminary's logic for handing each axis to the gimbal
+  or the jets;
+- `DGE`: DG with the rates and AOS from Luminary's own estimator, which the autopilot
+  reads instead of the truth.
+
+An on/off autopilot has no single natural frequency. As a stand-in I measured ω₉₀, the
+frequency at which pitch lags a sinusoidal command by 90°, on a model of Eagle at
+touchdown, with the command updated every 125 ms as the guidance updates it. For a
+second-order loop ω₉₀ is the natural frequency: A's PD gives 0.38 rad/s, the 4.2 and 6.3
+times arms 0.96 and 1.42.
+
+| ω₉₀, rad/s, at a command of | 0.25° | 0.5° | 1° | 2° | 3° | 5° | 10° |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `D` | – | – | – | 1.25 | 1.30 | 1.20 | 0.95 |
+| `DG` | 0.75 | 0.60 | 0.47 | 0.38 | 0.93 | 1.07 | 0.92 |
+| `DGE` | 0.66 | 0.55 | 0.44 | 0.37 | 0.85 | 1.07 | 0.90 |
+
+– : no jet fires.
+
+| arm | fail of 96 | median horizontal speed at touchdown, m/s: no error | +1 m | forecast | the 33 s swing | RCS propellant used |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| `D` | 0 | 0.054 | 0.052 | 0.056, 0.054 | gone; a 12 s limit cycle of ±0.06 m/s | 36.3 kg |
+| `DG` | 0 | 0.0008 | 0.0008 | 0.0004, 0.0004 | gone | 26.9 kg |
+| `DGE` | 0 | 0.008 | 0.007 | 0.002, 0.003 | gone; an 8.5 s wiggle of a few mm/s | 27.6 kg |
+
+D's jets are fast. For a 3° command ω₉₀ is 1.30 rad/s, between the 4.2 and 6.3 times
+arms, and the flights look like theirs: there is no 33 s swing, and a landing takes 36 kg
+of RCS propellant, as at 6.3 times. Below 1.57° of pitch error no jet fires (the deadband
+applies on the U and V axes, onto which a pitch error projects at 0.64). So the speed
+loop settles into a limit cycle instead, 12 s long and ±0.06 m/s, as forecast, and that
+sets the touchdown speed at about 0.05 m/s. A metre of error moves touchdown along that
+cycle: by −0.001 m/s at the median, by up to 0.05 m/s in single descents. The forecast
+had the limit cycle's size and not its phase: flight by flight, forecast and flown
+speeds are uncorrelated (r = −0.04).
+
+The trim gimbal is slow. DG's ω₉₀ falls as the error grows, to 0.38 rad/s at 2°, which is
+A's, inside the range where the PD arms swing. The swing still does not come back,
+because in these descents the error never stays there. The large turn after the 40 m
+switch is flown on jets (29° of tilt at its peak, median), and from 425 s the tilt is a
+hundredth of a degree (median), where the gimbal's ω₉₀ is about 0.75 rad/s, three times
+the speed loop. The gimbal's law has no deadband, so D's limit cycle goes too: touchdowns
+come at 0.0008 m/s, and after 425 s 71 of the 96 flights fire no jet. The gimbal never
+turns more than 1.04°.
+
+DGE gives the autopilot only what Luminary could know. Its rates are differenced from the
+IMU's angles in steps of 0.107°/s every 100 ms and corrected by a trap filter, and its
+AOS comes from the gimbal's drive and the trap corrections. That slows the gimbal a
+little (at 2°, 0.37 rad/s instead of 0.38) and loosens the hover. Touchdowns come at
+0.008 m/s, each of the 96 faster than in DG, with an 8.5 s wiggle of a few millimetres
+per second that neither grows nor decays. In the hover the true pitch rate (0.030°/s RMS)
+is smaller than the estimator's error (0.034°/s RMS). The forecast had what matters (no
+failure, no swing, the gimbal and the RCS within 10%), and it put the millimetre-scale
+numbers 2 to 4 times too low. It also had the trap corrections at less than half,
+mostly because in its model the roll axis never moved.
+
+### Eagle's centre of gravity, and what the guidance assumes
+
+The example's thrust passes through the centre of gravity. Eagle's did not. Table A-I puts
+its centre of gravity off the engine's axis by 1.6 in along the LM's Z axis and 0.4 in
+along its Y axis at landing (0.8 and 0.2 in after DOI), and the trim gimbal kept the
+thrust through it. `DGEC` adds that offset to DGE, interpolated with mass, and starts the
+gimbal at the trim: −1.46° in pitch and +0.36° in roll at the start, −1.52° and +0.38° at
+touchdown.
+
+The autopilot hardly notices. The gimbal sits at the trim (from 440 s, within 0.01° on
+average), the 33 s swing stays away, and RCS use, the estimator's errors and the trap
+corrections are DGE's. The guidance does notice, because it takes the body axis for the
+thrust axis, and with the gimbal at trim the two are 1.5° apart. In the hover the body
+leans back 1.57° so that the thrust stands vertical, and the guidance counts the 1.52°
+between body axis and thrust as a braking acceleration of g tan 1.52° that it is not
+getting. Its speed loop is proportional, so it settles where 0.25 v = g tan 1.52°: 0.17
+m/s forward, and 0.04 m/s sideways for the roll offset. Flown, the drift after 440 s is
+0.176 and 0.045 m/s (medians), and touchdowns come at 0.18 m/s against DGE's 0.008. All 96
+still land softly. The forecast had 0.178 and 0.180 m/s at touchdown; flown, 0.182 and
+0.181.
+
+The drift moves the landing site too. Paired with DGE, DGEC comes down 100 m further
+downrange (median; 33 to 185 m across the 96) and 24 m to the side (17 to 30 m). 41 m of
+that is made in the first 90 s, when the lander flies nearly flat and the same 1.5° tilts
+the thrust upward: at 90 s it is 219 m higher than in DGE (median, from the full traces).
+The guidance takes the altitude back, but from 120 s on the lander is 0.06 to 0.17 m/s
+faster, and the guidance's position term is weak and fades out below 150 m.
+
+`DGECT` changes the guidance instead. It receives the gimbal angles, low-passes them
+(time constant 20 s) and turns its attitude command so that the thrust, not the body
+axis, points along the acceleration it wants. Without the switch, the patched controller
+answers bit for bit as upstream's (4,000 exchanges compared side by side). Flown:
+
+- the drift is gone: 0.0002 m/s from 440 s (median);
+- touchdowns come at 0.006 and 0.007 m/s (DGE: 0.008 and 0.007);
+- paired with DGE, the landing site moves −0.4 m downrange (interquartile range −3.2 to
+  +1.9 m) and +0.7 m crossrange (range −5.7 to +6.1 m), and 89 of 96 come down within
+  10 m of their DGE twin;
+- the body still leans back 1.56° in the hover, with the thrust vertical and no speed
+  error holding it there.
+
+Before the flight I wrote down six criteria, and five were met. The sixth asked that the
+filtered angle stay within 0.1° of the trim after 380 s, a threshold I had set below the
+forecast model's own 0.16°. It reached 0.175°, and the drift and the landing site were
+unaffected.
+
+I gave the guidance the thrust's direction rather than an integrator in its speed loop.
+In the first 60 s of DGE and DGEC (from the full traces, as `predict_dgect.py` records
+before the flight) the speed error is −6.3 to −7.4 m/s (median), the speed
+feedback sits at its limit 65 to 74% of the time and the tilt at its 82° cap 32 to 68% of
+it, and from 120 to 300 s both arms fly 0.5 to 0.7 m/s slower than the reference. An
+integrator over the whole descent would wind up in the first minute and then act on that
+offset; one below 40 m alone would take out the hover drift and leave the 100 m. The
+cause was that the guidance did not know where its thrust pointed.
+
+### What it says
+
+- **The 33 s swing of
+  [elodin-sys/elodin#1039](https://github.com/elodin-sys/elodin/issues/1039) is the
+  example's tuning, not the lander's.** The PD that holds attitude is no faster than the
+  speed loop it serves, and the inertia it was tuned on is 2.6 times Eagle's in pitch. On
+  Eagle's inertia the same gains damp the swing; Luminary 099's autopilot, as ported,
+  removes it.
+- **The altimeter sensitivity of sections 5 and 6 belongs to the example as shipped.** As
+  shipped, a metre of error moves every one of these 48 touchdowns by 0.36 to 0.41 m/s.
+  With Eagle's inertia, or with Luminary's autopilot, it moves none by more than 0.05
+  m/s. Sections 4 to 6 stand as statements about the example, not about Eagle.
+- **Either of two changes takes the altimeter error out of the example's touchdowns, in
+  these 48 descents.** Eagle's inertia with the shipped gains lands all 1,008 flights of
+  the sweep, on about 9 kg of RCS propellant a landing. An attitude loop 2.4 times as
+  fast as the speed loop leaves a fifth of the swing per half cycle, and a metre of error
+  moves the touchdown speed by 0.001 m/s, on 20 kg. Neither has been flown over the
+  3,400-descent population.
+- **A model with Eagle's centre-of-gravity offset needs a guidance that aims the
+  thrust.** The example's takes the body axis for the thrust axis, and 4 cm of offset is
+  enough to make it hover at 0.18 m/s and land 100 m long.
+
+## 8. Tools
 
 Everything here works on any `elodin monte-carlo` campaign whose `results.csv` has a
 `passed` column; nothing but `hooks/score.py` is specific to the lander.
@@ -899,16 +1193,17 @@ never exchanged with its flight software at all is unaccounted. It is never drop
 counts as a failure when certifying and as a pass when refuting, so no bookkeeping gap
 can help either verdict.
 
-## 8. Notes for Elodin
+## 9. Notes for Elodin
 
 Found along the way, in case they are useful. Note 1 has a pull request,
-[elodin-sys/elodin#1030](https://github.com/elodin-sys/elodin/pull/1030). The others are
-filed as issues: notes 2 and 10 as
+[elodin-sys/elodin#1030](https://github.com/elodin-sys/elodin/pull/1030). Notes 2 to 10
+are filed as issues: notes 2 and 10 as
 [elodin-sys/elodin#1036](https://github.com/elodin-sys/elodin/issues/1036), note 3 as
 [#1037](https://github.com/elodin-sys/elodin/issues/1037), notes 4 and 5 as
 [#1038](https://github.com/elodin-sys/elodin/issues/1038), note 8 as
 [#1039](https://github.com/elodin-sys/elodin/issues/1039), and notes 6, 7 and 9 as
-[#1040](https://github.com/elodin-sys/elodin/issues/1040).
+[#1040](https://github.com/elodin-sys/elodin/issues/1040). Notes 11 and 12, from section
+7, are not filed; section 7 also gives note 8 its cause.
 
 1. **`hooks/report.py` drops failed runs from its denominator.** On the stock
    campaign, 23 landings in 30 runs, it prints `runs completed: 23/30`,
@@ -949,7 +1244,12 @@ filed as issues: notes 2 and 10 as
    descent. What this design is exposed to is an error that lasts: at a standard
    deviation of 0.5 m, noise drawn anew every 2 s fails none of 192 flights, noise with
    a correlation time of 20 s fails 12, and an error held for the whole descent 22
-   (section 6).
+   (section 6). Section 7 finds the cause of the ringing. The attitude PD has a natural
+   frequency of 0.239 rad/s at touchdown, no faster than the guidance's speed loop that
+   acts through it (`HSPEED_GAIN`, 0.25 per second), so the two ring together. With
+   Eagle's moments of inertia and the same gains (note 11), the 1,008 flights of the
+   altimeter sweep all land; with an attitude loop 2.4 times as fast as the speed loop,
+   or a port of Luminary 099's autopilot, the swing is all but gone.
 9. **The altitude file is the landing radar's slant range.**
    `data/apollo11_altitude_raw.csv`, described as a digitized true-altitude chart,
    equals the radar range in `apollo11_lem_raw.csv` in 215 of its 216 values (the
@@ -965,8 +1265,20 @@ filed as issues: notes 2 and 10 as
     Under WSL's mirrored networking a port held by a Windows program passes the
     runner's port check and fails the bind (section 6). Binding before the run starts,
     or failing a run that never exchanged, would make it an invalid run instead.
+11. **The moments of inertia are 1.7 to 2.6 times Eagle's.** `sim.py` starts every
+    descent at 78,000, 72,000 and 45,000 kg·m² (roll, pitch, yaw) and scales them with
+    mass. At touchdown, at Eagle's mass, that is 2.57 to 2.62 times Eagle's pitch inertia
+    in the Apollo 11 Mission Report (Table A-I), 2.35 to 2.39 times its roll inertia and
+    1.74 to 1.78 times its yaw. The attitude gains were set against these values, and
+    the ringing of note 8 comes from that pairing (section 7).
+12. **The guidance takes the body axis for the thrust axis.** As shipped the thrust passes
+    through the centre of gravity, so this does not show. With Eagle's centre-of-gravity
+    offset (1.6 in at landing, Table A-I) and a trim gimbal holding the thrust through it,
+    the guidance counts the 1.5° between body axis and thrust as braking that is not
+    there: the lander drifts at 0.18 m/s in the hover and lands 100 m long. Feeding the
+    low-passed gimbal angles back to the guidance removes both (section 7).
 
-## 9. Limits
+## 10. Limits
 
 - **The population is the example's.** Independent uniform boxes, no sensor errors, a
   flat moon, one reference trajectory. No failure was found in it at the default gains
@@ -988,6 +1300,16 @@ filed as issues: notes 2 and 10 as
   on the crew's callouts for the LM never climbing.
 - **The verdict is the example's.** Landed, vertical speed ≤ 3 m/s, horizontal ≤ 1 m/s,
   tilt within about 20°, propellant left. It is not the LM's landing-gear envelope.
+- **Section 7 flies 48 descents, in one model of Eagle.** They are the replay plan's
+  descents at two altimeter errors (21 in the sweep of arm A), not the 3,400-descent
+  population. Eagle's inertia is matched at nominal touchdown and still scales with mass,
+  diagonal only. The port covers the case flown (undocked, descent engine burning,
+  automatic), with the LM-alone pad loads of Luminary's erasable assignments rather than
+  Apollo 11's, an IMU that is ideal but for its quantization, and ω₉₀ measured on a model
+  of Eagle at touchdown rather than in the sim. The centre-of-gravity offset is two rows
+  of Table A-I interpolated with mass, with no slosh. The guidance is the example's
+  throughout: Luminary's landing guidance and the crew's P66 are not modelled, and arm
+  DGECT gives it the true gimbal angles.
 - **Rare events are out of reach.** 3,400 clean runs bound the failure rate at 0.09%.
   Claims at 10⁻⁵ need importance sampling or subset simulation and a population worth
   sampling, not more of the same runs.
@@ -1003,14 +1325,16 @@ filed as issues: notes 2 and 10 as
   The rule that a run with no guidance exchange is unaccounted was added after
   `radar_replay` and `spec_noise` had been flown (section 6). Each campaign tests its
   own forecast and nothing else. The seeds are in `scripts/make_plans.py`; `--check` shows each plan is
-  the one its seed gives.
+  the one its seed gives. Section 7's eight forecasts were written before the arms they
+  govern flew (`experiments/eagle_inertia` lists when, with their hashes), but nothing of
+  section 7 was committed until two days after its flights.
 - **The Apollo record** was transcribed from public sources through an automated
   reader and not checked against the audio. The landing-radar values are a public
   transcription (jumpjack/Apollo11LEMdata) of TRW's tables, as the example ships them.
 - **One machine.** Everything ran in WSL 2, with mirrored networking, on one 24-thread
   laptop. The timeout rates in sections 4 to 6 are that machine's.
 
-## 10. Reproduce
+## 11. Reproduce
 
 Linux or macOS with Elodin 0.21.1 and a Rust toolchain on `PATH`; Python 3.11+ with
 `numpy`, `scipy` and `pytest`.
@@ -1018,7 +1342,7 @@ Linux or macOS with Elodin 0.21.1 and a Rust toolchain on `PATH`; Python 3.11+ w
 ```sh
 python -m pytest tests -q                     # 140 tests of the statistics and the accounting
 python scripts/make_plans.py --check          # every plan regenerates from its seed
-python analysis/compute.py --check            # every number here recomputes from results/
+python analysis/compute.py --check            # every number of sections 1-6 recomputes from results/
 python analysis/landing_radar.py              # the Apollo 11 landing-radar numbers
 
 scripts/run_campaign.sh certify again 12      # fly the plan into results/again (55 minutes)
@@ -1032,9 +1356,24 @@ once on one machine: they share UDP ports. `results.csv` keeps the fields
 which `python scripts/collect_result_fields.py persistence altimeter_noise_seed
 altimeter_noise_sd altimeter_noise_rho altimeter_error_last altimeter_error_max` copies
 from the runs' `result.json` after the flight. The figures are drawn by the pages in
-`figures/` from `analysis/figure_data.py`.
+`figures/`, from data written by `analysis/figure_data.py`,
+`analysis/figure_data_inertia.py` and, for section 7,
+`experiments/eagle_inertia/figure_data_*.py`.
 
-## 11. Layout and licence
+Section 7's records are in `experiments/eagle_inertia`, its long traces gzipped. Its
+scripts also need `pandas`:
+
+```sh
+gunzip -k experiments/eagle_inertia/results/*/*.csv.gz
+python -I experiments/eagle_inertia/analyze_bandwidth.py .    # the bandwidth arms against their forecast
+(cd experiments/eagle_inertia && python -I test_lm_dap.py)    # the Luminary 099 port's checks
+```
+
+[Its README](experiments/eagle_inertia/README.md) lists the other analyses and how to fly
+an arm again. The run scripts need WSL 2 or Linux, and they patch a working copy, never
+`apollo/`.
+
+## 12. Layout and licence
 
 ```
 mccert/        binomial bounds and planning, the anytime-valid test, clusters, Latin
@@ -1047,7 +1386,9 @@ scripts/       make_plans, run_campaign, run_sequential, repair, corner_search, 
 results/       the record of every campaign: plan, results, certificate
 analysis/      compute.py (numbers.json), the Apollo 11 record, the landing-radar
                reading (landing_radar.py), figure data
-figures/       the four pages that draw the figures, and their exports in English and
+experiments/   eagle_inertia: section 7's sims, the Luminary 099 port, the forecasts,
+               run scripts and records
+figures/       the seven pages that draw the figures, and their exports in English and
                Chinese (*_en.jpg, *_zh.jpg)
 apollo/        Elodin's apollo-lander example; main.py instrumented, the rest unchanged;
                data/altimeter_apollo11_*.csv, the replayed errors
