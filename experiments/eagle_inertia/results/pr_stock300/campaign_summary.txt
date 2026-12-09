@@ -1,0 +1,48 @@
+──── elodin monte-carlo campaign summary ────
+  runs:              300 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 300 total
+  workers:           12
+  wall time:         525.223 s
+  avg run wall:      18.141 s
+  parallel eff.:     86.3%
+  disk allocated:    14114816 bytes
+  cpu avg/peak:      53.5% / 91.9%
+  load/ctx-switch:   peak load1=19.77 peak ctxt/s=64882
+  concurrency:       mean=10.4 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         5        1   9663.0 ms
+         7        1  10880.0 ms
+         8        2  13327.0 ms
+         9        2  14054.5 ms
+        10       45  17270.9 ms
+        11      249  18433.1 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    downrange_miss_m        300     7.2352   456.2479  1128.9191  1440.3478
+    fuel_remaining_kg       300   161.1815   365.4541   511.3454   617.7043
+    horizontal_speed_mps    300     0.0009     0.2167     0.4781     0.5449
+    pitch_rmse_deg          300     8.4519     9.8507    10.5019    11.3577
+    rcs_fuel_remaining_kg    300   167.4629   240.2936   302.5668   312.3223
+    touchdown_speed_mps     300     0.4903     0.4973     0.4997     0.5028
+    traj_rmse_m             300   110.0390   229.6644   424.2439   664.5807
+
+  per-run phase attribution (avg / p95):
+    python import    3803.5 ms    6500.9 ms
+    compile          1580.8 ms    2487.7 ms
+    loop            12128.8 ms   17164.0 ms
+    teardown         1143.6 ms    1611.1 ms
+    process exit     1138.7 ms    1605.8 ms
+
+──── elodin campaign simulation summary (300 runs) ────
+  aggregate sim wall: 3362.240 s
+  simulation cycles:  5,894,100    mean cycle: 568.3 µs  (effective 1753 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step              106 ns     127 ns    11.1 ms
+    read (db → world)     3.3 µs     7.3 µs    51.3 ms
+    tick function        93.4 µs   225.4 µs    96.6 ms
+    commit world         37.4 µs   112.4 µs    62.8 ms
+    wait_for_write         77 ns     121 ns     7.9 ms
+    post_step           430.6 µs     1.9 ms   162.1 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────

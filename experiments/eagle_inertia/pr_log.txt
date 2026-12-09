@@ -1,0 +1,606 @@
+start PR Wed Dec  9 06:46:40 EST 2026
+7616845baa54728a2537d6a0e98d5d8b1702ed4c2fcceccf8ef989e82de8a8ca  pr_prediction.json
+7616845baa54728a2537d6a0e98d5d8b1702ed4c2fcceccf8ef989e82de8a8ca  pr_prediction.json
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.05s
+starting monte-carlo campaign: runs=2 workers=2 (--workers) out_dir=out/ei_PRsmoke
+──── elodin monte-carlo campaign summary ────
+  runs:              2 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 2 total
+  workers:           2
+  wall time:         11.173 s
+  avg run wall:      7.370 s
+  parallel eff.:     66.0%
+  disk allocated:    13766656 bytes
+  cpu avg/peak:      9.6% / 30.3%
+  load/ctx-switch:   peak load1=0.53 peak ctxt/s=27092
+  concurrency:       mean=2.0 peak=2
+
+  run cost by concurrency (active / runs / avg wall):
+         2        2   7370.5 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m          2     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m          2   500.6273   500.9200   501.2126   501.2126
+    fuel_remaining_kg         2   332.0406   336.0753   340.1101   340.1101
+    horizontal_speed_mps      2     0.3192     0.3362     0.3531     0.3531
+    pitch_rmse_deg            2     9.2366     9.2454     9.2542     9.2542
+    post_step_calls           2 18459.0000 18499.5000 18540.0000 18540.0000
+    prop_used_kg              2  3702.4079  3706.4427  3710.4774  3710.4774
+    rcs_fuel_remaining_kg      2   230.2901   230.2934   230.2967   230.2967
+    t_throttle_down_s         2    77.5417    77.5417    77.5417    77.5417
+    t_touchdown_s             2   461.4667   462.4792   463.4917   463.4917
+    td_x_m                    2   500.5964   500.8891   501.1818   501.1818
+    td_y_m                    2     5.5637     5.5640     5.5642     5.5642
+    tick_stride               2     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps       2     0.4950     0.4953     0.4957     0.4957
+    traj_rmse_m               2   136.8663   137.1073   137.3482   137.3482
+    udp_exchanges             2  3692.0000  3700.0000  3708.0000  3708.0000
+    udp_timeouts              2     0.0000     0.0000     0.0000     0.0000
+    upright_dot               2     0.9999     0.9999     1.0000     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    1345.7 ms    1347.9 ms
+    compile           532.3 ms     548.8 ms
+    loop             4143.3 ms    4184.1 ms
+    teardown          380.2 ms     386.7 ms
+    process exit      378.7 ms     385.1 ms
+
+──── elodin campaign simulation summary (2 runs) ────
+  aggregate sim wall: 8.292 s
+  simulation cycles:  39,294    mean cycle: 210.4 µs  (effective 4739 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               43 ns     100 ns    25.8 µs
+    read (db → world)     760 ns     2.0 µs   131.9 µs
+    tick function        32.9 µs    71.7 µs     1.4 ms
+    commit world          8.6 µs    35.7 µs     1.5 ms
+    wait_for_write         36 ns      61 ns    38.2 µs
+    post_step           167.1 µs   899.2 µs     5.7 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=2 failed=0 invalid=0 degraded=0 skipped=0
+record: results/ei_PRsmoke (2 rows)
+smoke: [('run_0000055', 'ok', 'true', '0.35311472242287234', '0.0'), ('run_0000007', 'ok', 'true', '0.3192035137064392', '0.0')]
+pr_stock30 start Wed Dec  9 06:46:54 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path examples/apollo-lander/controller/Cargo.toml
+   Compiling apollo-lander-controller v0.1.0 (~/elodin-work/pr-inertia/pr/examples/apollo-lander/controller)
+    Finished `release` profile [optimized] target(s) in 1.29s
+starting monte-carlo campaign: runs=30 workers=12 (--workers) out_dir=~/elodin-work/pr-inertia/out/pr_stock30
+──── elodin monte-carlo campaign summary ────
+  runs:              30 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 30 total
+  workers:           12
+  wall time:         69.960 s
+  avg run wall:      20.708 s
+  parallel eff.:     74.0%
+  disk allocated:    1441792 bytes
+  cpu avg/peak:      46.2% / 95.1%
+  load/ctx-switch:   peak load1=9.66 peak ctxt/s=56672
+  concurrency:       mean=9.4 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         5        1  12629.0 ms
+         7        3  14101.0 ms
+         8        2  17022.0 ms
+        10        2  19506.5 ms
+        11       22  22420.3 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    downrange_miss_m         30     8.2562   424.8488  1139.4650  1139.9895
+    fuel_remaining_kg        30   242.0090   366.0404   480.3346   522.9165
+    horizontal_speed_mps     30     0.0022     0.2053     0.4649     0.4943
+    pitch_rmse_deg           30     8.9554     9.8100    10.5077    10.6753
+    rcs_fuel_remaining_kg     30   176.1895   240.0358   300.9268   308.1402
+    touchdown_speed_mps      30     0.4924     0.4975     0.4998     0.5029
+    traj_rmse_m              30   122.7002   223.5356   408.8922   449.2359
+
+  per-run phase attribution (avg / p95):
+    python import    3670.4 ms    4998.0 ms
+    compile          1577.7 ms    2269.9 ms
+    loop            12523.7 ms   15895.2 ms
+    teardown         1199.4 ms    1837.4 ms
+    process exit     1195.1 ms    1834.5 ms
+
+──── elodin campaign simulation summary (30 runs) ────
+  aggregate sim wall: 375.932 s
+  simulation cycles:  589,410    mean cycle: 634.4 µs  (effective 1568 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step              108 ns     147 ns     9.3 ms
+    read (db → world)     3.7 µs     7.4 µs    28.3 ms
+    tick function       100.8 µs   228.6 µs    32.2 ms
+    commit world         40.5 µs   112.6 µs   197.4 ms
+    wait_for_write         83 ns     122 ns     2.9 ms
+    post_step           485.4 µs     2.0 ms   201.4 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=30 failed=0 invalid=0 degraded=0 skipped=0
+Apollo 11 lander Monte Carlo report
+====================================
+
+runs completed: 30/30
+soft landings: 30/30
+success rate: 100.000%
+
+Vertical touchdown speed
+  mean: 0.497 m/s
+  p95:  0.500 m/s
+  max:  0.503 m/s
+
+Horizontal touchdown speed
+  mean: 0.205 m/s
+  p95:  0.461 m/s
+  max:  0.494 m/s
+
+Fuel remaining
+  mean: 366.040 kg
+  p05:  274.163 kg
+  min:  242.009 kg
+
+RCS fuel remaining
+  mean: 240.036 kg
+  min:  176.189 kg
+
+Landing dispersion (downrange miss from site)
+  mean: 424.849 m
+  p95:  1048.457 m
+  max:  1139.989 m
+
+Apollo telemetry fit
+  best run: run_0000003
+  best altitude RMSE: 122.700 m
+  mean pitch RMSE: 9.810 deg
+  best-fit params:
+    attitude_gain: 0.04551536152609315
+    dry_mass_kg: 6861.083738835129
+    gravity_scale: 1.001876870710041
+    horizontal_gain: 0.09194485293792744
+    init_altitude_m: 11905.203254796925
+    init_crossrange_speed_mps: -1.7870522079430151
+    init_downrange_offset_m: 1046.8402709182228
+    init_downrange_speed_mps: 802.2895929230907
+    init_pitch_deg: -77.7302058663262
+    init_vertical_speed_mps: -24.174994668957268
+    isp_s: 311.95221372908003
+    propellant_kg: 3863.2042723406153
+    rcs_propellant_kg: 309.993499216689
+    throttle_response_hz: 3.886058411080009
+    thrust_scale: 1.000652911610581
+    track_gain: 0.023389376383882034
+    vertical_gain: 0.3723558836787814
+
+Calibration hint
+  Narrow spec.toml ranges around the best-fit params and re-run, or use calibrate.py for the optional automated loop.
+
+pr_stock30 done Wed Dec  9 06:48:06 EST 2026
+pr_stock300 start Wed Dec  9 06:48:06 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path examples/apollo-lander/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.01s
+starting monte-carlo campaign: runs=300 workers=12 (--workers) out_dir=~/elodin-work/pr-inertia/out/pr_stock300
+──── elodin monte-carlo campaign summary ────
+  runs:              300 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 300 total
+  workers:           12
+  wall time:         525.223 s
+  avg run wall:      18.141 s
+  parallel eff.:     86.3%
+  disk allocated:    14114816 bytes
+  cpu avg/peak:      53.5% / 91.9%
+  load/ctx-switch:   peak load1=19.77 peak ctxt/s=64882
+  concurrency:       mean=10.4 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         5        1   9663.0 ms
+         7        1  10880.0 ms
+         8        2  13327.0 ms
+         9        2  14054.5 ms
+        10       45  17270.9 ms
+        11      249  18433.1 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    downrange_miss_m        300     7.2352   456.2479  1128.9191  1440.3478
+    fuel_remaining_kg       300   161.1815   365.4541   511.3454   617.7043
+    horizontal_speed_mps    300     0.0009     0.2167     0.4781     0.5449
+    pitch_rmse_deg          300     8.4519     9.8507    10.5019    11.3577
+    rcs_fuel_remaining_kg    300   167.4629   240.2936   302.5668   312.3223
+    touchdown_speed_mps     300     0.4903     0.4973     0.4997     0.5028
+    traj_rmse_m             300   110.0390   229.6644   424.2439   664.5807
+
+  per-run phase attribution (avg / p95):
+    python import    3803.5 ms    6500.9 ms
+    compile          1580.8 ms    2487.7 ms
+    loop            12128.8 ms   17164.0 ms
+    teardown         1143.6 ms    1611.1 ms
+    process exit     1138.7 ms    1605.8 ms
+
+──── elodin campaign simulation summary (300 runs) ────
+  aggregate sim wall: 3362.240 s
+  simulation cycles:  5,894,100    mean cycle: 568.3 µs  (effective 1753 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step              106 ns     127 ns    11.1 ms
+    read (db → world)     3.3 µs     7.3 µs    51.3 ms
+    tick function        93.4 µs   225.4 µs    96.6 ms
+    commit world         37.4 µs   112.4 µs    62.8 ms
+    wait_for_write         77 ns     121 ns     7.9 ms
+    post_step           430.6 µs     1.9 ms   162.1 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=300 failed=0 invalid=0 degraded=0 skipped=0
+Apollo 11 lander Monte Carlo report
+====================================
+
+runs completed: 300/300
+soft landings: 300/300
+success rate: 100.000%
+
+Vertical touchdown speed
+  mean: 0.497 m/s
+  p95:  0.500 m/s
+  max:  0.503 m/s
+
+Horizontal touchdown speed
+  mean: 0.217 m/s
+  p95:  0.478 m/s
+  max:  0.545 m/s
+
+Fuel remaining
+  mean: 365.454 kg
+  p05:  220.605 kg
+  min:  161.182 kg
+
+RCS fuel remaining
+  mean: 240.294 kg
+  min:  167.463 kg
+
+Landing dispersion (downrange miss from site)
+  mean: 456.248 m
+  p95:  1130.025 m
+  max:  1440.348 m
+
+Apollo telemetry fit
+  best run: run_0000175
+  best altitude RMSE: 110.039 m
+  mean pitch RMSE: 9.851 deg
+  best-fit params:
+    attitude_gain: 0.05862680959222935
+    dry_mass_kg: 6828.1372989103875
+    gravity_scale: 1.00072399689931
+    horizontal_gain: 0.03488755312101241
+    init_altitude_m: 11894.353317043033
+    init_crossrange_speed_mps: -2.934623325310063
+    init_downrange_offset_m: 141.5823356047265
+    init_downrange_speed_mps: 807.4887658129056
+    init_pitch_deg: -76.32146202324996
+    init_vertical_speed_mps: -30.530473551464254
+    isp_s: 308.8366190800762
+    propellant_kg: 3843.82834840768
+    rcs_propellant_kg: 250.85838716333177
+    throttle_response_hz: 2.188387986256929
+    thrust_scale: 1.0027674413969434
+    track_gain: 0.03398765698628397
+    vertical_gain: 0.4431641926748799
+
+Calibration hint
+  Narrow spec.toml ranges around the best-fit params and re-run, or use calibrate.py for the optional automated loop.
+
+pr_stock300 done Wed Dec  9 06:57:41 EST 2026
+ship_stock300 start Wed Dec  9 06:57:41 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path examples/apollo-lander/controller/Cargo.toml
+   Compiling apollo-lander-controller v0.1.0 (~/elodin-work/pr-inertia/ship/examples/apollo-lander/controller)
+    Finished `release` profile [optimized] target(s) in 0.56s
+starting monte-carlo campaign: runs=300 workers=12 (--workers) out_dir=~/elodin-work/pr-inertia/out/ship_stock300
+[ok] run_0000000 worker=0 wall_ms=12718 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000000/logs
+[ok] run_0000003 worker=3 wall_ms=16460 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000003/logs
+[ok] run_0000004 worker=4 wall_ms=16407 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000004/logs
+[ok] run_0000007 worker=7 wall_ms=19614 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000007/logs
+[ok] run_0000022 worker=11 wall_ms=18087 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000022/logs
+[ok] run_0000027 worker=3 wall_ms=16768 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000027/logs
+[ok] run_0000028 worker=4 wall_ms=15862 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000028/logs
+[ok] run_0000032 worker=7 wall_ms=15480 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000032/logs
+[ok] run_0000030 worker=5 wall_ms=17942 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000030/logs
+[ok] run_0000031 worker=8 wall_ms=18205 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000031/logs
+[ok] run_0000036 worker=1 wall_ms=14933 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000036/logs
+[ok] run_0000041 worker=7 wall_ms=16172 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000041/logs
+[ok] run_0000044 worker=8 wall_ms=16851 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000044/logs
+[ok] run_0000048 worker=1 wall_ms=15531 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000048/logs
+[ok] run_0000052 worker=3 wall_ms=14427 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000052/logs
+[ok] run_0000053 worker=7 wall_ms=13676 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000053/logs
+[ok] run_0000058 worker=10 wall_ms=14563 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000058/logs
+[ok] run_0000060 worker=1 wall_ms=13257 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000060/logs
+[ok] run_0000063 worker=4 wall_ms=13233 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000063/logs
+[ok] run_0000065 worker=7 wall_ms=12623 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000065/logs
+[ok] run_0000067 worker=5 wall_ms=14292 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000067/logs
+[ok] run_0000068 worker=9 wall_ms=14966 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000068/logs
+[ok] run_0000070 worker=10 wall_ms=15215 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000070/logs
+[ok] run_0000074 worker=2 wall_ms=15900 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000074/logs
+[ok] run_0000077 worker=7 wall_ms=18388 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000077/logs
+[ok] run_0000087 worker=3 wall_ms=20751 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000087/logs
+[ok] run_0000093 worker=8 wall_ms=17188 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000093/logs
+[ok] run_0000095 worker=10 wall_ms=17356 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000095/logs
+[ok] run_0000101 worker=7 wall_ms=16078 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000101/logs
+[ok] run_0000103 worker=5 wall_ms=15755 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000103/logs
+[ok] run_0000108 worker=1 wall_ms=16236 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000108/logs
+[ok] run_0000109 worker=0 wall_ms=15065 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000109/logs
+[ok] run_0000110 worker=2 wall_ms=15583 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000110/logs
+[ok] run_0000114 worker=7 wall_ms=15513 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000114/logs
+[ok] run_0000117 worker=8 wall_ms=14944 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000117/logs
+[ok] run_0000115 worker=9 wall_ms=16365 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000115/logs
+[ok] run_0000119 worker=11 wall_ms=15914 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000119/logs
+[ok] run_0000120 worker=1 wall_ms=15348 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000120/logs
+[ok] run_0000127 worker=5 wall_ms=15887 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000127/logs
+[ok] run_0000139 worker=5 wall_ms=13798 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000139/logs
+[ok] run_0000145 worker=3 wall_ms=14724 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000145/logs
+[ok] run_0000154 worker=10 wall_ms=13843 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000154/logs
+[ok] run_0000157 worker=2 wall_ms=14634 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000157/logs
+[ok] run_0000159 worker=3 wall_ms=14356 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000159/logs
+[ok] run_0000164 worker=8 wall_ms=15662 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000164/logs
+[ok] run_0000173 worker=7 wall_ms=15586 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000173/logs
+[ok] run_0000181 worker=2 wall_ms=16614 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000181/logs
+[ok] run_0000184 worker=4 wall_ms=15374 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000184/logs
+[ok] run_0000189 worker=8 wall_ms=15195 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000189/logs
+[ok] run_0000188 worker=9 wall_ms=15583 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000188/logs
+[ok] run_0000192 worker=1 wall_ms=14002 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000192/logs
+[ok] run_0000193 worker=2 wall_ms=14855 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000193/logs
+[ok] run_0000198 worker=7 wall_ms=15771 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000198/logs
+[ok] run_0000199 worker=5 wall_ms=15492 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000199/logs
+[ok] run_0000201 worker=9 wall_ms=15972 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000201/logs
+[ok] run_0000200 worker=8 wall_ms=16235 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000200/logs
+[ok] run_0000207 worker=2 wall_ms=16415 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000207/logs
+[ok] run_0000211 worker=5 wall_ms=15564 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000211/logs
+[ok] run_0000215 worker=11 wall_ms=15006 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000215/logs
+[ok] run_0000216 worker=1 wall_ms=15910 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000216/logs
+[ok] run_0000217 worker=3 wall_ms=15105 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000217/logs
+[ok] run_0000232 worker=0 wall_ms=13715 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000232/logs
+[ok] run_0000233 worker=7 wall_ms=16181 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000233/logs
+[ok] run_0000237 worker=9 wall_ms=15290 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000237/logs
+[ok] run_0000238 worker=10 wall_ms=17131 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000238/logs
+[ok] run_0000239 worker=11 wall_ms=16790 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000239/logs
+[ok] run_0000255 worker=0 wall_ms=14829 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000255/logs
+[ok] run_0000260 worker=8 wall_ms=15759 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000260/logs
+[ok] run_0000268 worker=4 wall_ms=16160 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000268/logs
+[ok] run_0000277 worker=0 wall_ms=17823 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000277/logs
+[ok] run_0000286 worker=10 wall_ms=15926 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000286/logs
+[ok] run_0000287 worker=11 wall_ms=16779 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000287/logs
+[ok] run_0000289 worker=0 wall_ms=14500 log=~/elodin-work/pr-inertia/out/ship_stock300/runs/run_0000289/logs
+──── elodin monte-carlo campaign summary ────
+  runs:              227 ok / 73 failed / 0 invalid / 0 degraded / 0 skipped / 300 total
+  workers:           12
+  wall time:         463.496 s
+  avg run wall:      15.956 s
+  parallel eff.:     86.1%
+  disk allocated:    14094336 bytes
+  cpu avg/peak:      53.5% / 96.0%
+  load/ctx-switch:   peak load1=25.30 peak ctxt/s=70738
+  concurrency:       mean=10.4 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         6        1   9672.0 ms
+         7        1  11093.0 ms
+         8        1  12115.0 ms
+         9        3  12511.7 ms
+        10       45  15161.4 ms
+        11      249  16200.9 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    downrange_miss_m        300     8.7459   427.3879  1088.1817  1486.1896
+    fuel_remaining_kg       300   132.8489   344.3847   490.5766   615.5342
+    horizontal_speed_mps    300     0.0041     0.6600     1.7454     1.8690
+    pitch_rmse_deg          300     9.0225    11.1261    12.1649    12.5717
+    rcs_fuel_remaining_kg    300   128.3432   220.0835   284.7866   302.7212
+    touchdown_speed_mps     300     0.3498     0.4758     0.5163     0.5253
+    traj_rmse_m             300   116.8085   242.9948   461.2702   690.1261
+
+  per-run phase attribution (avg / p95):
+    python import    3347.6 ms    6038.3 ms
+    compile          1389.0 ms    1946.7 ms
+    loop            10654.6 ms   14406.6 ms
+    teardown         1051.8 ms    1720.0 ms
+    process exit     1047.6 ms    1715.5 ms
+
+──── elodin campaign simulation summary (300 runs) ────
+  aggregate sim wall: 2947.109 s
+  simulation cycles:  5,894,100    mean cycle: 498.1 µs  (effective 2000 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               92 ns     125 ns     7.1 ms
+    read (db → world)     3.0 µs     7.3 µs    50.1 ms
+    tick function        87.1 µs   223.4 µs    63.4 ms
+    commit world         34.0 µs   110.0 µs    54.2 ms
+    wait_for_write         70 ns     119 ns     4.7 ms
+    post_step           370.7 µs     1.8 ms    89.8 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=227 failed=73 invalid=0 degraded=0 skipped=0
+Apollo 11 lander Monte Carlo report
+====================================
+
+runs completed: 300/300
+soft landings: 227/300
+success rate: 75.667%
+
+Vertical touchdown speed
+  mean: 0.476 m/s
+  p95:  0.516 m/s
+  max:  0.525 m/s
+
+Horizontal touchdown speed
+  mean: 0.660 m/s
+  p95:  1.746 m/s
+  max:  1.869 m/s
+
+Fuel remaining
+  mean: 344.385 kg
+  p05:  202.285 kg
+  min:  132.849 kg
+
+RCS fuel remaining
+  mean: 220.083 kg
+  min:  128.343 kg
+
+Landing dispersion (downrange miss from site)
+  mean: 427.388 m
+  p95:  1088.638 m
+  max:  1486.190 m
+
+Apollo telemetry fit
+  best run: run_0000175
+  best altitude RMSE: 116.809 m
+  mean pitch RMSE: 11.126 deg
+  best-fit params:
+    attitude_gain: 0.05862680959222935
+    dry_mass_kg: 6828.1372989103875
+    gravity_scale: 1.00072399689931
+    horizontal_gain: 0.03488755312101241
+    init_altitude_m: 11894.353317043033
+    init_crossrange_speed_mps: -2.934623325310063
+    init_downrange_offset_m: 141.5823356047265
+    init_downrange_speed_mps: 807.4887658129056
+    init_pitch_deg: -76.32146202324996
+    init_vertical_speed_mps: -30.530473551464254
+    isp_s: 308.8366190800762
+    propellant_kg: 3843.82834840768
+    rcs_propellant_kg: 250.85838716333177
+    throttle_response_hz: 2.188387986256929
+    thrust_scale: 1.0027674413969434
+    track_gain: 0.03398765698628397
+    vertical_gain: 0.4431641926748799
+
+Calibration hint
+  Narrow spec.toml ranges around the best-fit params and re-run, or use calibrate.py for the optional automated loop.
+
+ship_stock300 done Wed Dec  9 07:06:08 EST 2026
+replay start Wed Dec  9 07:06:08 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.00s
+starting monte-carlo campaign: runs=96 workers=12 (--workers) out_dir=out/ei_PR
+──── elodin monte-carlo campaign summary ────
+  runs:              96 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 96 total
+  workers:           12
+  wall time:         157.486 s
+  avg run wall:      16.556 s
+  parallel eff.:     84.1%
+  disk allocated:    136138752 bytes
+  cpu avg/peak:      53.0% / 87.4%
+  load/ctx-switch:   peak load1=20.82 peak ctxt/s=63552
+  concurrency:       mean=10.2 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         7        1  13852.0 ms
+         8        2  14183.5 ms
+         9        3  14107.3 ms
+        10        5  14750.6 ms
+        11       85  16836.3 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m         96     0.0000     0.5000     1.0000     1.0000
+    downrange_miss_m         96     7.3815   422.8228  1119.6561  1224.2285
+    fuel_remaining_kg        96   155.8907   341.2177   485.0456   525.0344
+    horizontal_speed_mps     96     0.3098     0.3383     0.3577     0.3598
+    pitch_rmse_deg           96     8.9565     9.7438    10.2803    10.6165
+    post_step_calls          96 18450.0000 18496.0938 18540.0000 18543.0000
+    prop_used_kg             96  3529.5728  3643.6383  3728.7103  3743.1368
+    rcs_fuel_remaining_kg     96   183.0336   247.0646   306.3604   307.6474
+    t_throttle_down_s        96     0.0417    70.6758   115.9167   119.9167
+    t_touchdown_s            96   461.2417   462.3940   463.4917   463.5667
+    td_x_m                   96 -1224.2258  -204.0234   573.9551  1018.1706
+    td_y_m                   96    -7.0050     0.1246     6.8411     8.0710
+    tick_stride              96     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps      96     0.4942     0.4953     0.4963     0.4965
+    traj_rmse_m              96   121.2494   214.1692   399.0736   504.6187
+    udp_exchanges            96  3690.0000  3699.1562  3708.0000  3709.0000
+    udp_timeouts             96     0.0000     0.0000     0.0000     0.0000
+    upright_dot              96     0.9998     0.9999     1.0000     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    3165.4 ms    6079.8 ms
+    compile          1399.3 ms    4074.1 ms
+    loop            11393.8 ms   14332.5 ms
+    teardown         1022.2 ms    1444.0 ms
+    process exit     1018.2 ms    1439.0 ms
+
+──── elodin campaign simulation summary (96 runs) ────
+  aggregate sim wall: 1006.612 s
+  simulation cycles:  1,886,112    mean cycle: 531.7 µs  (effective 1874 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               95 ns     125 ns     9.1 ms
+    read (db → world)     3.3 µs     7.5 µs    10.7 ms
+    tick function        91.5 µs   237.8 µs    51.6 ms
+    commit world         36.6 µs   117.3 µs    40.5 ms
+    wait_for_write         80 ns     119 ns     5.4 ms
+    post_step           396.7 µs     1.8 ms    70.8 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=96 failed=0 invalid=0 degraded=0 skipped=0
+record: results/ei_PR (96 rows)
+results/ei_PR/traces.csv: 86112 rows
+sweep start Wed Dec  9 07:09:02 EST 2026
+re-executing under `systemd-run --user --scope` for reliable run teardown
+building campaign artifacts: cargo build --release --manifest-path apollo/controller/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.00s
+starting monte-carlo campaign: runs=1008 workers=12 (--workers) out_dir=out/ei_PR_sweep
+──── elodin monte-carlo campaign summary ────
+  runs:              1008 ok / 0 failed / 0 invalid / 0 degraded / 0 skipped / 1008 total
+  workers:           12
+  wall time:         1477.417 s
+  avg run wall:      15.352 s
+  parallel eff.:     87.3%
+  disk allocated:    47198208 bytes
+  cpu avg/peak:      54.6% / 95.6%
+  load/ctx-switch:   peak load1=22.65 peak ctxt/s=71767
+  concurrency:       mean=10.5 peak=12
+
+  run cost by concurrency (active / runs / avg wall):
+         5        2   9250.5 ms
+         7        3  10897.0 ms
+         9        1  10840.0 ms
+        10      180  15246.4 ms
+        11      822  15411.4 ms
+
+  hook metrics (count / min / mean / p95 / max):
+    altimeter_bias_m       1008    -8.0000    -0.2024     6.0000     8.0000
+    downrange_miss_m       1008     4.5265   421.4800  1119.7240  1228.9332
+    fuel_remaining_kg      1008    93.0691   335.6388   489.0612   582.0387
+    horizontal_speed_mps   1008     0.0000     0.2594     0.3592     0.7679
+    pitch_rmse_deg         1008     8.8131     9.7327    10.2755    10.7776
+    post_step_calls        1008 17886.0000 18552.7480 19023.0000 19185.0000
+    prop_used_kg           1008  3474.6390  3649.2172  3744.4742  3807.2569
+    rcs_fuel_remaining_kg   1008   183.0265   247.0662   306.3485   307.7208
+    t_throttle_down_s      1008     0.0417    70.3677   115.9167   119.9167
+    t_touchdown_s          1008   447.1417   463.8104   475.5667   479.6167
+    td_x_m                 1008 -1228.9307  -202.7226   573.9551  1019.8171
+    td_y_m                 1008    -7.0442     0.1403     6.8401     8.1126
+    tick_stride            1008     3.0000     3.0000     3.0000     3.0000
+    touchdown_speed_mps    1008     0.4787     0.4967     0.5027     0.5043
+    traj_rmse_m            1008   118.2982   212.8601   398.5936   504.7870
+    udp_exchanges          1008  3577.0000  3710.5238  3805.0000  3837.0000
+    udp_timeouts           1008     0.0000     0.0000     0.0000     0.0000
+    upright_dot            1008     0.9974     0.9996     1.0000     1.0000
+
+  per-run phase attribution (avg / p95):
+    python import    3256.7 ms    5786.9 ms
+    compile          1335.9 ms    1729.9 ms
+    loop            10237.3 ms   13131.1 ms
+    teardown          990.6 ms    1249.0 ms
+    process exit      986.9 ms    1246.1 ms
+
+──── elodin campaign simulation summary (1008 runs) ────
+  aggregate sim wall: 9462.290 s
+  simulation cycles:  19,804,176    mean cycle: 476.0 µs  (effective 2093 cycles/s)
+
+  per-cycle phase timing (mean / p95 / max):
+    pre_step               93 ns     125 ns    25.7 ms
+    read (db → world)     2.9 µs     7.3 µs    39.5 ms
+    tick function        85.6 µs   228.0 µs    59.9 ms
+    commit world         33.1 µs   111.3 µs    57.2 ms
+    wait_for_write         72 ns     117 ns    25.4 ms
+    post_step           351.2 µs     1.8 ms   153.0 ms
+    real-time pacing           —          —          —
+────────────────────────────────────────────
+finished monte-carlo campaign: ok=1008 failed=0 invalid=0 degraded=0 skipped=0
+record: results/ei_PR_sweep (1008 rows)
+done PR Wed Dec  9 07:35:54 EST 2026

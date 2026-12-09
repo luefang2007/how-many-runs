@@ -1,0 +1,56 @@
+Apollo 11 lander Monte Carlo report
+====================================
+
+runs completed: 300/300
+soft landings: 227/300
+success rate: 75.667%
+
+Vertical touchdown speed
+  mean: 0.476 m/s
+  p95:  0.516 m/s
+  max:  0.525 m/s
+
+Horizontal touchdown speed
+  mean: 0.660 m/s
+  p95:  1.746 m/s
+  max:  1.869 m/s
+
+Fuel remaining
+  mean: 344.385 kg
+  p05:  202.285 kg
+  min:  132.849 kg
+
+RCS fuel remaining
+  mean: 220.083 kg
+  min:  128.343 kg
+
+Landing dispersion (downrange miss from site)
+  mean: 427.388 m
+  p95:  1088.638 m
+  max:  1486.190 m
+
+Apollo telemetry fit
+  best run: run_0000175
+  best altitude RMSE: 116.809 m
+  mean pitch RMSE: 11.126 deg
+  best-fit params:
+    attitude_gain: 0.05862680959222935
+    dry_mass_kg: 6828.1372989103875
+    gravity_scale: 1.00072399689931
+    horizontal_gain: 0.03488755312101241
+    init_altitude_m: 11894.353317043033
+    init_crossrange_speed_mps: -2.934623325310063
+    init_downrange_offset_m: 141.5823356047265
+    init_downrange_speed_mps: 807.4887658129056
+    init_pitch_deg: -76.32146202324996
+    init_vertical_speed_mps: -30.530473551464254
+    isp_s: 308.8366190800762
+    propellant_kg: 3843.82834840768
+    rcs_propellant_kg: 250.85838716333177
+    throttle_response_hz: 2.188387986256929
+    thrust_scale: 1.0027674413969434
+    track_gain: 0.03398765698628397
+    vertical_gain: 0.4431641926748799
+
+Calibration hint
+  Narrow spec.toml ranges around the best-fit params and re-run, or use calibrate.py for the optional automated loop.

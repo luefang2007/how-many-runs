@@ -1,0 +1,10 @@
+48 descents at 0 m, PR - shipped (median, x interquartile range)
+t = 30: x +0.3 m (-0.6 to +1.0), vx -0.399 m/s, pitch +0.74 deg
+t = 60: x -10.4 m (-20.9 to -7.4), vx -0.320 m/s, pitch -0.06 deg
+t = 90: x -11.2 m (-24.0 to -6.5), vx +0.225 m/s, pitch +2.29 deg
+t = 120: x -15.7 m (-30.7 to -8.3), vx -0.089 m/s, pitch +0.13 deg
+t = 200: x -9.5 m (-24.1 to +7.5), vx +0.527 m/s, pitch +9.12 deg
+t = 300: x -12.2 m (-44.4 to +5.2), vx +1.392 m/s, pitch +2.09 deg
+t = 380: x -29.0 m (-60.8 to -6.0), vx +0.725 m/s, pitch -0.06 deg
+t = 420: x -30.6 m (-62.8 to -6.5), vx +0.299 m/s, pitch -2.27 deg
+t = contact: x -24.4 m (-56.5 to -0.1), vx +0.399 m/s, pitch -6.20 deg

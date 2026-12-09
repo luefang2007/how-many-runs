@@ -1,0 +1,38 @@
+forecast pr_prediction.json, written 2026-12-09T06:43:58-05:00 sha256 7616845baa54728a
+
+== replay: the 48 descents at 0 m and +1 m ==
+{"arm": "base", "runs": 96, "status": {"ok": 96}, "udp_timeouts": 0, "min_udp_exchanges": 3706, "fail": [0, 48], "h_med": [0.712, 1.095], "h_max": [0.819, 1.183], "dh_med": 0.385, "dh_absmax": 0.413, "dh_range": [0.363, 0.413], "v_td_med": 0.451, "rcs_used_med_kg": 24.65, "rcs_used_range_kg": [19.71, 36.25], "dps_left_med_kg": 317.7, "pitch_rmse_med_deg": 10.767, "traj_rmse_med_m": 176.75, "t_td_med_s": 464.64, "swing": {"pairs": 96, "period_s": 33.2, "ratio": 0.681}}
+{"arm": "A", "runs": 96, "status": {"ok": 96}, "udp_timeouts": 0, "min_udp_exchanges": 3690, "fail": [0, 0], "h_med": [0.322, 0.348], "h_max": [0.333, 0.351], "dh_med": 0.027, "dh_absmax": 0.036, "dh_range": [0.017, 0.036], "v_td_med": 0.495, "rcs_used_med_kg": 8.68, "rcs_used_range_kg": [7.03, 9.68], "dps_left_med_kg": 340.4, "pitch_rmse_med_deg": 9.749, "traj_rmse_med_m": 169.91, "t_td_med_s": 462.39, "swing": {"pairs": 96, "period_s": 34.5, "ratio": 0.402}}
+{"arm": "PR", "runs": 96, "status": {"ok": 96}, "udp_timeouts": 0, "min_udp_exchanges": 3690, "fail": [0, 0], "h_med": [0.325, 0.352], "h_max": [0.336, 0.36], "dh_med": 0.028, "dh_absmax": 0.037, "dh_range": [0.018, 0.037], "v_td_med": 0.495, "rcs_used_med_kg": 8.75, "rcs_used_range_kg": [7.26, 9.78], "dps_left_med_kg": 340.3, "pitch_rmse_med_deg": 9.763, "traj_rmse_med_m": 169.96, "t_td_med_s": 462.4, "swing": {"pairs": 96, "period_s": 34.5, "ratio": 0.403}}
+PR - A at 0 m: touchdown horizontal speed median +0.0026, max |0.0075| m/s, 48 of 48 within 0.03; touchdown time median +0.000 s (range -0.025 to +0.025)
+PR - A at +1 m: touchdown horizontal speed median +0.0036, max |0.0102| m/s, 48 of 48 within 0.03; touchdown time median +0.000 s (range -0.025 to +0.025)
+forecast: {"what": "plan.csv: the 48 descents of replay at 0 m and +1 m (meta.altimeter_bias_m), traced", "fail": {"0 m": 0, "+1 m": 0}, "per_flight": "touchdown horizontal speed within 0.03 m/s of arm A's twin in at least 94 of the 96", "median_touchdown_horizontal_speed_mps": {"0 m": "0.322 +- 0.02", "+1 m": "0.348 +- 0.02"}, "change_from_the_1_m_paired_median_mps": "+0.027 +- 0.01", "swing": {"period_s": "34.5 +- 0.7", "each_peak_over_the_one_before": "0.40 +- 0.03"}, "rcs_propellant_used_median_kg": "8.7 +- 0.3"}
+
+== sweep: the 48 descents at 21 altimeter errors from -8 to +8 m ==
+shipped  runs 1008, status {'ok': 1008}, fail 304; fastest touchdown 1.370 m/s at +3 m; min udp exchanges 3592, udp timeouts 0
+   failures by error: {'+0.5': 2, '+0.75': 28, '+1': 48, '+1.5': 48, '+2': 48, '+3': 48, '+4': 48, '+8': 34}
+A        runs 1008, status {'ok': 1008}, fail 0; fastest touchdown 0.765 m/s at +8 m; min udp exchanges 3577, udp timeouts 0
+   failures by error: {}
+PR       runs 1008, status {'ok': 1008}, fail 0; fastest touchdown 0.768 m/s at +8 m; min udp exchanges 3577, udp timeouts 0
+   failures by error: {}
+forecast: {"what": "campaigns/altimeter/plan.csv: the same 48 descents at 21 errors from -8 to +8 m", "fail": 0, "of": 1008, "max_touchdown_horizontal_speed_mps": "0.77 +- 0.05 (arm A: 0.77, at +8 m)"}
+
+== the example's own campaign (spec.toml), from elodin trees that differ only in sim.py ==
+shipped 30     runs 30, status {'ok': 30}, soft 23, horizontal at touchdown median 0.416 max 1.755, vertical median 0.499 max 0.518 m/s; RCS used median 29.0 kg (16.8-39.2); DPS left min 223.0 kg; pitch RMSE median 11.10 deg; altitude RMSE median 213.1 m; downrange miss median 346.0 m
+               summary.json: passed 23, failed 7, invalid 0
+               plan sha256 f62dd842373337a5
+PR 30          runs 30, status {'ok': 30}, soft 30, horizontal at touchdown median 0.190 max 0.494, vertical median 0.498 max 0.503 m/s; RCS used median 9.3 kg (6.6-13.9); DPS left min 242.0 kg; pitch RMSE median 9.83 deg; altitude RMSE median 199.0 m; downrange miss median 345.0 m
+               summary.json: passed 30, failed 0, invalid 0
+               plan sha256 f62dd842373337a5
+shipped 300    runs 300, status {'ok': 300}, soft 227, horizontal at touchdown median 0.458 max 1.869, vertical median 0.496 max 0.525 m/s; RCS used median 29.5 kg (15.2-52.6); DPS left min 132.8 kg; pitch RMSE median 11.21 deg; altitude RMSE median 208.0 m; downrange miss median 343.4 m
+               summary.json: passed 227, failed 73, invalid 0
+PR 300         runs 300, status {'ok': 300}, soft 300, horizontal at touchdown median 0.187 max 0.545, vertical median 0.498 max 0.503 m/s; RCS used median 9.7 kg (5.8-14.0); DPS left min 161.2 kg; pitch RMSE median 9.87 deg; altitude RMSE median 200.5 m; downrange miss median 373.1 m
+               summary.json: passed 300, failed 0, invalid 0
+the PR's 30 runs have the shipped record's parameters: True
+shipped 300: fail 73; failing gains 0.0301-0.0428; landing gains 0.0337-0.0600
+   rule (fail iff attitude_gain < 0.0372): 281 of 300 as forecast; misses 19, of which within 0.0005 of 0.0372: 6
+   reasons: {'nan': 73}
+PR 300: fail 0; fastest horizontal touchdown 0.545 m/s (attitude_gain 0.0302)
+   all 300 landed: one-sided 95% lower bound on the landing rate 0.9901
+   PR on the 72 low-gain samples: horizontal median 0.443, max 0.545; on the rest: median 0.111, max 0.399 m/s
+forecast: {"what": "the example's own campaign: spec.toml as shipped (30 LHS samples, seed 19690720), the PR tree", "soft": 30, "of": 30, "note": "the shipped sim lands 23 of the same 30 (results/upstream_stock)"} {"what": "spec.toml with n_samples = 300 (same seed), the PR tree; then the shipped tree on the same plan", "PR": {"fail": 0, "max_touchdown_horizontal_speed_below_mps": 0.9}, "shipped": {"fail_rule": "the samples with attitude_gain below 0.0372 fail and the rest land, give or take the samples within 0.0005 of 0.0372 (about 24% of a uniform 0.030-0.060)"}}

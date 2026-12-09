@@ -1,0 +1,24 @@
+# The example's own campaign.toml (examples/apollo-lander/campaign.toml), run from an elodin
+# tree, on ports checked free here and keeping no run databases.
+timeout = "120s"
+retries = 0
+continue_on_error = true
+
+[[build]]
+command = "cargo"
+args = ["build", "--release", "--manifest-path", "examples/apollo-lander/controller/Cargo.toml"]
+
+[resources]
+port_stride = 40
+db_port = 2260
+
+[resources.ports]
+state = 9033
+command = 9032
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "examples/apollo-lander/hooks/score.py"
+post_campaign = "examples/apollo-lander/hooks/report.py"
